@@ -18,7 +18,9 @@ const SW_FALLBACK = {
 };
 const SW_ICON = 'assets/icons/icon-192.png';
 // Pages that may hold unsent input: a notification tap never navigates them.
-const SW_KEEP_PAGES = /\/(upload|feedback)(\.html)?$/;
+// The volunteer page is one of them. This worker has no fetch handler, so it
+// never sees or caches the volunteer API under /v/; keep it that way.
+const SW_KEEP_PAGES = /\/(upload|feedback|volunteer)(\.html)?$/;
 
 self.addEventListener('install', () => {
   self.skipWaiting();

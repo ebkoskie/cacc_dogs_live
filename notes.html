@@ -21,8 +21,19 @@
             history.replaceState(history.state, '', location.pathname + (caccRest ? '?' + caccRest : '') + location.hash);
         }
     } catch (e) { /* never break the page over a QA flag */ }
+    // A device that signed in to the volunteer area (the caccVolunteer flag,
+    // set by partials/volunteer_client.html) is never session-recorded: its
+    // pages can show volunteer-only information. The loader stub has no way
+    // to stop a recording, so this must be an init option, read before init.
+    var caccVolunteerDevice = false;
+    try { caccVolunteerDevice = localStorage.getItem('caccVolunteer') === '1'; } catch (e) { /* storage blocked: not signed in */ }
+    // The volunteer page itself is never recorded either: on the page view
+    // where someone first signs in, the flag is not set yet. A path check at
+    // run time, because this partial is also injected into map.html with no
+    // build values.
+    var caccVolunteerPage = /\/volunteer(\.html)?$/.test(location.pathname);
     if (/(^|\.)cacc\.dog$/.test(location.hostname)) {
-        posthog.init('phc_lza7BKDzKEmNeMw4V2psaoRFTDqKENUudMMrcp2pR2S', {
+        var caccPosthogOptions = {
             api_host: 'https://us.i.posthog.com',
             defaults: '2026-01-30',
             person_profiles: 'anonymous',
@@ -35,7 +46,9 @@
                 maskAllInputs: false,
                 maskInputOptions: { password: true }
             }
-        });
+        };
+        if (caccVolunteerDevice || caccVolunteerPage) caccPosthogOptions.disable_session_recording = true;
+        posthog.init('phc_lza7BKDzKEmNeMw4V2psaoRFTDqKENUudMMrcp2pR2S', caccPosthogOptions);
         // Queued by the loader stub until array.js loads.
         if (caccInternal === '1') posthog.register({ internal: true });
         else if (caccInternal === '0') posthog.unregister('internal');
@@ -1785,7 +1798,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><article class=guide><h1><i class="fas fa-clipboard-list" aria-hidden=true></i> Log a handling visit</h1><p class=lede> Walked or handled an adoptable dog at CACC? Log it on the volunteer team's handling form. Your notes help other volunteers, staff and adopters know how the dog does on leash, around people and around other dogs. </p><section class=guide-hero aria-label=Start><a class=guide-cta id=openForm href=https://docs.google.com/forms/d/e/1FAIpQLSewSDIB4-pA6KDs07Z7Lz6sUsWw0O_C68Fj1u5Pt3ZGSzkOWQ/viewform target=_blank rel=noopener><i class="fas fa-pen" aria-hidden=true></i> Open the visit form<span class=visually-hidden> (opens in a new tab)</span></a><p class=guide-fine>Opens the CACC volunteer Google Form in a new tab. You need to be signed in to Google.</p><p class=tip><strong>Tip:</strong> start from a dog's notes on the <a href=./ >dashboard</a> instead. The form then opens with the dog's name and ID already filled in.</p></section><h2 id=how-it-works>How it works</h2><ol class=steps><li>After your visit, open the dog's notes from the corner of its card on the dashboard (folded, or a dashed <strong>＋</strong> when it has no notes yet) and tap <strong>Add your visit</strong>, or use the blank form above.</li><li>The volunteer team reviews new visits before they are published.</li><li>Reviewed visits appear in the dog's notes on cacc.dog the next time the site updates, so yours won't show right away.</li></ol><h2 id=what-to-log>What to log</h2><p>The form asks about:</p><ul class=log-list><li>Activities you did together (walk, playgroup, adoption showing, and so on)</li><li>Leash manners</li><li>Energy level</li><li>How the dog took to being handled (interactions with you)</li><li>Interests: toys, treats, cuddling, fetch, sniffing</li><li>Commands or tricks the dog knows</li><li>Reaction to other dogs</li><li>Adoption showings</li><li>Any concerning behaviours</li><li>A free-text note in your own words</li><li>Your name and the date of the visit</li></ul><h2 id=what-shows>What shows on cacc.dog</h2><div class=vis-grid><div class="vis-card shown"><h3><i class="fas fa-eye" aria-hidden=true></i> Shown publicly</h3><ul><li>Date of the visit</li><li>Activities</li><li>Leash manners</li><li>Energy level</li><li>Handling interactions</li><li>Interests</li><li>Commands or tricks</li><li>Reaction to other dogs</li><li>Who the dog met at an adoption showing</li><li>Your free-text note</li><li>Your adoption showing summary</li></ul></div><div class="vis-card hidden-list"><h3><i class="fas fa-eye-slash" aria-hidden=true></i> Never shown</h3><ul><li>Your name</li><li>Your email address</li><li>Concerning behaviours</li></ul></div></div><p>Notes appear only after the volunteer team reviews them. Anything in the free-text note is public, and so is the adoption showing summary, so keep names, phone numbers, medical details and other personal details out of both.</p><p>For a dog with two or more recent visits, the combined answers may end with an automated "Summary" line. It is generated from the recent written notes by software and is not itself reviewed. It uses the notes' own words but leaves some concerns out, including anything about aggression, so read the visits, which are the record.</p><p id=combined-answers>A dog's notes open on one combined answer per question: the answer most visits gave, and how many gave it when visits disagreed. With two or more visits, each visit is listed under "Visits". Adoption showings are listed separately, one entry per showing.</p><p id=filter-answers>The everyday answers (energy, leash manners, handling, other dogs, interests and commands) can also be used as filters on the dashboard, and so can whether a dog had an adoption showing and who it met there (not how the showing went). Other answers stay in a dog's notes and are not filter options.</p><h2 id=form-paused>If the form won't open</h2><div class=note-box><p style=margin:0>If the form says it is no longer accepting responses, it has been paused by the volunteer team. Contact your volunteer coordinator.</p></div></article><div class=footer><span>Last Updated: December 10, 2026 03:32 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><article class=guide><h1><i class="fas fa-clipboard-list" aria-hidden=true></i> Log a handling visit</h1><p class=lede> Walked or handled an adoptable dog at CACC? Log it on the volunteer team's handling form. Your notes help other volunteers, staff and adopters know how the dog does on leash, around people and around other dogs. </p><section class=guide-hero aria-label=Start><a class=guide-cta id=openForm href=https://docs.google.com/forms/d/e/1FAIpQLSewSDIB4-pA6KDs07Z7Lz6sUsWw0O_C68Fj1u5Pt3ZGSzkOWQ/viewform target=_blank rel=noopener><i class="fas fa-pen" aria-hidden=true></i> Open the visit form<span class=visually-hidden> (opens in a new tab)</span></a><p class=guide-fine>Opens the CACC volunteer Google Form in a new tab. You need to be signed in to Google.</p><p class=tip><strong>Tip:</strong> start from a dog's notes on the <a href=./ >dashboard</a> instead. The form then opens with the dog's name and ID already filled in.</p></section><h2 id=how-it-works>How it works</h2><ol class=steps><li>After your visit, open the dog's notes from the corner of its card on the dashboard (folded, or a dashed <strong>＋</strong> when it has no notes yet) and tap <strong>Add your visit</strong>, or use the blank form above.</li><li>The volunteer team reviews new visits before they are published.</li><li>Reviewed visits appear in the dog's notes on cacc.dog the next time the site updates, so yours won't show right away.</li></ol><h2 id=what-to-log>What to log</h2><p>The form asks about:</p><ul class=log-list><li>Activities you did together (walk, playgroup, adoption showing, and so on)</li><li>Leash manners</li><li>Energy level</li><li>How the dog took to being handled (interactions with you)</li><li>Interests: toys, treats, cuddling, fetch, sniffing</li><li>Commands or tricks the dog knows</li><li>Reaction to other dogs</li><li>Adoption showings</li><li>Any concerning behaviours</li><li>A free-text note in your own words</li><li>Your name and the date of the visit</li></ul><h2 id=what-shows>What shows on cacc.dog</h2><div class=vis-grid><div class="vis-card shown"><h3><i class="fas fa-eye" aria-hidden=true></i> Shown publicly</h3><ul><li>Date of the visit</li><li>Activities</li><li>Leash manners</li><li>Energy level</li><li>Handling interactions</li><li>Interests</li><li>Commands or tricks</li><li>Reaction to other dogs</li><li>Who the dog met at an adoption showing</li><li>Your free-text note</li><li>Your adoption showing summary</li></ul></div><div class="vis-card hidden-list"><h3><i class="fas fa-eye-slash" aria-hidden=true></i> Never shown</h3><ul><li>Your name</li><li>Your email address</li><li>Concerning behaviours</li></ul></div></div><p>Notes appear only after the volunteer team reviews them. Anything in the free-text note is public, and so is the adoption showing summary, so keep names, phone numbers, medical details and other personal details out of both.</p><p>For a dog with two or more recent visits, the combined answers may end with an automated "Summary" line. It is generated from the recent written notes by software and is not itself reviewed. It uses the notes' own words but leaves some concerns out, including anything about aggression, so read the visits, which are the record.</p><p id=combined-answers>A dog's notes open on one combined answer per question: the answer most visits gave, and how many gave it when visits disagreed. With two or more visits, each visit is listed under "Visits". Adoption showings are listed separately, one entry per showing.</p><p id=filter-answers>The everyday answers (energy, leash manners, handling, other dogs, interests and commands) can also be used as filters on the dashboard, and so can whether a dog had an adoption showing and who it met there (not how the showing went). Other answers stay in a dog's notes and are not filter options.</p><h2 id=form-paused>If the form won't open</h2><div class=note-box><p style=margin:0>If the form says it is no longer accepting responses, it has been paused by the volunteer team. Contact your volunteer coordinator.</p></div></article><div class=footer><span>Last Updated: December 10, 2026 04:08 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -1876,6 +1889,11 @@
         //   air_section_toggled       air.html accordion opened or closed       {section, open}
         //   air_resource_clicked      outbound source link on air.html          {resource}
         //   feedback_submitted        feedback form sent to the worker          {type, volunteer, ok, status}
+        //   volunteer_signin_click    "Sign in" on volunteer.html (before the page leaves for the sign-in) {}
+        //   volunteer_signed_in       first signed-in load of volunteer.html on a device not flagged before {}
+        //   volunteer_signout         "Sign out" on volunteer.html              {}
+        //   volunteer_guidelines_accept guidelines accept button, after the Worker answered {ok}
+        //   volunteer_reconnect       "Reconnect" on volunteer.html: the device was signed in, the session ended {}
         //   pwa_installed             browser's appinstalled event (Chrome/Edge) {page}
         //   pwa_launched              first page load of a session in an installed window {platform: ios|android|other, page}
         //   pwa_refresh_clicked       Reload control or "Updated · Refresh" pill {reason: manual|new_build, page}
@@ -2004,9 +2022,17 @@
         // 2026-11-23 set only once, by the load-time migration on a device that
         // still had it on) | form (handling_add_clicked; weaker still now that
         // every visitor sees the "＋" corner) | upload (sheet_upload_queued) |
-        // admin (admin passcode accepted). Strict volunteer segment:
-        // volunteer_upload, plus volunteer_mode as a legacy tag. Always exclude
+        // admin (admin passcode accepted) | signin (signed in to the volunteer
+        // area on volunteer.html, from 2026-12-08: the one signal backed by
+        // the owner's volunteer list). Strict volunteer segment:
+        // volunteer_signin or volunteer_upload, plus volunteer_mode as a legacy
+        // tag. Always exclude
         // internal = true too: the owner's devices carry volunteer as well.
+        // The five volunteer_* sign-in events carry no email, no account id and
+        // no dog id, and PostHog is never told who signed in (no identify()).
+        // A signed-in device (localStorage caccVolunteer) is not session-recorded,
+        // and volunteer.html is never recorded on any device (both in
+        // partials/posthog.html); volunteer nodes carry ph-no-capture.
         // Delivery (track's third argument, passed to posthog.capture): events
         // that happen once per device or right before the page navigates away
         // skip the SDK's batch queue, which a closed tab or app can lose.
@@ -2042,8 +2068,9 @@
         // volunteer, volunteer_<signal> and the first signal as volunteer_via.
         // signal: mode (legacy, set once by the migration below) | form
         // (visit-form link-out, weakest: every visitor sees that link) | upload
-        // (sheet queued) | admin (admin passcode accepted). Same guard as
-        // track(): a no-op off-host.
+        // (sheet queued) | admin (admin passcode accepted) | signin (signed in
+        // to the volunteer area, volunteer.html). Same guard as track(): a
+        // no-op off-host.
         function markVolunteer(signal) {
             try {
                 if (typeof posthog !== 'undefined' && typeof posthog.register === 'function') {
