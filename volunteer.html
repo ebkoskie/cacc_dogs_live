@@ -1403,6 +1403,16 @@
 .vol-status.ok { color: var(--success-text); }
 .vol-status.err { color: var(--danger-text); }
 .vol-back { display: inline-block; margin-top: 4px; font-weight: 600; }
+.vol-pending { list-style: none; margin: 0; padding: 0; }
+.vol-pending:empty { display: none; }
+.vol-pending li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+.vol-pending .vol-dog { font-weight: 700; overflow-wrap: anywhere; }
+.vol-pending .vol-dog-id { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.85rem; }
+.vol-pending .vol-dog-where { flex-basis: 100%; color: var(--text-muted); font-size: 0.9rem; }
+.vol-pending .vol-dog-since { color: var(--success-text); }
+#volPendingStatus:empty { display: none; }
+#volPendingRetry[hidden] { display: none; }
+#volPendingRetry { margin-top: 12px; }
 
     </style></head><body><a class=skip-link href=#main-content>Skip to main content</a><style>
     @font-face {
@@ -1785,7 +1795,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volGuidelines><h2>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 11, 2026 03:32 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volPending><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volGuidelines><h2>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 11, 2026 04:30 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -1831,7 +1841,15 @@
         // from 2026-12-08 also showings, value any | women | men | kids_over |
         // kids_under: had an adoption showing, or who the dog met at one);
         // value is a fixed key, never display text; via is panel | token.
-        //   return_dates_cycled       dog card Return chip tapped (recorded earlier stays) {step, total}
+        // From 2026-12-11 also group volunteer, value adopt_pending (signed-in
+        // volunteers only), via panel | token | today (the TODAY strip's
+        // "N adopt pending", which sends this instead of today_strip_clicked,
+        // so the count of marked dogs is never sent). While that filter is on,
+        // dog_view_clicked, share_clicked and handling_notes_opened send
+        // dog_id: null and filter_panel_closed sends shown: null (index.html,
+        // apPrivateView): otherwise they would say which, and how many, dogs
+        // are marked.
+        //   return_dates_cycled      dog card Return chip tapped (recorded earlier stays) {step, total}
         // return_dates_cycled (from 2026-11-30): step is the date now shown, 1 =
         // the most recent earlier date, 0 = back to "Return"; total = dates on record.
         //   sort_changed              sort <select> changed                     {mode, page}
@@ -1881,6 +1899,7 @@
         //   volunteer_signout         "Sign out" on volunteer.html              {}
         //   volunteer_guidelines_accept guidelines accept button, after the Worker answered {ok}
         //   volunteer_reconnect       "Reconnect" on volunteer.html: the device was signed in, the session ended {}
+        //   adopt_pending_set         "Adopt pending" switch in the notes dialog, after the Worker answered (signed-in volunteers) {pending, ok, reason?}
         //   pwa_installed             browser's appinstalled event (Chrome/Edge) {page}
         //   pwa_launched              first page load of a session in an installed window {platform: ios|android|other, page}
         //   pwa_refresh_clicked       Reload control or "Updated · Refresh" pill {reason: manual|new_build, page}
@@ -2020,6 +2039,14 @@
         // A signed-in device (localStorage caccVolunteer) is not session-recorded,
         // and volunteer.html is never recorded on any device (both in
         // partials/posthog.html); volunteer nodes carry ph-no-capture.
+        // adopt_pending_set (from 2026-12-11): pending is what the switch was
+        // set to, ok whether the Worker accepted it; reason (only when not ok)
+        // is signed_out | guidelines (not accepted yet) | rate_limited |
+        // not_available (the Worker has no such action yet) | stale |
+        // unavailable | network | failed. It never carries a dog id. Known and
+        // accepted by the owner: handling_notes_opened {dog_id} is sent when
+        // the dialog opens, so outside the Adopt pending filter the event just
+        // before an adopt_pending_set in the same session names the dog.
         // Delivery (track's third argument, passed to posthog.capture): events
         // that happen once per device or right before the page navigates away
         // skip the SDK's batch queue, which a closed tab or app can lose.
@@ -2079,7 +2106,10 @@
             const href = a.href;
             if (href.indexOf('24petconnect.com') !== -1) {
                 const m = href.match(/\/Details\/[^/]+\/([A-Za-z0-9]+)/);
-                track('dog_view_clicked', { dog_id: m ? m[1] : null, page: location.pathname });
+                // index.html: no dog id while a signed-in volunteer's list shows only
+                // adopt-pending dogs (it would say which dogs are marked).
+                const hideId = typeof apPrivateView === 'function' && apPrivateView();
+                track('dog_view_clicked', { dog_id: m && !hideId ? m[1] : null, page: location.pathname });
                 return;
             }
             let network = null;
@@ -2399,15 +2429,31 @@
         }
         function fail(code, status) {
             const err = new Error(code);
-            err.code = code;               // signed_out | refused | network
+            err.code = code;               // signed_out | refused | unavailable | network
             err.status = status || 0;
             return err;
         }
 
+        // What an answer means. `data` is the parsed body when the answer was the
+        // Worker's JSON, else null; resType is the response's type.
+        //   ok / refused   the Worker's own JSON, with a boolean `ok`
+        //   unavailable    not the Worker's JSON, and the status is 500 or more, or
+        //                  429: an outage or a rate limit in front of the Worker.
+        //                  The device flag and anything already drawn are kept.
+        //   signed_out     everything else: a 401, a redirect to the sign-in page,
+        //                  any other answer that is not the Worker's JSON. This is
+        //                  an allow-list on purpose: an answer nobody recognises
+        //                  must fail closed (the flag is cleared).
+        function answerKind(resType, status, data) {
+            if (data && typeof data === 'object' && typeof data.ok === 'boolean') return data.ok ? 'ok' : 'refused';
+            if (resType !== 'opaqueredirect' && typeof status === 'number' && (status >= 500 || status === 429)) return 'unavailable';
+            return 'signed_out';
+        }
+
         // POST /v/api/<name>. Resolves with the action's result. Rejects with
-        // .code = 'signed_out' (a 401, a redirect to the sign-in page, or any
-        // answer that is not the Worker's JSON: the flag is cleared), 'refused'
-        // (the Worker said no; .status says how) or 'network'.
+        // .code = 'signed_out' (the flag is cleared), 'refused' (the Worker said
+        // no; .status says how), 'unavailable' (see answerKind; the flag stays)
+        // or 'network'.
         async function call(name, body) {
             if (!/^[a-z][a-z0-9.]{0,47}$/.test(String(name))) throw fail('refused', 404);
             let res;
@@ -2428,12 +2474,44 @@
             if (res.type !== 'opaqueredirect' && res.status !== 401 && type === 'application/json') {
                 try { data = await res.json(); } catch (e) { data = null; }
             }
-            if (!data || typeof data !== 'object' || typeof data.ok !== 'boolean') {
+            const kind = answerKind(res.type, res.status, data);
+            if (kind === 'signed_out') {
                 setFlag(false);
                 throw fail('signed_out', res.status);
             }
-            if (!data.ok) throw fail('refused', res.status);
+            if (kind !== 'ok') throw fail(kind, res.status);
             return data.result;
+        }
+
+        // The adopt-pending marks in an `overlay` answer: a Map of dog id ->
+        // {intake, since}, or null unless the answer is version 2 and every id
+        // and date in it has the expected shape (an older or newer Worker, or
+        // anything malformed, draws nothing). Keys this page does not know are
+        // ignored, so the Worker can add one without a version change.
+        const DOG_RE = /^A\d{1,12}$/;
+        const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+        function adoptPendingMarks(overlay) {
+            if (!overlay || typeof overlay !== 'object' || overlay.v !== 2) return null;
+            const dogs = overlay.dogs;
+            if (!dogs || typeof dogs !== 'object' || Array.isArray(dogs)) return null;
+            const marks = new Map();
+            for (const id of Object.keys(dogs)) {
+                const entry = dogs[id];
+                if (!DOG_RE.test(id) || !entry || typeof entry !== 'object' || Array.isArray(entry)) return null;
+                if (typeof entry.intake !== 'string' || !DATE_RE.test(entry.intake)) return null;
+                const mark = entry.adoptPending;
+                if (mark === undefined) continue;
+                if (!mark || typeof mark !== 'object' || typeof mark.since !== 'string' || !DATE_RE.test(mark.since)) return null;
+                marks.set(id, { intake: entry.intake, since: mark.since });
+            }
+            return marks;
+        }
+
+        // The one match rule, shared by the dashboard and the Volunteers page: a
+        // mark counts only for a dog that is in the shelter now, and only for
+        // the stay it was set on (a relisted dog has a newer intake date).
+        function adoptPendingMatch(mark, intakeIso, isActive) {
+            return !!mark && isActive === true && typeof intakeIso === 'string' && DATE_RE.test(intakeIso) && mark.intake === intakeIso;
         }
 
         // Who is signed in on this device. Sets the device flag on success.
@@ -2482,7 +2560,10 @@
             location.assign(SIGNOUT);
         }
 
-        return { me: me, call: call, signIn: signIn, signOut: signOut, flagged: flagged, takeReturnPath: takeReturnPath, safePath: safePath };
+        return {
+            me: me, call: call, signIn: signIn, signOut: signOut, flagged: flagged, takeReturnPath: takeReturnPath, safePath: safePath,
+            answerKind: answerKind, adoptPendingMarks: adoptPendingMarks, adoptPendingMatch: adoptPendingMatch,
+        };
     })();
     // --- end volunteer sign-in client ---
 </script><script>
@@ -2502,6 +2583,89 @@
             $('volAcceptStatus').textContent = '';
             $('volAcceptStatus').className = 'vol-status';
             $('volAccept').hidden = true;
+            pendingSeq++;   // a list still loading belongs to the previous sign-in
+            $('volPendingList').replaceChildren();
+            setPending('', '', false);
+        }
+        function setPending(text, kind, retry) {
+            const el = $('volPendingStatus');
+            el.textContent = text;
+            el.className = 'vol-status' + (kind ? ' ' + kind : '');
+            $('volPendingRetry').hidden = !retry;
+        }
+
+        // "Adopt pending now": the Worker's marks joined with the public
+        // site_data.json, by the same rule as the dashboard
+        // (Volunteer.adoptPendingMatch: in the shelter now, same stay). Oldest
+        // first. Text only; nothing here is stored or sent to analytics.
+        let pendingSeq = 0;
+        function pendingRow(dog) {
+            const li = document.createElement('li');
+            const name = document.createElement('span');
+            name.className = 'vol-dog';
+            name.textContent = dog.name || 'Unnamed';
+            const id = document.createElement('span');
+            id.className = 'vol-dog-id';
+            id.textContent = dog.id;
+            const where = document.createElement('span');
+            where.className = 'vol-dog-where';
+            const since = document.createElement('span');
+            since.className = 'vol-dog-since';
+            since.textContent = 'since ' + formatSiteDate(dog.since);
+            where.append(document.createTextNode((dog.kennel ? 'Kennel ' + dog.kennel : 'Not on a walk sheet') + ' · '), since);
+            li.append(name, id, where);
+            return li;
+        }
+        async function loadPending() {
+            const seq = ++pendingSeq;
+            $('volPendingList').replaceChildren();
+            setPending('Loading…', '', false);
+            let overlay;
+            let payload;
+            try {
+                [overlay, payload] = await Promise.all([
+                    Volunteer.call('overlay', {}),
+                    fetch('site_data.json').then((r) => {
+                        if (!r.ok) throw new Error('site data');
+                        return r.json();
+                    }),
+                ]);
+            } catch (e) {
+                if (seq !== pendingSeq) return;
+                if (e && e.code === 'signed_out') { renderSignedOut(true); return; }
+                setPending(e && e.code === 'refused' && e.status === 429
+                    ? 'Too many requests from your account just now. Wait a minute and try again.'
+                    : "The list didn't load. Check your connection and try again.", 'err', true);
+                return;
+            }
+            if (seq !== pendingSeq) return;
+            const marks = Volunteer.adoptPendingMarks(overlay);
+            if (!marks) {
+                // An older Worker, or an answer this page does not understand.
+                setPending("Adopt pending isn't available yet.", '', false);
+                return;
+            }
+            const meta = payload && payload.meta;
+            const statuses = meta && Array.isArray(meta.s) ? meta.s : [];
+            const rows = [];
+            (payload && Array.isArray(payload.dogs) ? payload.dogs : []).forEach((item) => {
+                if (!item || typeof item.id !== 'string') return;
+                const mark = marks.get(item.id);
+                if (!mark) return;
+                const status = statuses[item.s];
+                const active = status === 'Available' || status === 'Pending';
+                const intake = typeof item.d === 'string' ? item.d.replace(/\//g, '-') : '';
+                if (!Volunteer.adoptPendingMatch(mark, intake, active)) return;
+                rows.push({
+                    id: item.id,
+                    name: typeof item.n === 'string' ? item.n : '',
+                    kennel: typeof item.pk === 'string' ? item.pk : '',
+                    since: mark.since,
+                });
+            });
+            rows.sort((a, b) => (a.since < b.since ? -1 : a.since > b.since ? 1 : a.id.localeCompare(b.id)));
+            $('volPendingList').replaceChildren(...rows.map(pendingRow));
+            setPending(rows.length ? '' : 'No dogs are marked adopt pending right now.', '', false);
         }
         function setStatus(text, kind) {
             const el = $('volAcceptStatus');
@@ -2552,6 +2716,7 @@
             try {
                 if (typeof posthog !== 'undefined' && typeof posthog.stopSessionRecording === 'function') posthog.stopSessionRecording();
             } catch (e) {}
+            loadPending();
         }
 
         async function load() {
@@ -2582,6 +2747,7 @@
             Volunteer.signOut();
         });
         $('volRetry').addEventListener('click', load);
+        $('volPendingRetry').addEventListener('click', loadPending);
         $('volAccept').addEventListener('click', async function () {
             const button = this;
             button.disabled = true;
