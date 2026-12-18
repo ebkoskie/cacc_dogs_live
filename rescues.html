@@ -1445,6 +1445,10 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 .drill-view { margin-left: 8px; font-weight: 600; color: var(--accent); text-decoration: underline; }
 .card-footer { margin-top: auto; padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .card-footer .status-rescue { white-space: normal; word-break: break-word; }
+/* Partner badge as a <button> (cycleOutcomeBadge): looks like the plain span at rest. overflow stays visible so
+   the ::after tap target is not clipped; the name already wraps here. */
+.card-footer button.status-rescue { padding: 0; border: 0; border-radius: 0; font-size: inherit; font-weight: inherit; text-align: left; overflow: visible; position: relative; }
+.card-footer button.status-rescue::after { content: ""; position: absolute; inset: -9px 0; }
 
 /* Drill Down */
 #drillDownSection { display: none; margin-top: 40px; animation: slideDown 0.4s ease-out; }
@@ -1955,7 +1959,7 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=controls-bar><fieldset class=date-range><legend>Date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset><button onclick=applyDateFilter() class=btn-apply><i class="fas fa-filter"></i> Apply</button><button onclick=resetDates() class=btn-reset>Reset (30 Days)</button><div class=quick-dates><button class=btn-quick data-days=7 onclick=quickDate(7)>7d</button><button class="btn-quick active" data-days=30 onclick=quickDate(30)>30d</button><button class=btn-quick data-days=90 onclick=quickDate(90)>90d</button><button class=btn-quick data-days=0 onclick=quickDate(0)>All</button></div></div><div id=activeFilterBar class=active-filter-bar><span class=active-filter-bar-label><i class="fas fa-filter" style=margin-right:4px;></i> Viewing:</span><span id=filterPill class=filter-pill><span id=filterPillText></span><button class=filter-pill-close onclick=clearActiveFilter() title="Clear filter">&times;</button></span><button class=filter-share-btn onclick=copyCurrentLink(this) title="Copy a shareable link to this view"><i class="fas fa-link"></i> Copy Link</button><button class=btn-reset-filter onclick=clearActiveFilter()><i class="fas fa-undo"></i> Reset to 30 Days</button></div><div class=stats-banner><div class="stat-card clickable" id=todayCard role=button tabindex=0 onclick=showTodayRescues() title="Click to see today's heroes!"><i class="fas fa-calendar-day stat-icon"></i><div class=stat-info><span class="stat-value skeleton" id=countToday>0</span><span class=stat-label>Rescues Today</span></div></div><div class=stat-card><i class="fas fa-history stat-icon" style="color: var(--success-text);"></i><div class=stat-info><span class="stat-value skeleton" id=countTotal>0</span><span class=stat-label id=labelTotal>Total in Range</span></div></div><div class=stat-card><i class="fas fa-clock stat-icon" style="color: var(--warning-text);"></i><div class=stat-info><span class="stat-value skeleton" id=avgLos>&mdash;</span><span class=stat-label>Avg Shelter Stay</span></div></div><div class=stat-card><i class="fas fa-hands-helping stat-icon" style="color: var(--info-text);"></i><div class=stat-info><span class="stat-value skeleton" id=uniquePartners>0</span><span class=stat-label id=labelPartners>Partners in Range</span></div></div></div><div class=chart-container><canvas id=rescueChart role=img aria-label="Top Rescue Partners bar chart. Tells how many dogs each partner pulled in the selected date range. Tap a bar to view breed details."></canvas><div id=chartLoading class=chart-loading><i class="fas fa-circle-notch fa-spin"></i><span>Loading rescue data&hellip;</span></div></div><div class=chart-legend><span>Short stay</span><div class=chart-legend-gradient></div><span>Long stay</span></div><div class=chart-hint>Bar color reflects average shelter stay before rescue. Tap any bar for breed details.</div><div class=partner-picker><label for=partnerSearch>Or find any partner in range:</label><input type=text id=partnerSearch class=partner-input placeholder="Type a rescue partner name..." autocomplete=off role=combobox aria-expanded=false aria-controls=partnerList aria-autocomplete=list><div id=partnerList class=partner-list role=listbox aria-label="Rescue partners"></div></div><div id=drillDownSection><div class=details-header><h2 class=details-title id=selectedPartnerName tabindex=-1 style="outline: none;">Partner Details</h2><div style="display:inline-flex; gap:8px;"><button class="close-btn share-btn" onclick=copyCurrentLink(this) title="Copy a shareable link to this partner's stats"><i class="fas fa-link"></i> Copy Link</button><button class=close-btn onclick=closeDrillDown()>Close Details <i class="fas fa-times"></i></button></div></div><div id=drillDownStats class=drill-down-stats></div><div class=details-grid><div class=charts-column><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Breed Composition </h3><div class=pie-container><canvas id=breedPieChart role=img aria-label="Breed Composition doughnut chart for this rescue partner. Detailed data is available in the Recent Pulls table on the right."></canvas></div></div><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Breed Sizes</h3><div class=pie-container id=sizeChartContainer><canvas id=sizePieChart role=img aria-label="Dog Size Category doughnut chart for this rescue partner."></canvas></div></div></div><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Recent Pulls (In Range)</h3><div class=table-container><table id=drillDownTable><thead><tr><th>Date</th><th>Name</th><th>Breed</th><th>Stay</th></tr></thead><tbody id=drillDownBody></tbody></table></div></div></div><div class=drill-down-footer><button class=btn-back onclick=closeDrillDown()><i class="fas fa-arrow-left"></i> Back to all rescues</button></div></div><div id=recentRescuesSection><h2 id=gridTitle tabindex=-1 style="margin: 0 0 10px 0; outline: none;">Rescues in Range</h2><div class=search-wrapper><input type=text id=searchRecent placeholder="Filter visible cards (e.g. 'Paws', 'Bulldog', an A#)..."></div><div id=recentGrid class=dog-grid></div></div><div id=pageToast class=page-toast role=status aria-live=polite></div><div class=footer><span>Last Updated: December 18, 2026 02:32 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=controls-bar><fieldset class=date-range><legend>Date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset><button onclick=applyDateFilter() class=btn-apply><i class="fas fa-filter"></i> Apply</button><button onclick=resetDates() class=btn-reset>Reset (30 Days)</button><div class=quick-dates><button class=btn-quick data-days=7 onclick=quickDate(7)>7d</button><button class="btn-quick active" data-days=30 onclick=quickDate(30)>30d</button><button class=btn-quick data-days=90 onclick=quickDate(90)>90d</button><button class=btn-quick data-days=0 onclick=quickDate(0)>All</button></div></div><div id=activeFilterBar class=active-filter-bar><span class=active-filter-bar-label><i class="fas fa-filter" style=margin-right:4px;></i> Viewing:</span><span id=filterPill class=filter-pill><span id=filterPillText></span><button class=filter-pill-close onclick=clearActiveFilter() title="Clear filter">&times;</button></span><button class=filter-share-btn onclick=copyCurrentLink(this) title="Copy a shareable link to this view"><i class="fas fa-link"></i> Copy Link</button><button class=btn-reset-filter onclick=clearActiveFilter()><i class="fas fa-undo"></i> Reset to 30 Days</button></div><div class=stats-banner><div class="stat-card clickable" id=todayCard role=button tabindex=0 onclick=showTodayRescues() title="Click to see today's heroes!"><i class="fas fa-calendar-day stat-icon"></i><div class=stat-info><span class="stat-value skeleton" id=countToday>0</span><span class=stat-label>Rescues Today</span></div></div><div class=stat-card><i class="fas fa-history stat-icon" style="color: var(--success-text);"></i><div class=stat-info><span class="stat-value skeleton" id=countTotal>0</span><span class=stat-label id=labelTotal>Total in Range</span></div></div><div class=stat-card><i class="fas fa-clock stat-icon" style="color: var(--warning-text);"></i><div class=stat-info><span class="stat-value skeleton" id=avgLos>&mdash;</span><span class=stat-label>Avg Shelter Stay</span></div></div><div class=stat-card><i class="fas fa-hands-helping stat-icon" style="color: var(--info-text);"></i><div class=stat-info><span class="stat-value skeleton" id=uniquePartners>0</span><span class=stat-label id=labelPartners>Partners in Range</span></div></div></div><div class=chart-container><canvas id=rescueChart role=img aria-label="Top Rescue Partners bar chart. Tells how many dogs each partner pulled in the selected date range. Tap a bar to view breed details."></canvas><div id=chartLoading class=chart-loading><i class="fas fa-circle-notch fa-spin"></i><span>Loading rescue data&hellip;</span></div></div><div class=chart-legend><span>Short stay</span><div class=chart-legend-gradient></div><span>Long stay</span></div><div class=chart-hint>Bar color reflects average shelter stay before rescue. Tap any bar for breed details.</div><div class=partner-picker><label for=partnerSearch>Or find any partner in range:</label><input type=text id=partnerSearch class=partner-input placeholder="Type a rescue partner name..." autocomplete=off role=combobox aria-expanded=false aria-controls=partnerList aria-autocomplete=list><div id=partnerList class=partner-list role=listbox aria-label="Rescue partners"></div></div><div id=drillDownSection><div class=details-header><h2 class=details-title id=selectedPartnerName tabindex=-1 style="outline: none;">Partner Details</h2><div style="display:inline-flex; gap:8px;"><button class="close-btn share-btn" onclick=copyCurrentLink(this) title="Copy a shareable link to this partner's stats"><i class="fas fa-link"></i> Copy Link</button><button class=close-btn onclick=closeDrillDown()>Close Details <i class="fas fa-times"></i></button></div></div><div id=drillDownStats class=drill-down-stats></div><div class=details-grid><div class=charts-column><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Breed Composition </h3><div class=pie-container><canvas id=breedPieChart role=img aria-label="Breed Composition doughnut chart for this rescue partner. Detailed data is available in the Recent Pulls table on the right."></canvas></div></div><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Breed Sizes</h3><div class=pie-container id=sizeChartContainer><canvas id=sizePieChart role=img aria-label="Dog Size Category doughnut chart for this rescue partner."></canvas></div></div></div><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Recent Pulls (In Range)</h3><div class=table-container><table id=drillDownTable><thead><tr><th>Date</th><th>Name</th><th>Breed</th><th>Stay</th></tr></thead><tbody id=drillDownBody></tbody></table></div></div></div><div class=drill-down-footer><button class=btn-back onclick=closeDrillDown()><i class="fas fa-arrow-left"></i> Back to all rescues</button></div></div><div id=recentRescuesSection><h2 id=gridTitle tabindex=-1 style="margin: 0 0 10px 0; outline: none;">Rescues in Range</h2><div class=search-wrapper><input type=text id=searchRecent placeholder="Filter visible cards (e.g. 'Paws', 'Bulldog', an A#)..."></div><div id=recentGrid class=dog-grid></div></div><div id=pageToast class=page-toast role=status aria-live=polite></div><p class=visually-hidden id=outcomeCycleHint>Steps through this dog's dates</p><p class=visually-hidden id=outcomeCycleLive role=status></p><div class=footer><span>Last Updated: December 18, 2026 02:51 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2018,6 +2022,8 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         // "70 Days"); total = date steps that badge has (1 or 2).
         //   outcome_badge_cycled     outcome badge tapped (Adopted, RTO, Rescued, Removed cards) {shown, total, status, page}
         // outcome_badge_cycled (from 2026-12-15; index.html and removed.html,
+        // and from 2026-12-18 the partner badge on rescues.html, which never
+        // reports outcome or stay; tell the pages apart by page;
         // partials/stay_dates.html): shown is what the badge now reads, outcome
         // (the rescue date) | intake | listed | stay (days at CACC) | last_listed
         // (Removed) | updated (when the site recorded the change) | rest (back to
@@ -2485,8 +2491,8 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         }
 
         // Its one user since 2026-12-15 is index.html's days badge of a dog on a
-        // later stay; outcome badges and removed.html step through their dates
-        // instead (partials/stay_dates.html, cycleOutcomeBadge).
+        // later stay; outcome badges, removed.html and rescues.html step through
+        // their dates instead (partials/stay_dates.html, cycleOutcomeBadge).
         // Date badges carrying a known scrape timecode (data-ts) swap their label for
         // the exact local time on tap/click, and back again. Mobile-first: identical
         // behavior on touch and desktop, no hover required. The original markup is
@@ -3166,6 +3172,14 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         const breeds = META.b;
         const sizes = META.sz || ["Small", "Medium", "Large", "Extra Large", "Unknown"];
 
+        // Each rescued dog's own record in the same file, by id: it holds the
+        // dates the partner badge steps through (rescueStayOf).
+        const rescuedIdx = (META.s || []).indexOf('Rescued');
+        const rescuedById = new Map();
+        (payload.dogs || []).forEach(item => {
+            if (item && item.id && item.s === rescuedIdx) rescuedById.set(item.id, item);
+        });
+
         // Hydrate compressed array back to objects
         ALL_DATA = payload.rescues.map(row => {
             const sizeIdx = (row[8] !== undefined && row[8] !== null) ? row[8] : 4;
@@ -3193,7 +3207,9 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                 is_chipped: !!row[10],
                 id: row[12] || "",
                 // Still on the 24petconnect listing at the last build: its profile page exists.
-                listed: !!row[13]
+                listed: !!row[13],
+                // Intake / first listed / site updated, or null (rescueStayOf).
+                stay: rescueStayOf(rescuedById.get(row[12]), row[2])
             };
         });
 
@@ -3460,6 +3476,342 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         return '<a class="' + cls + '" href="https://24petconnect.com/chgoall/Details/CHGO/' + escapeHtml(row.id) + '" target="_blank" rel="noopener noreferrer" aria-label="View ' + escapeHtml(row.name) + ' on 24PetConnect">View</a>';
     }
 
+    // The "stay dates" helpers and the outcome badge's tap cycle, shared with
+    // index.html and removed.html (one copy, inlined at build time).
+        // Shared by index.html, removed.html and rescues.html: plain JavaScript, included inside
+    // each page's script (no script tag here, no Jinja expressions). One copy,
+    // inlined at build time, so the page and these helpers can never be out of
+    // step the way a separately cached .js file could.
+    // --- stay dates ---
+    // Pure helpers for a dog's stay: returned dogs, and the day the Fresh In
+    // clock starts (no DOM; tests/test_stay_dates_js.py runs this block under
+    // node). tz is the site timezone, passed in.
+    const FRESH_DAYS = 7;           // Fresh In lasts this many days
+    const LISTED_TAG_MIN_DAYS = 3;  // "Listed" tag: listed this long after intake
+    const STAY_ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+    // One formatter per timezone: building one per call cost ~280 ms over a
+    // full dataset. en-CA formats as YYYY-MM-DD.
+    const stayDayFormats = {};
+    function stayDateOf(ts, tz) {
+        if (typeof ts === 'string') return STAY_ISO_RE.test(ts) ? ts : null;
+        if (typeof ts === 'number' && isFinite(ts)) {
+            const fmt = stayDayFormats[tz]
+                || (stayDayFormats[tz] = new Intl.DateTimeFormat('en-CA', { timeZone: tz }));
+            return fmt.format(new Date(ts));
+        }
+        return null;
+    }
+
+    // Whole calendar days from one "YYYY-MM-DD" to another (b - a), or null.
+    function stayDayDiff(a, b) {
+        const ta = Date.parse(a + 'T00:00:00Z'), tb = Date.parse(b + 'T00:00:00Z');
+        return isFinite(ta) && isFinite(tb) ? Math.round((tb - ta) / 86400000) : null;
+    }
+
+    // Where a dog's Fresh In clock starts: the later of its intake date and
+    // the calendar day the site first listed it (24PetConnect lists some dogs
+    // days or weeks after intake). Returns { date, days, lateDays }: the start
+    // date, whole days from it to todayStr, and how many days after intake the
+    // listing came (0 when it starts at intake). A dog the site saw on an
+    // earlier stay starts at intake: first_seen is set once per dog and
+    // belongs to that first stay. null without a valid intake date or today.
+    function freshInfo(dog, todayStr, tz) {
+        const intake = typeof dog.date === 'string' ? dog.date.replace(/\//g, '-') : '';
+        if (!STAY_ISO_RE.test(intake)) return null;
+        let date = intake, lateDays = 0;
+        if (!(dog.prior_intakes && dog.prior_intakes.length > 0)) {
+            const seen = stayDateOf(dog.first_seen_ts, tz);
+            const gap = seen ? stayDayDiff(intake, seen) : null;
+            if (gap !== null && gap > 0) { date = seen; lateDays = gap; }
+        }
+        const days = stayDayDiff(date, todayStr);
+        return days === null ? null : { date: date, days: days, lateDays: lateDays };
+    }
+
+    // The "Listed" tag: only while the dog is in its Fresh In window, and only
+    // when the listing came LISTED_TAG_MIN_DAYS or more after intake.
+    function showListedTag(lateDays, freshDays) {
+        return lateDays >= LISTED_TAG_MIN_DAYS && freshDays >= 0 && freshDays < FRESH_DAYS;
+    }
+
+    // True when the dog's current stay is not its first: an earlier intake is
+    // on record, or it was first listed (first_seen_ts: epoch ms or a
+    // "YYYY-MM-DD" string) on a calendar day before this stay's intake.
+    function isLaterStay(dog, tz) {
+        if (dog.prior_intakes && dog.prior_intakes.length > 0) return true;
+        const seen = stayDateOf(dog.first_seen_ts, tz);
+        const intake = typeof dog.date === 'string' ? dog.date.replace(/\//g, '-') : '';
+        return !!seen && /^\d{4}-\d{2}-\d{2}$/.test(intake) && seen < intake;
+    }
+
+    // The Return chip's next step: 0 is "Return", 1..count the earlier dates
+    // newest first; after the oldest it wraps back to "Return". The days badge
+    // and the outcome badges step through their dates the same way.
+    function returnCycleStep(count, idx) {
+        if (!(count > 0)) return 0;
+        const i = Number.isInteger(idx) && idx >= 0 && idx <= count ? idx : 0;
+        return i >= count ? 0 : i + 1;
+    }
+
+    // The Return chip's text for one earlier stay. shownDate (and outcomeText,
+    // when the stay's outcome is on record) arrive formatted for display.
+    function returnStepText(shownDate, step, total, outcomeText) {
+        const many = total > 1;
+        const body = outcomeText ? `${shownDate} → ${outcomeText}` : `Earlier stay ${shownDate}`;
+        return {
+            text: body + (many ? ` · ${step}/${total}` : ''),
+            aria: `Earlier stay ${shownDate}` + (outcomeText ? `, ${outcomeText}` : '')
+                + (many ? `, ${step} of ${total}` : ''),
+        };
+    }
+
+    // How an earlier stay ended, as the site words it. The keys are the only
+    // categories the build writes (src/stays.py, OUTCOME_CATEGORIES).
+    const STAY_OUTCOME_LABELS = { Adopted: 'Adopted', Rescued: 'Rescued', RTO: 'RTO', Other: 'Left' };
+
+    // site_data's `po` ({earlier intake: [outcome date, category]}) as one
+    // "YYYY-MM-DD:Category" string per entry of priorIntakes, "" where that
+    // stay has no usable outcome. Keys that are not in priorIntakes are never
+    // read, and anything but a date and a known category is dropped, so only
+    // those two shapes reach the card.
+    function priorOutcomesOf(po, priorIntakes) {
+        const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+        return (priorIntakes || []).map(function (intake) {
+            const v = po && typeof po === 'object' && own(po, intake) ? po[intake] : null;
+            if (!Array.isArray(v) || typeof v[0] !== 'string' || typeof v[1] !== 'string') return '';
+            if (!STAY_ISO_RE.test(v[0]) || !own(STAY_OUTCOME_LABELS, v[1]) || v[0] < intake) return '';
+            return v[0] + ':' + v[1];
+        });
+    }
+
+    // "Jul 20" for a "YYYY-MM-DD" date, "Jan 5, 2027" with the year. "" for
+    // anything that is not a real date.
+    const stayShortFormats = {};
+    function stayShortDate(iso, withYear) {
+        const d = new Date(iso + 'T00:00:00Z');
+        if (!STAY_ISO_RE.test(iso || '') || !isFinite(d.getTime())) return '';
+        const key = withYear ? 'y' : 'n';
+        const fmt = stayShortFormats[key] || (stayShortFormats[key] = new Intl.DateTimeFormat('en-US', withYear
+            ? { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }
+            : { timeZone: 'UTC', month: 'short', day: 'numeric' }));
+        return fmt.format(d);
+    }
+
+    // "Adopted Jul 20" for one priorOutcomesOf entry; the year is added when
+    // it is not the intake's ("Adopted Jan 5, 2027"). "" for anything else.
+    function returnOutcomeText(intakeIso, entry) {
+        const m = /^(\d{4}-\d{2}-\d{2}):([A-Za-z]+)$/.exec(entry || '');
+        if (!m || !Object.prototype.hasOwnProperty.call(STAY_OUTCOME_LABELS, m[2])) return '';
+        const on = stayShortDate(m[1], String(intakeIso || '').slice(0, 4) !== m[1].slice(0, 4));
+        return on ? STAY_OUTCOME_LABELS[m[2]] + ' ' + on : '';
+    }
+
+    // What a tap on the days badge steps through, in order (the owner's call of
+    // 2026-12-14): the intake date the count runs from ("since"), then when the
+    // site first listed the dog ("listed"). null for a later stay: first_seen
+    // belongs to the dog's first stay, so that badge keeps its one-tap intake
+    // reveal and the Return chip carries the history. No "since" step without a
+    // valid intake date (the count is then a fallback, not a date we know). No
+    // "listed" step when a date-only first_seen would repeat the intake date; a
+    // timed one always adds the time. An empty array is a plain badge.
+    function daysBadgeSteps(dog, tz) {
+        if (isLaterStay(dog, tz)) return null;
+        const intake = typeof dog.date === 'string' ? dog.date.replace(/\//g, '-') : '';
+        const hasIntake = STAY_ISO_RE.test(intake);
+        const steps = [];
+        if (hasIntake) steps.push({ kind: 'since', date: intake });
+        const raw = dog.first_seen_ts;
+        const seen = stayDateOf(raw, tz);
+        if (seen) {
+            const timed = typeof raw === 'number';
+            if (timed || !hasIntake || seen !== intake) steps.push({ kind: 'listed', value: raw, timed: timed });
+        }
+        return steps;
+    }
+
+    // "Oct 5, 2026" for a "YYYY-MM-DD" date; with a time ("Dec 11, 2026,
+    // 2:31 PM") for an epoch-ms stamp, always in tz (the shelter's clock, so
+    // the badge agrees with the "Listed" tag and the intake date for every
+    // viewer). "" for anything else.
+    const stayTextFormats = {};
+    function stayDateText(value, tz) {
+        const timed = typeof value === 'number' && isFinite(value);
+        if (!timed && !(typeof value === 'string' && STAY_ISO_RE.test(value))) return '';
+        const key = timed ? tz : 'date';
+        const fmt = stayTextFormats[key] || (stayTextFormats[key] = new Intl.DateTimeFormat('en-US', timed
+            ? { timeZone: tz, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }
+            : { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }));
+        const d = new Date(timed ? value : value + 'T00:00:00Z');
+        // Newer ICU puts a narrow no-break space (U+202F) before AM/PM.
+        return isFinite(d.getTime()) ? fmt.format(d).replace(/\u202f/g, ' ') : '';
+    }
+
+    // The days badge's text for one step of daysBadgeSteps.
+    function daysStepText(step, tz) {
+        if (step.kind === 'since') {
+            const on = stayDateText(step.date, tz);
+            return { text: `Since ${on}`, aria: `At CACC since ${on}` };
+        }
+        const on = stayDateText(step.value, tz);
+        return { text: `Listed ${on}`, aria: `First listed on the site ${on}` };
+    }
+
+    // The steps a rendered badge carries: data-since (an ISO date) and
+    // data-listed (epoch ms, or an ISO date). Anything else is dropped.
+    function daysStepsFromAttrs(since, listed) {
+        const steps = [];
+        if (STAY_ISO_RE.test(since || '')) steps.push({ kind: 'since', date: since });
+        if (/^\d{9,16}$/.test(listed || '')) steps.push({ kind: 'listed', value: Number(listed), timed: true });
+        else if (STAY_ISO_RE.test(listed || '')) steps.push({ kind: 'listed', value: listed, timed: false });
+        return steps;
+    }
+
+    // --- Outcome badges (Adopted, RTO, Rescued, Removed) ---
+    // The owner's calls of 2026-12-15. A tap steps through the dog's dates in
+    // the order its story ran, then back to the resting label.
+    const OUTCOME_KINDS = { adopted: 'Adopted', rto: 'Returned', rescued: 'Rescued', removed: 'Removed' };
+
+    // The steps for one departed dog: { kind, date (intake), outcome,
+    // first_seen_ts, status_changed_ts, prior_intakes, partner }. In order:
+    //   outcome      Rescued only, when the badge rests on the partner's name
+    //   intake       the intake date
+    //   listed       when the site first listed the dog
+    //   stay         whole days from intake to outcome (opts.stay === false
+    //                leaves it out: the Removed page prints it on the card)
+    //   last_listed  Removed only: its "outcome" is the last day it was listed
+    //   updated      when the site recorded the status change. Never for
+    //                Removed: a dog that drops off the listing gets no new
+    //                stamp, so the stored one is an older, unrelated change.
+    // A step is skipped when its date is missing or cannot be right: no
+    // "listed" for a later stay (first_seen belongs to the first stay), for a
+    // date-only listing equal to the intake date, or for a listing dated after
+    // the outcome (backfilled rows); no "updated" dated before the outcome day;
+    // no "stay" when the outcome precedes the intake. [] is a plain badge.
+    function outcomeBadgeSteps(dog, tz, opts) {
+        if (!dog || !Object.prototype.hasOwnProperty.call(OUTCOME_KINDS, dog.kind)) return [];
+        const norm = v => (typeof v === 'string' ? v.replace(/\//g, '-') : '');
+        const intake = norm(dog.date), outcome = norm(dog.outcome);
+        const hasIntake = STAY_ISO_RE.test(intake), hasOutcome = STAY_ISO_RE.test(outcome);
+        const steps = [];
+        if (dog.kind === 'rescued' && dog.partner && hasOutcome) steps.push({ kind: 'outcome', date: outcome });
+        if (hasIntake) steps.push({ kind: 'intake', date: intake });
+        const raw = dog.first_seen_ts;
+        const seen = stayDateOf(raw, tz);
+        if (seen && !isLaterStay(dog, tz) && !(hasOutcome && seen > outcome)) {
+            if (typeof raw === 'number' || !hasIntake || seen !== intake) steps.push({ kind: 'listed', value: raw });
+        }
+        if (hasIntake && hasOutcome && !(opts && opts.stay === false)) {
+            const days = stayDayDiff(intake, outcome);
+            if (days !== null && days >= 0) steps.push({ kind: 'stay', days: days });
+        }
+        if (dog.kind === 'removed') {
+            if (hasOutcome) steps.push({ kind: 'last_listed', date: outcome });
+        } else {
+            const sc = dog.status_changed_ts;
+            const scDay = typeof sc === 'number' ? stayDateOf(sc, tz) : null;
+            if (scDay && !(hasOutcome && scDay < outcome)) steps.push({ kind: 'updated', value: sc });
+        }
+        return steps;
+    }
+
+    // The resting label: "Adopted Sep 28", "Adopted Today", and the year only
+    // when it is not today's ("Adopted Dec 30, 2025"). The bare word when the
+    // date is unusable; "" for an unknown kind.
+    function outcomeRestText(kind, outcomeIso, todayStr) {
+        if (!Object.prototype.hasOwnProperty.call(OUTCOME_KINDS, kind)) return '';
+        const word = OUTCOME_KINDS[kind];
+        const iso = typeof outcomeIso === 'string' ? outcomeIso.replace(/\//g, '-') : '';
+        if (iso && iso === todayStr) return word + ' Today';
+        const on = stayShortDate(iso, iso.slice(0, 4) !== String(todayStr || '').slice(0, 4));
+        return on ? word + ' ' + on : word;
+    }
+
+    // The badge's text for one step. Times are in tz (the shelter's clock).
+    function outcomeStepText(step, kind, tz) {
+        if (step.kind === 'outcome') return `${OUTCOME_KINDS[kind] || 'Left'} ${stayDateText(step.date, tz)}`;
+        if (step.kind === 'intake') return `Intake ${stayDateText(step.date, tz)}`;
+        if (step.kind === 'listed') return `Listed ${stayDateText(step.value, tz)}`;
+        if (step.kind === 'stay') {
+            if (step.days === 0) return 'Less than a day at CACC';
+            return step.days === 1 ? '1 day at CACC' : `${step.days} days at CACC`;
+        }
+        if (step.kind === 'last_listed') return `Last listed ${stayDateText(step.date, tz)}`;
+        if (step.kind === 'updated') return `Site updated ${stayDateText(step.value, tz)}`;
+        return '';
+    }
+
+    // The steps as one attribute value ("intake:2026-09-01|listed:1788…|stay:27")
+    // and back. Reading drops every token that is not a known kind with an ISO
+    // date, an epoch-ms number or a day count, so nothing else reaches the card.
+    function outcomeStepsAttr(steps) {
+        return (steps || []).map(function (s) {
+            if (s.kind === 'stay') return 'stay:' + s.days;
+            return s.kind + ':' + (s.kind === 'listed' || s.kind === 'updated' ? s.value : s.date);
+        }).join('|');
+    }
+    function outcomeStepsFromAttr(attr) {
+        const steps = [];
+        String(attr || '').split('|').forEach(function (token) {
+            const i = token.indexOf(':');
+            const kind = token.slice(0, i), v = token.slice(i + 1);
+            if (kind === 'outcome' || kind === 'intake' || kind === 'last_listed') {
+                if (STAY_ISO_RE.test(v)) steps.push({ kind: kind, date: v });
+            } else if (kind === 'listed') {
+                if (/^\d{9,16}$/.test(v)) steps.push({ kind: kind, value: Number(v) });
+                else if (STAY_ISO_RE.test(v)) steps.push({ kind: kind, value: v });
+            } else if (kind === 'updated') {
+                if (/^\d{9,16}$/.test(v)) steps.push({ kind: kind, value: Number(v) });
+            } else if (kind === 'stay') {
+                if (/^\d{1,5}$/.test(v)) steps.push({ kind: kind, days: Number(v) });
+            }
+        });
+        return steps;
+    }
+    // --- end stay dates ---
+
+    // Outcome badge: "Adopted Sep 28" → "Intake Sep 1, 2026" → "Listed …" →
+    // "27 days at CACC" → "Site updated …" → "Adopted Sep 28" (outcomeBadgeSteps).
+    // The badge is a <button>, so Enter and Space arrive here as clicks. Its
+    // visible text is its accessible name; #outcomeCycleLive announces each
+    // step. Text only, never markup: the resting text is kept as read from the
+    // label and put back the same way.
+    function cycleOutcomeBadge(el) {
+        const label = el.querySelector('.outcome-label');
+        const steps = outcomeStepsFromAttr(el.getAttribute('data-steps'));
+        if (!steps.length || !label) return;
+        if (el.dataset.rest == null) el.dataset.rest = label.textContent;
+        const step = returnCycleStep(steps.length, parseInt(el.dataset.step || '0', 10));
+        el.dataset.step = String(step);
+        const kind = el.getAttribute('data-kind') || '';
+        const text = step === 0 ? el.dataset.rest : outcomeStepText(steps[step - 1], kind, SITE_TZ);
+        label.textContent = text;
+        const live = document.getElementById('outcomeCycleLive');
+        if (live) live.textContent = text.trim();
+        track('outcome_badge_cycled', {
+            shown: step === 0 ? 'rest' : steps[step - 1].kind, total: steps.length,
+            status: Object.prototype.hasOwnProperty.call(OUTCOME_KINDS, kind) ? kind : 'unknown',
+            page: location.pathname,
+        });
+    }
+    document.addEventListener('click', function (e) {
+        const el = e.target.closest('.outcome-cycle');
+        if (el) cycleOutcomeBadge(el);
+    });
+
+    // The dates behind a rescue row's partner badge, from the dog's own record
+    // in site_data.json (keys d, fs, sc, pi, od). Only when that record is the
+    // stay this row describes (same outcome date), so a card never shows
+    // another stay's dates; otherwise null and the badge stays plain.
+    function rescueStayOf(item, rescueDate) {
+        if (!item || typeof item.od !== 'string' || item.od.replace(/\//g, '-') !== rescueDate) return null;
+        return {
+            d: item.d || '',
+            fs: item.fs || null,
+            sc: item.sc || null,
+            pi: Array.isArray(item.pi) ? item.pi.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) : []
+        };
+    }
+
     function renderTiles(data) {
         const sorted = [...data].sort((a, b) => new Date(b.date) - new Date(a.date));
         const grid = document.getElementById('recentGrid');
@@ -3545,11 +3897,26 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                 strayBadge = '<span class="' + strayClass + '" style="cursor:help" title="' + title + '">' + chipIcon + '<i class="fas fa-map-marker-alt"></i> Stray</span>';
             }
 
+            // Partner badge: a tap steps through the dog's dates (the owner's call
+            // of 2026-12-18; outcomeBadgeSteps and cycleOutcomeBadge in
+            // partials/stay_dates.html). No "Rescued <date>" step (partner: false)
+            // and no stay step: the card prints both. Without a usable date it
+            // stays a plain span. data-steps holds only regex-checked dates,
+            // numbers and step names.
+            const stay = row.stay;
+            const outcomeSteps = stay ? outcomeBadgeSteps({
+                kind: 'rescued', date: stay.d, outcome: row.date,
+                first_seen_ts: stay.fs, status_changed_ts: stay.sc, prior_intakes: stay.pi, partner: false,
+            }, SITE_TZ, { stay: false }) : [];
+            const partnerBadge = outcomeSteps.length
+                ? '<button type="button" class="status-rescue outcome-cycle" data-kind="rescued" data-steps="' + escapeHtml(outcomeStepsAttr(outcomeSteps)) + '" aria-describedby="outcomeCycleHint"><i class="fas fa-ambulance" aria-hidden="true"></i> <span class="visually-hidden outcome-rest-only">Rescued by </span><span class="outcome-label">' + escapeHtml(row.partner) + '</span></button>'
+                : '<span class="status-rescue" title="' + escapeHtml(row.partner) + '"><i class="fas fa-ambulance"></i> ' + escapeHtml(row.partner) + '</span>';
+
             card.innerHTML = '<div class="card-header' + headerExtra + '">' + nameHtml + '<span class="' + badgeClass + '">' + dateDisplay + '</span></div>'
                 + '<div class="breed-info"><span>' + escapeHtml(row.breed) + '</span>'
                 + (row.id ? '<span class="tag id">' + escapeHtml(row.id) + '</span>' : '') + '</div>'
                 + metaHtml
-                + '<div class="card-footer"><span class="status-rescue" title="' + escapeHtml(row.partner) + '"><i class="fas fa-ambulance"></i> ' + escapeHtml(row.partner) + '</span>' + strayBadge + '</div>';
+                + '<div class="card-footer">' + partnerBadge + strayBadge + '</div>';
             fragment.appendChild(card);
         });
         grid.appendChild(fragment);
