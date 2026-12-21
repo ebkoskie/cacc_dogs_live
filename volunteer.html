@@ -1410,6 +1410,7 @@
 .vol-status.ok { color: var(--success-text); }
 .vol-status.err { color: var(--danger-text); }
 .vol-back { display: inline-block; margin-top: 4px; font-weight: 600; }
+.vol-back[hidden] { display: none; }
 .vol-pending { list-style: none; margin: 0; padding: 0; }
 .vol-pending:empty { display: none; }
 .vol-pending li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--border); }
@@ -1420,6 +1421,109 @@
 #volPendingStatus:empty { display: none; }
 #volPendingRetry[hidden] { display: none; }
 #volPendingRetry { margin-top: 12px; }
+
+/* Med slips, the rules shared by index.html (the notes dialog's Meds tab) and
+   volunteer.html (partials/med_slips.html draws the nodes). Plain CSS, included in
+   each page's styles block. Where the panel and the bar sit, and the card pill, are each
+   page's own rules. Controls are 48px with 16px text. */
+.meds-panel[hidden], .meds-bar[hidden] { display: none; }
+.meds-panel:focus { outline: none; }
+.meds-panel h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.meds-panel h3:focus { outline: none; }
+.meds-panel h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meds-panel p { margin: 0 0 10px; line-height: 1.5; }
+.meds-panel .meds-muted, .meds-fine { color: var(--text-muted); font-size: 0.88rem; }
+.meds-hints { margin: 0 0 10px; padding-left: 1.2em; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+.meds-btn {
+    min-height: 48px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--accent); border: 1px solid var(--accent); flex: 1 1 auto; overflow-wrap: anywhere;
+}
+.meds-btn.primary { background: var(--accent); color: var(--on-accent); }
+.meds-btn[aria-disabled="true"] { cursor: progress; }
+.meds-btn:disabled { cursor: not-allowed; color: var(--text-muted); border-color: var(--border); }
+.meds-btn:focus-visible, .meds-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meds-link {
+    min-height: 44px; padding: 0 2px; font: inherit; font-size: 0.9rem; color: var(--text-muted); background: none; border: none;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.meds-photo { position: relative; margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 260px; background: var(--row-hover); }
+.meds-photo img { display: block; width: 100%; height: auto; transform-origin: center center; }
+.meds-photo.waiting img { max-height: 220px; width: auto; max-width: 100%; margin: 0 auto; }
+.meds-zoom { display: flex; gap: 6px; margin: -4px 0 12px; }
+.meds-zoom .meds-btn { flex: 0 0 auto; min-width: 48px; padding: 0 10px; }
+.meds-zoom .meds-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.meds-spinner { display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -3px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: meds-spin 0.9s linear infinite; }
+@keyframes meds-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .meds-spinner { animation: none; } }
+.meds-row { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; }
+.meds-row.removed { border-style: dashed; }
+.meds-row-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.meds-row-line span { overflow-wrap: anywhere; }
+.meds-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.meds-fields label, .meds-field-label { display: block; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 4px; }
+.meds-fields .wide { grid-column: 1 / -1; }
+.meds-fields select, .meds-fields input, .meds-search {
+    width: 100%; min-height: 48px; box-sizing: border-box; font: inherit; font-size: 16px;
+    padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+.meds-md { display: flex; gap: 6px; }
+.meds-fields [aria-invalid="true"], .meds-search[aria-invalid="true"] { border-color: var(--danger-text); }
+.meds-check { color: var(--warning-text); font-size: 0.85rem; margin-top: 4px; }
+.meds-check i { margin-right: 4px; }
+.meds-confirm { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.9rem; }
+.meds-confirm input { width: 22px; height: 22px; min-height: 0; }
+.meds-error { color: var(--danger-text); font-size: 0.88rem; margin: 4px 0 0; }
+.meds-dog-choices { display: grid; gap: 8px; margin: 0 0 12px; }
+.meds-search + .meds-dog-choices { margin-top: 8px; }
+.meds-dog-choices .meds-btn { text-align: left; font-weight: 500; width: 100%; }
+.meds-dog-choices .meds-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.meds-current { list-style: none; margin: 0 0 12px; padding: 0; }
+.meds-current li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.meds-current .meds-drug { display: block; font-size: 1.1rem; font-weight: 700; }
+.meds-ended summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--text-muted); }
+.meds-ended li, .meds-ended s { color: var(--text-muted); }
+.meds-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.meds-ask p { margin: 0; flex: 1 1 100%; font-weight: 600; }
+@media (max-width: 400px) {
+    .meds-fields { grid-template-columns: 1fr; }
+    .meds-bar .meds-btn { flex-basis: 100%; }
+}
+@media (max-height: 420px) {
+    .meds-photo { max-height: 140px; }
+}
+/* The Med slips card. Everything happens in the page: the panel never scrolls on its own, only a
+   zoomed photo does. While a review is open the bar with the save button sticks to the bottom of
+   the screen. Focused fields stay clear of the fixed header, the bar (--meds-bar, set by the
+   script) and an announcement card (partials/announce.html). */
+html {
+    scroll-padding-top: calc(var(--header-height) + 12px);
+    scroll-padding-bottom: max(var(--announce-offset, 0px), var(--meds-bar, 0px));
+}
+.vol-card h2:focus { outline: none; }
+.vol-card h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#volMeds .meds-panel > h3 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+.vol-meds-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+.vol-meds-actions .meds-btn { flex: 1 1 11em; }
+#volMeds .meds-link { min-height: 48px; }
+.vol-meds-dog { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--bg); }
+.vol-meds-dog h3 { font-size: 1.4rem; line-height: 1.25; margin-bottom: 4px; overflow-wrap: anywhere; }
+.vol-meds-dog p { margin: 0 0 4px; }
+.vol-meds-dog .meds-link { display: block; }
+.vol-meds-where { font-weight: 600; overflow-wrap: anywhere; }
+#volMeds .meds-photo { max-height: none; }
+#volMeds .meds-photo.zoomed { max-height: 60vh; }
+#volMeds .meds-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr)); }
+#volMeds .meds-zoom { flex-wrap: wrap; }
+#medsDiscard { width: 100%; margin-top: 6px; }
+.meds-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+.meds-bar.sticky {
+    position: sticky; bottom: 0; z-index: 5; margin: 12px -18px -18px;
+    padding: 12px 18px max(12px, env(safe-area-inset-bottom)); background: var(--row);
+    border-top: 1px solid var(--border); border-radius: 0 0 12px 12px;
+}
+/* Short screens (landscape, or the keyboard is open): the bar would cover the field being filled. */
+.keyboard .meds-bar.sticky { position: static; }
+@media (max-height: 480px) { .meds-bar.sticky { position: static; } }
 
     </style></head><body><a class=skip-link href=#main-content>Skip to main content</a><style>
     @font-face {
@@ -1810,7 +1914,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volPending><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volGuidelines><h2>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 21, 2026 03:32 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volMeds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volGuidelines><h2 id=volGuidelinesTitle tabindex=-1>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 21, 2026 03:51 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -1932,10 +2036,10 @@
         //   volunteer_reconnect       "Reconnect" on volunteer.html: the device was signed in, the session ended {}
         //   adopt_pending_set         "Adopt pending" switch in the notes dialog, after the Worker answered (signed-in volunteers) {pending, ok, reason?}
         //   meds_badge_clicked        med-slip pill on a dog card (signed-in volunteers; no dog id) {}
-        //   med_slip_scan_started     a med-slip photo was taken or chosen and sent {source: camera|library, via: empty|retake|rotate|again|retry}
-        //   med_slip_scanned          the Worker answered a med-slip scan       {ok, reason?, ms, rows, flagged, slip: this|other|none}
-        //   med_slip_review_closed    the med-slip review ended without a save  {how: discard|leave}
-        //   med_slip_set              "Put on file" or Remove, after the Worker answered {ok, reason?, from: scan|hand|edit|remove, rows, edited, added, removed, review_ms, dog: this|other}
+        //   med_slip_scan_started     a med-slip photo was taken or chosen and sent {page: dashboard|volunteers, source: camera|library, via: empty|retake|rotate|again|retry|another}
+        //   med_slip_scanned          the Worker answered a med-slip scan       {page: dashboard|volunteers, ok, reason?, ms, rows, flagged, slip: this|other|none, on volunteers current|unlisted|none}
+        //   med_slip_review_closed    the med-slip review ended without a save  {page: dashboard|volunteers, how: discard|leave}
+        //   med_slip_set              "Put on file" or Remove, after the Worker answered {page: dashboard|volunteers, ok, reason?, from: scan|hand|edit|remove|wrong_dog, rows, edited, added, removed, review_ms, dog: this|other, on volunteers auto|overridden|picked}
         //   pwa_installed             browser's appinstalled event (Chrome/Edge) {page}
         //   pwa_launched              first page load of a session in an installed window {platform: ios|android|other, page}
         //   pwa_refresh_clicked       Reload control or "Updated · Refresh" pill {reason: manual|new_build, page}
@@ -2576,9 +2680,11 @@
         }
 
         // The med-slip readings in an `overlay` answer (docs/plans/med-slips.md):
-        // { ready: true, guidelines, slips: Map of dog id -> reading }, or null
-        // unless the answer is version 2, says meds: 1 (the Worker knows med
-        // slips), and every reading in it has its shape. A reading is
+        // { ready: true, guidelines, scanAny, slips: Map of dog id -> reading }, or
+        // null unless the answer is version 2, says meds: 1 (the Worker knows med
+        // slips), and every reading in it has its shape. scanAny is true only for
+        // exactly 1: this Worker reads a slip without being told the dog, and
+        // takes a revision with a removal. A reading is
         // { intake, seen, edited (or null), source, matched, rev, rows }; each row
         // { drug, dose?, freq?, start?, end?, mark }. A reading matches a dog on its
         // own `intake` (adoptPendingMatch works for both). Drug keys are checked for
@@ -2626,7 +2732,7 @@
                 if (rows.some(r => r === null)) return null;
                 slips.set(id, { intake: m.intake, seen: m.seen, edited: m.edited || null, source: m.source, matched: m.matched, rev: m.rev, rows: rows });
             }
-            return { ready: true, guidelines: overlay.guidelines, slips: slips };
+            return { ready: true, guidelines: overlay.guidelines, scanAny: overlay.scanAny === 1, slips: slips };
         }
 
         // The one match rule, shared by the dashboard and the Volunteers page: a
@@ -2705,9 +2811,12 @@
             $('volAcceptStatus').textContent = '';
             $('volAcceptStatus').className = 'vol-status';
             $('volAccept').hidden = true;
-            pendingSeq++;   // a list still loading belongs to the previous sign-in
+            listSeq++;   // a list still loading belongs to the previous sign-in
+            lists = null;
+            listState = 'loading';
             $('volPendingList').replaceChildren();
             setPending('', '', false);
+            medsForget();
         }
         function setPending(text, kind, retry) {
             const el = $('volPendingStatus');
@@ -2720,7 +2829,37 @@
         // site_data.json, by the same rule as the dashboard
         // (Volunteer.adoptPendingMatch: in the shelter now, same stay). Oldest
         // first. Text only; nothing here is stored or sent to analytics.
-        let pendingSeq = 0;
+        // One load (loadLists) feeds this card and the Med slips card.
+        const REFRESH_MS = 5 * 60 * 1000;   // a tab that comes back after this asks again
+        let listSeq = 0;
+        let lists = null;        // { dogs, slips, known, scanAny, guidelines, at }, or null until loaded
+        let listState = 'loading';          // 'loading' | 'failed' | 'ready'
+
+        // The dogs in the shelter now, from the public site_data.json, in the shape
+        // the med-slip flow uses. Throws when the file is not what this page expects.
+        function shelterDogs(payload) {
+            const meta = payload && payload.meta;
+            const text = (v) => (typeof v === 'string' ? v : '');
+            if (!meta || !Array.isArray(meta.s) || !Array.isArray(payload.dogs)) throw new Error('site data');
+            const dogs = [];
+            payload.dogs.forEach((item) => {
+                if (!item || typeof item.id !== 'string') return;
+                const status = meta.s[item.s];
+                const active = status === 'Available' || status === 'Pending';
+                if (!active) return;
+                const intake = text(item.d).replace(/\//g, '-');
+                dogs.push({
+                    id: item.id, name: text(item.n), breed: text((meta.b || [])[item.b]), pk: text(item.pk), pd: text(item.pd),
+                    is_active: active, _intakeIso: /^\d{4}-\d{2}-\d{2}$/.test(intake) ? intake : '',
+                });
+            });
+            return dogs;
+        }
+        async function fetchDogs(fresh) {
+            const r = await fetch('site_data.json', fresh ? { cache: 'no-cache' } : undefined);
+            if (!r.ok) throw new Error('site data');
+            return shelterDogs(await r.json());
+        }
         function pendingRow(dog) {
             const li = document.createElement('li');
             const name = document.createElement('span');
@@ -2738,57 +2877,1616 @@
             li.append(name, id, where);
             return li;
         }
-        async function loadPending() {
-            const seq = ++pendingSeq;
-            $('volPendingList').replaceChildren();
-            setPending('Loading…', '', false);
+        // `quiet`: a background refresh. It keeps what is drawn when it fails, and
+        // never redraws a med-slip reading or review.
+        async function loadLists(quiet) {
+            const seq = ++listSeq;
+            const changes = slipChanges;
+            if (!quiet) {
+                $('volPendingList').replaceChildren();
+                setPending('Loading…', '', false);
+                listState = 'loading';
+                medsDraw(false);
+            }
             let overlay;
-            let payload;
+            let dogs;
             try {
-                [overlay, payload] = await Promise.all([
-                    Volunteer.call('overlay', {}),
-                    fetch('site_data.json').then((r) => {
-                        if (!r.ok) throw new Error('site data');
-                        return r.json();
-                    }),
-                ]);
+                [overlay, dogs] = await Promise.all([Volunteer.call('overlay', {}), fetchDogs(false)]);
             } catch (e) {
-                if (seq !== pendingSeq) return;
+                if (seq !== listSeq) return;
                 if (e && e.code === 'signed_out') { renderSignedOut(true); return; }
+                if (quiet) return;
                 setPending(e && e.code === 'refused' && e.status === 429
                     ? 'Too many requests from your account just now. Wait a minute and try again.'
                     : "The list didn't load. Check your connection and try again.", 'err', true);
+                listState = 'failed';
+                medsDraw(false);
                 return;
             }
-            if (seq !== pendingSeq) return;
+            if (seq !== listSeq) return;
+            const meds = Volunteer.medSlips(overlay);
+            lists = {
+                dogs, known: !!meds, scanAny: !!(meds && meds.scanAny), guidelines: !!(meds && meds.guidelines), at: Date.now(),
+                // Readings put on file or taken off while this answer was on its way are newer than it.
+                slips: changes !== slipChanges && lists ? lists.slips : (meds ? meds.slips : new Map()),
+            };
+            listState = 'ready';
+            drawAdoptMarks(overlay, dogs);
+            if (!medsDrafts.size && !medsDone) medsDraw(false);
+        }
+        function drawAdoptMarks(overlay, dogs) {
             const marks = Volunteer.adoptPendingMarks(overlay);
             if (!marks) {
                 // An older Worker, or an answer this page does not understand.
                 setPending("Adopt pending isn't available yet.", '', false);
                 return;
             }
-            const meta = payload && payload.meta;
-            const statuses = meta && Array.isArray(meta.s) ? meta.s : [];
             const rows = [];
-            (payload && Array.isArray(payload.dogs) ? payload.dogs : []).forEach((item) => {
-                if (!item || typeof item.id !== 'string') return;
-                const mark = marks.get(item.id);
-                if (!mark) return;
-                const status = statuses[item.s];
-                const active = status === 'Available' || status === 'Pending';
-                const intake = typeof item.d === 'string' ? item.d.replace(/\//g, '-') : '';
-                if (!Volunteer.adoptPendingMatch(mark, intake, active)) return;
-                rows.push({
-                    id: item.id,
-                    name: typeof item.n === 'string' ? item.n : '',
-                    kennel: typeof item.pk === 'string' ? item.pk : '',
-                    since: mark.since,
-                });
+            dogs.forEach((dog) => {
+                const mark = marks.get(dog.id);
+                if (!Volunteer.adoptPendingMatch(mark, dog._intakeIso, dog.is_active)) return;
+                rows.push({ id: dog.id, name: dog.name, kennel: dog.pk, since: mark.since });
             });
             rows.sort((a, b) => (a.since < b.since ? -1 : a.since > b.since ? 1 : a.id.localeCompare(b.id)));
             $('volPendingList').replaceChildren(...rows.map(pendingRow));
             setPending(rows.length ? '' : 'No dogs are marked adopt pending right now.', '', false);
         }
+
+        // --- med slips on this page ---
+        // Scan a slip and the number on it finds the dog (docs/plans/med-slips.md, the
+        // decisions of 2026-12-21). The scan, the review and the save are shared with the
+        // dashboard; this part finds the dog and draws the start, the dog at the top of the
+        // review, and the reading that was just put on file. There is one draft at a time, under
+        // the key null. The same rules hold: text only, nothing stored, no dog id in an event.
+            // Shared by index.html (the notes dialog's Meds tab) and volunteer.html: plain JavaScript,
+    // included inside each page's script (no script tag here, no Jinja expressions). One copy,
+    // inlined at build time.
+    // --- med slips shared ---
+    // The scan, the review and the save of a med slip (docs/plans/med-slips.md). The page around it
+    // is reached through one object the page defines, `medsHost`, and nothing else:
+    //   page          'dashboard' | 'volunteers'
+    //   dog(id)       the dog with that id, or null: { id, name, breed, pk, is_active, _intakeIso }
+    //   dogs()        every dog the page knows, in that shape
+    //   slip(dog)     the reading on file for the dog's current stay, or null
+    //   store(id, m)  keeps a reading the Worker just returned
+    //   call(name, body), upload(input, blob, signal)   the page's guarded Worker callers
+    //   signedOut()   the sign-in ended: remove everything volunteer-only
+    //   reload()      fetch the readings again (a promise)
+    //   shows(draft)  is this draft what the panel shows?
+    //   draw(focus)   redraw the panel
+    //   settle(draft, signal)   a reading came back: choose its dog from draft.slipDog
+    //                 (medsSetTarget) and return, or resolve to, the event's `slip` value;
+    //                 signal is aborted when the volunteer cancels
+    //   head(draft, dog, parts)  the top of the review, above the photo; false: draw nothing below it
+    //   onFile(draft, target)   the reading was put on file for `target`
+    // On the dashboard a draft belongs to the dialog's dog (dogId). On the Volunteers page there is
+    // one draft and dogId is null: its dog is only ever `target`.
+    // The page also has the nodes #medsPanel, #medsBar, #medsLive and #medsFile.
+    // Rules: createElement and textContent only; nothing in browser storage; the photo stays in
+    // this tab's memory; no event carries a dog id.
+    //
+    // MED_DRUGS mirrors volunteer-worker/src/meds/formulary.ts (pinned equal by
+    // tests/test_volunteer_site.py): [key, type, name, short], where short is the
+    // formulary's display form of an abbreviation, shown as written after the name,
+    // or '' for none (group entries such as ear_medication show no product name).
+    const MED_DRUGS = [
+        ['doxycycline', 'antibiotic', 'Doxycycline', 'Doxy'],
+        ['enrofloxacin', 'antibiotic', 'Enrofloxacin', 'Enro'],
+        ['amoxicillin', 'antibiotic', 'Amoxicillin', 'Amoxi'],
+        ['amoxicillin_clavulanate', 'antibiotic', 'Amoxicillin-clavulanate', 'Clavamox'],
+        ['cephalexin', 'antibiotic', 'Cephalexin', 'Keflex'],
+        ['clindamycin', 'antibiotic', 'Clindamycin', 'Clinda'],
+        ['metronidazole', 'antibiotic', 'Metronidazole', 'Metro'],
+        ['azithromycin', 'antibiotic', 'Azithromycin', 'Azithro'],
+        ['cefpodoxime', 'antibiotic', 'Cefpodoxime', 'Simplicef'],
+        ['cefovecin', 'antibiotic', 'Cefovecin', 'Convenia'],
+        ['sulfamethoxazole_trimethoprim', 'antibiotic', 'Trimethoprim-sulfa', 'TMS'],
+        ['minocycline', 'antibiotic', 'Minocycline', 'Mino'],
+        ['marbofloxacin', 'antibiotic', 'Marbofloxacin', 'Zeniquin'],
+        ['tylosin', 'antibiotic', 'Tylosin', 'Tylan'],
+        ['trazodone', 'behavior', 'Trazodone', 'Traz'],
+        ['gabapentin', 'behavior', 'Gabapentin', 'Gaba'],
+        ['clonidine', 'behavior', 'Clonidine', ''],
+        ['fluoxetine', 'behavior', 'Fluoxetine', 'Prozac'],
+        ['acepromazine', 'behavior', 'Acepromazine', 'Ace'],
+        ['alprazolam', 'behavior', 'Alprazolam', 'Xanax'],
+        ['sertraline', 'behavior', 'Sertraline', 'Zoloft'],
+        ['clomipramine', 'behavior', 'Clomipramine', 'Clomicalm'],
+        ['melatonin', 'behavior', 'Melatonin', ''],
+        ['lotilaner', 'parasite', 'Lotilaner', 'Credelio'],
+        ['pyrantel', 'parasite', 'Pyrantel', ''],
+        ['fenbendazole', 'parasite', 'Fenbendazole', 'Panacur'],
+        ['praziquantel', 'parasite', 'Praziquantel', ''],
+        ['ponazuril', 'parasite', 'Ponazuril', 'Marquis'],
+        ['sulfadimethoxine', 'parasite', 'Sulfadimethoxine', 'Albon'],
+        ['toltrazuril', 'parasite', 'Toltrazuril', 'Baycox'],
+        ['afoxolaner', 'parasite', 'Afoxolaner', 'NexGard'],
+        ['fluralaner', 'parasite', 'Fluralaner', 'Bravecto'],
+        ['sarolaner', 'parasite', 'Sarolaner', 'Simparica'],
+        ['nitenpyram', 'parasite', 'Nitenpyram', 'Capstar'],
+        ['fipronil', 'parasite', 'Fipronil', 'Frontline'],
+        ['imidacloprid', 'parasite', 'Imidacloprid', 'Advantage'],
+        ['spinosad', 'parasite', 'Spinosad', 'Comfortis'],
+        ['ivermectin', 'parasite', 'Ivermectin', ''],
+        ['milbemycin', 'parasite', 'Milbemycin', ''],
+        ['moxidectin', 'parasite', 'Moxidectin', ''],
+        ['selamectin', 'parasite', 'Selamectin', 'Revolution'],
+        ['melarsomine', 'parasite', 'Melarsomine', 'Immiticide'],
+        ['carprofen', 'pain', 'Carprofen', 'Rimadyl'],
+        ['meloxicam', 'pain', 'Meloxicam', 'Metacam'],
+        ['tramadol', 'pain', 'Tramadol', 'Tram'],
+        ['grapiprant', 'pain', 'Grapiprant', 'Galliprant'],
+        ['deracoxib', 'pain', 'Deracoxib', 'Deramaxx'],
+        ['firocoxib', 'pain', 'Firocoxib', 'Previcox'],
+        ['robenacoxib', 'pain', 'Robenacoxib', 'Onsior'],
+        ['amantadine', 'pain', 'Amantadine', ''],
+        ['methocarbamol', 'pain', 'Methocarbamol', 'Robaxin'],
+        ['prednisone', 'other', 'Prednisone', ''],
+        ['famotidine', 'other', 'Famotidine', 'Pepcid'],
+        ['omeprazole', 'other', 'Omeprazole', 'Prilosec'],
+        ['maropitant', 'other', 'Maropitant', 'Cerenia'],
+        ['prednisolone', 'other', 'Prednisolone', ''],
+        ['dexamethasone', 'other', 'Dexamethasone', 'Dex'],
+        ['oclacitinib', 'other', 'Oclacitinib', 'Apoquel'],
+        ['diphenhydramine', 'other', 'Diphenhydramine', 'Benadryl'],
+        ['hydroxyzine', 'other', 'Hydroxyzine', ''],
+        ['cetirizine', 'other', 'Cetirizine', 'Zyrtec'],
+        ['ondansetron', 'other', 'Ondansetron', 'Zofran'],
+        ['sucralfate', 'other', 'Sucralfate', 'Carafate'],
+        ['metoclopramide', 'other', 'Metoclopramide', 'Reglan'],
+        ['probiotic', 'other', 'Probiotic', ''],
+        ['kaolin_pectin', 'other', 'Kaolin-pectin', ''],
+        ['mirtazapine', 'other', 'Mirtazapine', 'Mirt'],
+        ['capromorelin', 'other', 'Capromorelin', 'Entyce'],
+        ['hydrocodone', 'other', 'Hydrocodone', 'Hycodan'],
+        ['butorphanol', 'other', 'Butorphanol', 'Torbutrol'],
+        ['trimeprazine_prednisolone', 'other', 'Trimeprazine-prednisolone', 'Temaril-P'],
+        ['pimobendan', 'other', 'Pimobendan', 'Vetmedin'],
+        ['furosemide', 'other', 'Furosemide', 'Lasix'],
+        ['phenobarbital', 'other', 'Phenobarbital', 'Pheno'],
+        ['levetiracetam', 'other', 'Levetiracetam', 'Keppra'],
+        ['levothyroxine', 'other', 'Levothyroxine', 'Thyro-Tabs'],
+        ['phenylpropanolamine', 'other', 'Phenylpropanolamine', 'Proin'],
+        ['ketoconazole', 'other', 'Ketoconazole', 'Keto'],
+        ['terbinafine', 'other', 'Terbinafine', ''],
+        ['itraconazole', 'other', 'Itraconazole', 'Itra'],
+        ['lime_sulfur', 'other', 'Lime sulfur', ''],
+        ['ear_medication', 'other', 'Ear medication', ''],
+        ['eye_medication', 'other', 'Eye medication', ''],
+    ];
+    // Card label and dot per type, in the order the dots are drawn.
+    const MED_TYPES = [
+        ['antibiotic', 'Antibiotic'], ['behavior', 'Behavior med'], ['parasite', 'Parasite med'],
+        ['pain', 'Pain med'], ['other', 'On meds'],
+    ];
+    const MED_OTHER_LABEL = 'Other medication (see the kennel slip)';
+    const MED_FREQS = [
+        ['SID', 'once a day'], ['BID', 'twice a day'], ['TID', 'three times a day'],
+        ['QID', 'four times a day'], ['PRN', 'as needed'], ['OTHER', 'another schedule'],
+    ];
+    const MED_MARKS = [['none', 'None'], ['line', 'Crossed out'], ['x', 'X']];
+    const MED_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MEDS_SLOW_MS = 15000;    // "Still reading" after this
+    const MEDS_ABORT_MS = 60000;   // the page gives up on a scan after this
+    const MEDS_SAVE_MS = 30000;    // the page stops waiting for a save after this
+    const MEDS_RELOAD_MS = 10000;  // and for the readings it then fetches after this
+    const MEDS_MAX_SIDE = 2048;   // like upload.html's walk-sheet photos
+    const MEDS_QUALITY = 0.85;
+    const MEDS_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+    const MEDS_MAX_ROWS = 8;       // meds.set's MAX_ROWS (volunteer-worker/src/meds/normalize.ts)
+
+    let medsStatus = '';           // a line shown once at the top of the panel
+    let medsSetSeq = 0;            // guards a late answer to a save
+    let medsRowSeq = 0;
+    const medsDrafts = new Map();  // dog id -> draft (photo, reading, edits); memory only
+
+    function medsEl(id) { return document.getElementById(id); }
+    function medsDrug(key) { return MED_DRUGS.find(d => d[0] === key) || null; }
+    function medsTypeOf(key) { const d = medsDrug(key); return d ? d[1] : 'other'; }
+    function medsTypeLabel(type) { const t = MED_TYPES.find(x => x[0] === type); return t ? t[1] : 'On meds'; }
+    function medsDrugName(key) {
+        const d = medsDrug(key);
+        if (!d) return MED_OTHER_LABEL;
+        return d[3] ? `${d[2]} (${d[3]})` : d[2];
+    }
+    function medsShort(iso) { return MEDS_DATE_RE.test(iso || '') ? formatSiteDate(iso, { month: 'short', day: 'numeric' }) : ''; }
+    function medsFreqText(code) { const f = MED_FREQS.find(x => x[0] === code); return f ? `${f[1]} (${f[0]})` : ''; }
+
+    function medsAnnounce(text) {
+        const live = medsEl('medsLive');
+        if (!live) return;
+        live.textContent = '';
+        setTimeout(() => { live.textContent = text; }, 50);
+    }
+
+    function medsDropDraft(d) {
+        if (!d) return;
+        if (d.controller) { try { d.controller.abort(); } catch (e) { /* already done */ } }
+        if (d.timers) d.timers.forEach(clearTimeout);
+        if (d.url) URL.revokeObjectURL(d.url);
+        d.url = null;
+        if (d.views) Object.values(d.views).forEach(u => URL.revokeObjectURL(u));
+        d.views = null;
+    }
+
+    // ---- the dog a draft is for -------------------------------------------
+
+    // Chooses the draft's dog (null: none) and notes the reading that dog has now.
+    function medsSetTarget(d, id, matched) {
+        d.target = id;
+        d.matched = matched;
+        d.whichError = false;
+        medsCapture(d);
+    }
+
+    // What this draft would replace, as the volunteer is shown it: the revision and the date
+    // (null and '' for none). A save sends this revision, never a fresher one, so a reading
+    // that arrives in the background during a review is refused by the Worker (409), not
+    // overwritten unseen.
+    function medsCapture(d) {
+        const dog = d.target ? medsHost.dog(d.target) : null;
+        const slip = dog ? medsHost.slip(dog) : null;
+        d.rev = slip ? slip.rev : null;
+        d.replaces = slip ? slip.seen : '';
+    }
+
+    function medsReplacesText(d) {
+        const dog = d.target ? medsHost.dog(d.target) : null;
+        if (!dog || !d.replaces || d.from === 'edit') return '';
+        return `${dog.name || dog.id} has a reading from ${medsShort(d.replaces)}. This replaces it.`;
+    }
+
+    // Which dog a slip is for, on the Volunteers page: the number read from it, the dogs in the
+    // shelter now, and the readings on file (a Map of dog id -> reading). The number must be
+    // exactly a dog's; a number one digit off is never corrected here, only offered by the search.
+    //   { kind: 'matched' | 'no_intake' | 'unlisted' | 'unreadable', id, reading }
+    function medsFindDog(slipDog, dogs, readings) {
+        if (!slipDog) return { kind: 'unreadable', id: null, reading: null };
+        const dog = dogs.find(x => String(x.id) === slipDog && x.is_active === true);
+        if (!dog) return { kind: 'unlisted', id: null, reading: null };
+        if (!dog._intakeIso) return { kind: 'no_intake', id: slipDog, reading: null };
+        return { kind: 'matched', id: slipDog, reading: medsReadingFor(dog, readings) };
+    }
+
+    // The reading on file for this stay; one from an earlier stay (another intake date) is not it.
+    function medsReadingFor(dog, readings) {
+        const slip = dog && dog.is_active === true && dog._intakeIso ? readings.get(String(dog.id)) : null;
+        return slip && slip.intake === dog._intakeIso ? slip : null;
+    }
+
+    // A dog's name where only the name is shown, with the ID when the name alone could be another
+    // dog's: "Unknown", or a name two dogs in the shelter share.
+    function medsNeedsId(dog) {
+        const name = (dog.name || '').trim().toLowerCase();
+        return !!name && (name === 'unknown'
+            || medsHost.dogs().filter(x => x.is_active === true && (x.name || '').trim().toLowerCase() === name).length > 1);
+    }
+    function medsCallName(dog) {
+        if (!dog.name) return String(dog.id);
+        return medsNeedsId(dog) ? `${dog.name} (${dog.id})` : dog.name;
+    }
+
+    // The save button names the dog, and on the Volunteers page says when a reading is replaced.
+    function medsSaveLabel(d) {
+        const dog = d.target ? medsHost.dog(d.target) : null;
+        if (!dog) return 'Put on file';
+        if (medsHost.page !== 'volunteers') return `Put on file for ${dog.name || dog.id}`;
+        if (!d.replaces) return `Put on file for ${medsCallName(dog)}`;
+        return !dog.name || medsNeedsId(dog) ? `Replace the reading for ${medsCallName(dog)}` : `Replace ${dog.name}'s reading`;
+    }
+
+    // How the draft's dog was chosen, for the events (never which dog): on the dashboard, the
+    // dialog's dog or another; on the Volunteers page, the slip's number, someone overruling it,
+    // or the search because the number named no dog.
+    function medsDogHow(d) {
+        if (medsHost.page !== 'volunteers') return d.target === d.dogId ? 'this' : 'other';
+        if (!d.auto) return 'picked';
+        return d.target === d.auto ? 'auto' : 'overridden';
+    }
+
+    // Settles with the promise, or rejects with code 'timeout' after `ms`.
+    function medsWithin(promise, ms) {
+        let timer = null;
+        const late = new Promise((_, reject) => {
+            timer = setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; reject(e); }, ms);
+        });
+        return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+    }
+
+    // ---- drawing helpers --------------------------------------------------
+
+    // Redraws the panel and the bar. `build(parts, actions)` fills them and returns what to focus:
+    // 'heading', a node, or null for the heading. `focus` true: move focus there (a change of view);
+    // an element id: focus that after the redraw; false: the control that had focus gets it back
+    // (controls keep stable ids).
+    function medsPaint(focus, build) {
+        const panel = medsEl('medsPanel');
+        const bar = medsEl('medsBar');
+        const active = document.activeElement;
+        const keep = typeof focus === 'string' ? focus
+            : (!focus && active && active.id && (panel.contains(active) || bar.contains(active)) ? active.id : null);
+        panel.removeAttribute('aria-busy');
+        const parts = [];
+        const actions = [];
+        if (medsStatus) parts.push(medsP(medsStatus, 'meds-muted'));
+        const target = build(parts, actions);
+        panel.replaceChildren(...parts);
+        bar.replaceChildren(...actions);
+        bar.hidden = !actions.length;
+        if (keep) {
+            const again = medsEl(keep);
+            if (again) again.focus({ preventScroll: typeof focus !== 'string' });
+        } else if (focus) {
+            const t = target === 'heading' ? medsEl('medsHeading') : (target || medsEl('medsHeading'));
+            if (t) t.focus({ preventScroll: false });
+        }
+    }
+
+    function medsButton(text, primary, onClick) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'meds-btn' + (primary ? ' primary' : '');
+        b.textContent = text;
+        b.addEventListener('click', onClick);
+        return b;
+    }
+    function medsLinkButton(text, onClick) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'meds-link';
+        b.textContent = text;
+        b.addEventListener('click', onClick);
+        return b;
+    }
+    function medsP(text, cls) {
+        const p = document.createElement('p');
+        if (cls) p.className = cls;
+        p.textContent = text;
+        return p;
+    }
+    function medsHeading(text) {
+        const h = document.createElement('h3');
+        h.id = 'medsHeading';
+        h.tabIndex = -1;
+        h.textContent = text;
+        return h;
+    }
+    function medsPhoto(d, waiting) {
+        const box = document.createElement('div');
+        box.className = 'meds-photo' + (waiting ? ' waiting' : '');
+        const img = document.createElement('img');
+        img.alt = 'Your photo of the slip';
+        // The URL is revoked when the dialog closes; the photo itself stays in the draft.
+        if (!d.url && d.blob) d.url = URL.createObjectURL(d.blob);
+        if (d.url) img.src = d.url;
+        box.append(img);
+        return box;
+    }
+
+    function medsRowLine(row) {
+        const bits = [];
+        if (row.dose) bits.push(String(row.dose));
+        if (row.freq) bits.push(medsFreqText(row.freq));
+        if (row.start && row.end) bits.push(`${medsShort(row.start)} to ${medsShort(row.end)}`);
+        else if (row.start) bits.push(`from ${medsShort(row.start)}, no end date`);
+        else if (row.end) bits.push(`until ${medsShort(row.end)}`);
+        return bits.join(' · ');
+    }
+
+    // ---- capture ----------------------------------------------------------
+    // One hidden input, two buttons: Android Chromium offers only the gallery for
+    // a plain image input, so `capture` is set per button (templates/upload.html).
+    // click() runs inside the user's tap, as iOS Safari requires.
+
+    let medsPickVia = 'empty';
+    let medsPickSource = 'camera';
+    function medsPick(camera, via) {
+        const input = medsEl('medsFile');
+        if (!input) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            medsStatus = 'You\'re offline. Connect, then scan the slip.';
+            medsHost.draw(true);
+            return;
+        }
+        medsStatus = '';
+        medsPickVia = via;
+        medsPickSource = camera ? 'camera' : 'library';
+        if (camera) input.setAttribute('capture', 'environment');
+        else input.removeAttribute('capture');
+        input.value = '';
+        input.click();
+    }
+
+    // The canvas step: decode with the photo's own orientation, scale the
+    // longest side to 2048 px, turn, re-encode as JPEG 0.85. Re-encoding drops
+    // EXIF, location included. Mirrored by scripts/eval_med_slip_ocr.py.
+    async function medsPrepare(file, turn) {
+        const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const deg = turn === null ? (bmp.height > bmp.width ? 90 : 0) : turn;
+        const quarter = deg % 180 !== 0;
+        const scale = Math.min(1, MEDS_MAX_SIDE / Math.max(bmp.width, bmp.height));
+        const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = quarter ? h : w;
+        canvas.height = quarter ? w : h;
+        const ctx = canvas.getContext('2d');
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(deg * Math.PI / 180);
+        ctx.drawImage(bmp, -w / 2, -h / 2, w, h);
+        if (bmp.close) bmp.close();
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', MEDS_QUALITY));
+        if (!blob) throw new Error('encode failed');
+        return { blob, turn: deg };
+    }
+
+    // A photo was taken or chosen: a new draft, read at once.
+    async function medsStart(dogId, file) {
+        const old = medsDrafts.get(dogId);
+        medsDropDraft(old);
+        const d = { dogId, file, turn: null, blob: null, url: null, mode: 'reading', source: medsPickSource, via: medsPickVia, from: 'scan' };
+        medsDrafts.set(d.dogId, d);
+        await medsScan(d, medsPickVia);
+    }
+
+    // Prepares (or re-prepares after Rotate) the photo, then sends it at once.
+    async function medsScan(d, via) {
+        d.mode = 'reading';
+        d.error = null;
+        try {
+            const out = await medsPrepare(d.file, d.turn);
+            d.blob = out.blob;
+            d.turn = out.turn;
+        } catch (e) {
+            // Nothing is sent when the photo cannot be decoded.
+            d.mode = 'error';
+            d.error = { reason: 'photo', text: 'That photo couldn\'t be opened. Try another one.' };
+            d.blob = null;
+            if (medsHost.shows(d)) medsHost.draw(true);
+            return;
+        }
+        // Discarded, replaced or signed out while the photo was being prepared: nothing is sent.
+        if (medsDrafts.get(d.dogId) !== d) { d.blob = null; return; }
+        if (d.url) URL.revokeObjectURL(d.url);
+        if (d.views) Object.values(d.views).forEach(u => URL.revokeObjectURL(u));
+        d.views = null;
+        d.url = URL.createObjectURL(d.blob);
+        medsSend(d, via);
+    }
+
+    function medsSend(d, via) {
+        // The dog goes along only when the page knows it before the read (for the audit row).
+        const dog = d.dogId === null ? null : medsHost.dog(d.dogId);
+        if ((d.dogId !== null && !dog) || !d.blob) return;
+        if (d.controller) { try { d.controller.abort(); } catch (e) { /* done */ } }
+        if (d.timers) d.timers.forEach(clearTimeout);
+        // A new read: an earlier Cancel no longer explains this one's failures.
+        d.cancelled = null;
+        const controller = new AbortController();
+        d.controller = controller;
+        d.mode = 'reading';
+        d.slow = false;
+        d.timedOut = false;
+        d.started = Date.now();
+        d.timers = [
+            setTimeout(() => { d.slow = true; if (medsHost.shows(d)) medsUpdateWait(d); }, MEDS_SLOW_MS),
+            setTimeout(() => { d.timedOut = true; controller.abort(); }, MEDS_ABORT_MS),
+        ];
+        track('med_slip_scan_started', { page: medsHost.page, source: d.source, via });
+        if (medsHost.shows(d)) medsHost.draw(true);
+        medsHost.upload(dog ? { dog: String(dog.id), intake: dog._intakeIso } : {}, d.blob, controller.signal)
+            .then(result => medsScanned(d, controller, result, null))
+            .catch(e => medsScanned(d, controller, null, e));
+    }
+
+    function medsUpdateWait(d) {
+        const line = medsEl('medsWaitLine');
+        if (line) line.textContent = d.slow ? 'Still reading. Handwriting can take up to a minute.' : 'Reading the slip. Usually about 10 seconds.';
+    }
+
+    function medsCancelRead(d, why) {
+        if (d.controller) { d.cancelled = why; try { d.controller.abort(); } catch (e) { /* done */ } }
+    }
+
+    // The rows of a scan answer, ready to edit. Only keys, numbers, dates and
+    // fixed choices come back; anything else is dropped here too.
+    function medsEditRow(r, check) {
+        const md = (iso) => MEDS_DATE_RE.test(iso || '') ? [Number(iso.slice(5, 7)), Number(iso.slice(8, 10))] : [0, 0];
+        const [sm, sd] = md(r && r.start);
+        const [em, ed] = md(r && r.end);
+        const drug = r && typeof r.drug === 'string' && (r.drug === 'other' || medsDrug(r.drug)) ? r.drug : '';
+        const row = {
+            key: ++medsRowSeq, drug, dose: r && Number.isInteger(r.dose) ? String(r.dose) : '',
+            freq: r && MED_FREQS.some(f => f[0] === r.freq) ? r.freq : '',
+            sm, sd, em, ed, mark: r && MED_MARKS.some(m => m[0] === r.mark) ? r.mark : 'none',
+            check: new Set(Array.isArray(check) ? check.filter(c => ['drug', 'dose', 'freq', 'start', 'end', 'mark'].includes(c)) : []),
+            confirmed: new Set(), removed: false, added: !r,
+        };
+        row.open = row.check.size > 0 || !r;
+        return row;
+    }
+
+    async function medsScanned(d, controller, result, err) {
+        if (d.controller !== controller) return;
+        (d.timers || []).forEach(clearTimeout);
+        d.timers = null;
+        const ms = Date.now() - (d.started || Date.now());
+        if (medsDrafts.get(d.dogId) !== d) { d.controller = null; return; }
+        let relation = 'none';
+        if (!err) {
+            d.slipDog = result && typeof result.slipDog === 'string' && /^A\d{1,12}$/.test(result.slipDog) ? result.slipDog : null;
+            d.searching = false;
+            // The page may look the number up once more. The read is still open meanwhile: Cancel,
+            // Rotate and leaving work, and an answer that comes after them is dropped.
+            relation = await medsHost.settle(d, controller.signal);
+            if (d.controller !== controller || medsDrafts.get(d.dogId) !== d) return;
+            if (controller.signal.aborted) err = new Error('cancelled');
+        }
+        d.controller = null;
+        if (err) {
+            const failure = medsScanFailure(err, d);
+            track('med_slip_scanned', { page: medsHost.page, ok: false, reason: failure.reason, ms, rows: 0, flagged: 0, slip: 'none' });
+            if (failure.reason === 'signed_out') { medsHost.signedOut(); return; }
+            d.mode = 'error';
+            d.error = failure;
+        } else {
+            const rows = result && Array.isArray(result.rows) ? result.rows.slice(0, 8) : [];
+            const flagged = rows.reduce((n, r) => n + (Array.isArray(r.check) && r.check.length ? 1 : 0), 0);
+            track('med_slip_scanned', { page: medsHost.page, ok: true, ms, rows: rows.length, flagged, slip: relation });
+            if (!rows.length) {
+                d.mode = 'error';
+                // found: true is a slip with nothing written on it; anything else (an older Worker
+                // included) is a photo without a slip.
+                d.error = result && result.found === true
+                    ? { reason: 'blank', text: 'No medication is written on this slip. If the kennel shows one, add it by hand.' }
+                    : { reason: 'none', text: 'Couldn\'t find a med slip in that photo.' };
+            } else {
+                d.mode = 'review';
+                d.reviewStarted = Date.now();
+                // Shown the way the print reads, as the Worker reported it; Rotate turns it further.
+                d.view = MEDS_PRINT_TURN[result.print] || 0;
+                d.rows = rows.map(r => medsEditRow(r, r.check));
+                d.initialRows = d.rows.length;
+            }
+        }
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            try { navigator.vibrate(40); } catch (e) { /* not supported */ }
+        }
+        if (medsHost.shows(d)) {
+            medsHost.draw(true);
+            medsAnnounce(d.mode === 'review' ? medsReadyText(d) : (d.error ? d.error.text : ''));
+        }
+    }
+
+    function medsReadyText(d) {
+        if (medsHost.page !== 'volunteers') return 'Reading ready. Check it against the slip.';
+        const dog = d.target ? medsHost.dog(d.target) : null;
+        if (!dog) return 'Reading ready. Choose which dog this slip is for.';
+        return `Reading ready for ${dog.name ? `${dog.name}, ${dog.id}` : dog.id}.`;
+    }
+
+    function medsScanFailure(e, d) {
+        const code = e && e.code;
+        const status = e && e.status;
+        if (d.cancelled) return { reason: 'cancelled', text: 'Reading cancelled. Your photo is kept.' };
+        if (d.timedOut) return { reason: 'timeout', text: 'That took too long. Try again, or retake the photo.' };
+        if (code === 'signed_out') return { reason: 'signed_out', text: 'Your volunteer sign-in has ended.' };
+        if (code === 'network') {
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) return { reason: 'offline', text: 'You\'re offline. Connect, then try again.' };
+            return { reason: 'network', text: 'That didn\'t go through. Try again.' };
+        }
+        if (code === 'unavailable' || status === 503) return { reason: 'unavailable', text: 'Reading isn\'t available right now. Try again in a little while, or add by hand.' };
+        if (status === 429 && e.daily) return { reason: 'daily_limit', text: 'Today\'s scan limit is reached. Add the slip by hand, or scan tomorrow.' };
+        if (status === 429) return { reason: 'rate_limited', text: 'Too many scans just now. Wait a minute and try again.' };
+        if (status === 422) return { reason: 'unreadable', text: 'This photo couldn\'t be read. Retake it, or add the slip by hand.' };
+        if (status === 428) return { reason: 'guidelines', text: 'Accept the volunteer guidelines first, then try again.' };
+        if (status === 404) return { reason: 'not_available', text: 'Med slips aren\'t available yet.' };
+        return { reason: 'failed', text: 'That didn\'t go through. Try again.' };
+    }
+
+    // ---- the draft views: reading, error, review ---------------------------
+
+    function medsDrawDraft(d, dog, parts, actions) {
+        if (d.mode === 'reading') {
+            medsEl('medsPanel').setAttribute('aria-busy', 'true');
+            const line = document.createElement('p');
+            line.id = 'medsWaitLine';
+            const spin = document.createElement('span');
+            spin.className = 'meds-spinner';
+            spin.setAttribute('aria-hidden', 'true');
+            parts.push(medsHeading('Reading the slip'));
+            line.textContent = d.slow ? 'Still reading. Handwriting can take up to a minute.' : 'Reading the slip. Usually about 10 seconds.';
+            line.prepend(spin);
+            parts.push(line, medsPhoto(d, true));
+            const cancel = medsButton('Cancel', false, () => medsCancelRead(d, 'user'));
+            actions.push(medsButton('Rotate', false, () => medsRotate(d)), medsButton('Retake', false, () => medsPick(true, 'retake')), cancel);
+            return cancel;
+        }
+        if (d.mode === 'error') {
+            const reason = d.error && d.error.reason;
+            parts.push(medsHeading(reason === 'none' ? 'Couldn\'t find a med slip in that photo'
+                : reason === 'blank' ? 'No medication on this slip' : 'The slip wasn\'t read'));
+            if (d.error && reason !== 'none') parts.push(medsP(d.error.text));
+            if (d.url) parts.push(medsPhoto(d, true));
+            const retry = d.blob && !['none', 'blank', 'daily_limit', 'guidelines', 'not_available', 'photo'].includes(reason)
+                ? medsButton('Try again', true, () => medsSend(d, 'retry')) : null;
+            if (retry) actions.push(retry);
+            actions.push(medsButton('Retake', !retry, () => medsPick(true, 'retake')));
+            actions.push(medsButton('Choose a photo', false, () => medsPick(false, 'retake')));
+            parts.push(medsLinkButton('Add by hand instead', () => medsHand(dog)));
+            parts.push(medsLinkButton('Discard', () => medsDiscard(d)));
+            return retry || 'heading';
+        }
+        return medsDrawReview(d, dog, parts, actions);
+    }
+
+    function medsRotate(d) {
+        medsCancelRead(d, 'rotate');
+        // The aborted read's answer is ignored (medsScanned checks the controller), not shown as a failure.
+        d.controller = null;
+        if (d.timers) d.timers.forEach(clearTimeout);
+        d.timers = null;
+        d.cancelled = null;
+        d.turn = ((d.turn || 0) + 90) % 360;
+        medsScan(d, 'rotate');
+    }
+
+    function medsDiscard(d) {
+        if (d.busy) return;
+        if (d.mode === 'review') track('med_slip_review_closed', { page: medsHost.page, how: 'discard' });
+        medsDropDraft(d);
+        medsDrafts.delete(d.dogId);
+        medsHost.draw(true);
+    }
+
+    // `dog` null (the Volunteers page): the dog is chosen in the form's first step.
+    function medsHand(dog) {
+        const dogId = dog ? String(dog.id) : null;
+        medsDropDraft(medsDrafts.get(dogId));
+        medsStatus = '';
+        const d = { dogId, mode: 'review', from: 'hand', rows: [medsEditRow(null)], reviewStarted: Date.now(), initialRows: 0 };
+        medsSetTarget(d, d.dogId, false);
+        medsDrafts.set(d.dogId, d);
+        medsHost.draw(true);
+    }
+
+    // The review's copy of the photo turned by d.view degrees, as an object URL
+    // (drawn once per turn, then reused); null while it is being drawn or for no
+    // turn. Dropped with the draft's other URLs.
+    function medsViewUrl(d) {
+        const deg = ((d.view || 0) % 360 + 360) % 360;
+        if (!deg || !d.blob) return null;
+        d.views = d.views || {};
+        if (d.views[deg]) return d.views[deg];
+        if (d.viewing === deg) return null;
+        d.viewing = deg;
+        createImageBitmap(d.blob).then(bmp => {
+            const quarter = deg % 180 !== 0;
+            const canvas = document.createElement('canvas');
+            canvas.width = quarter ? bmp.height : bmp.width;
+            canvas.height = quarter ? bmp.width : bmp.height;
+            const ctx = canvas.getContext('2d');
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(deg * Math.PI / 180);
+            ctx.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
+            if (bmp.close) bmp.close();
+            canvas.toBlob(b => {
+                d.viewing = null;
+                if (!b || medsDrafts.get(d.dogId) !== d) return;
+                d.views[deg] = URL.createObjectURL(b);
+                if (medsHost.shows(d) && d.mode === 'review') {
+                    const img = document.querySelector('#medsPanel .meds-photo img');
+                    if (img && (((d.view || 0) % 360 + 360) % 360) === deg) img.src = d.views[deg];
+                }
+            }, 'image/jpeg', 0.9);
+        }).catch(() => { d.viewing = null; });
+        return null;
+    }
+
+    function medsDogLabel(dog) {
+        return [dog.name || 'No name', dog.id, dog.pk ? `kennel ${dog.pk}` : 'no kennel listed', dog.breed || ''].filter(Boolean).join(' · ');
+    }
+
+    // A photo shown the way the print reads: the Worker says how the headings run.
+    const MEDS_PRINT_TURN = { left_to_right: 0, bottom_to_top: 90, top_to_bottom: 270, upside_down: 180 };
+
+    // The dashboard's top of the review: the dialog already names the dog.
+    function medsReviewHead(d, parts) {
+        parts.push(medsHeading(d.from === 'edit' ? 'Edit the reading' : d.from === 'hand' ? 'Add the slip by hand' : 'Check the reading against the slip'));
+        if (d.from === 'edit') parts.push(medsP('Editing without the photo. Have the slip in front of you.', 'meds-muted'));
+        return true;
+    }
+
+    function medsDrawReview(d, dog, parts, actions) {
+        const dogFirst = medsHost.page === 'volunteers';
+        if (!medsHost.head(d, dog, parts)) return 'heading';
+        if (d.url || d.blob) {
+            const box = medsPhoto(d, false);
+            const img = box.querySelector('img');
+            const zoom = d.zoom || 1;
+            if (zoom > 1) box.classList.add('zoomed');
+            img.style.width = `${zoom * 100}%`;
+            const turned = medsViewUrl(d);
+            if (turned) img.src = turned;
+            parts.push(box);
+            const tools = document.createElement('div');
+            tools.className = 'meds-zoom';
+            [1, 2, 3].forEach(z => {
+                const b = medsButton(`${z}×`, false, () => { d.zoom = z; medsHost.draw(false); });
+                b.id = `meds-zoom-${z}`;
+                b.setAttribute('aria-pressed', String(zoom === z));
+                b.setAttribute('aria-label', `Zoom ${z} times`);
+                tools.append(b);
+            });
+            const turn = medsButton('Rotate', false, () => { d.view = ((d.view || 0) + 90) % 360; medsHost.draw(false); });
+            turn.id = 'meds-view-rotate';
+            turn.setAttribute('aria-label', 'Rotate the photo');
+            tools.append(turn);
+            parts.push(tools);
+        }
+        // While a save is on its way, neither the dog nor the rows can change under it.
+        if (d.from === 'scan' && !dogFirst) {
+            const which = medsWhichDog(d, dog);
+            which.inert = !!d.busy;
+            parts.push(which);
+        }
+        if (!dogFirst) medsReplacesLine(d, parts);
+        const list = document.createElement('div');
+        list.inert = !!d.busy;
+        d.rows.forEach((row, i) => list.append(medsRowEditor(d, row, i)));
+        parts.push(list);
+        // A slip has room for 8 rows, and the Worker takes no more.
+        if (d.rows.filter(r => !r.removed).length < MEDS_MAX_ROWS) {
+            const add = medsButton('Add a row', false, () => {
+                const row = medsEditRow(null);
+                d.rows.push(row);
+                medsHost.draw(`meds-${row.key}-drug`);
+            });
+            add.id = 'meds-add-row';
+            add.disabled = !!d.busy;
+            parts.push(add);
+        }
+        const status = medsP(d.saveError || '', 'meds-error');
+        status.id = 'medsSaveStatus';
+        status.setAttribute('role', 'status');
+        parts.push(status);
+        const save = medsButton(d.busy ? 'Putting on file…' : medsSaveLabel(d), true, () => medsSave(d));
+        save.id = 'medsSave';
+        // Not `disabled`: the button keeps the focus while it waits.
+        if (d.busy) save.setAttribute('aria-disabled', 'true');
+        actions.push(save);
+        const discard = medsButton('Discard', false, () => {
+            if (!dogFirst) { medsDiscard(d); return; }
+            d.discarding = true;
+            medsHost.draw('medsKeep');
+        });
+        discard.id = 'medsDiscard';
+        discard.disabled = !!d.busy;
+        // The dashboard's bar holds both. On the Volunteers page Discard sits in the page, far from
+        // the thumb that saves, and asks first.
+        if (!dogFirst) actions.push(discard);
+        else if (d.discarding && !d.busy) {
+            const ask = document.createElement('div');
+            ask.className = 'meds-ask';
+            const keep = medsButton('Keep', true, () => { d.discarding = false; medsHost.draw('medsDiscard'); });
+            keep.id = 'medsKeep';
+            ask.append(medsP('Discard this reading?'), medsButton('Discard', false, () => medsDiscard(d)), keep);
+            parts.push(ask);
+        } else parts.push(discard);
+        return 'heading';
+    }
+
+    function medsReplacesLine(d, parts) {
+        const text = medsReplacesText(d);
+        if (!text) return;
+        const line = medsP(text);
+        line.id = 'medsReplaces';
+        parts.push(line);
+    }
+
+    const MEDS_WHICH_ERROR = 'Choose which dog this slip is for.';
+
+    // Which dog the slip is for. The number on the slip is a cross-check.
+    function medsWhichDog(d, dog) {
+        const sec = document.createElement('section');
+        sec.className = 'meds-which';
+        sec.id = 'medsWhich';
+        const other = d.slipDog && d.slipDog !== d.dogId ? medsHost.dog(d.slipDog) : null;
+        const slipNo = d.slipDog ? d.slipDog.slice(1) : '';
+        if (d.slipDog === d.dogId) {
+            sec.append(medsP(`Slip number ${slipNo} matches ${dog.name || dog.id}.`));
+            return sec;
+        }
+        const choices = document.createElement('div');
+        choices.className = 'meds-dog-choices';
+        choices.setAttribute('role', 'group');
+        if (d.whichError) choices.setAttribute('aria-describedby', 'medsWhichError');
+        const choose = (id, matched) => { d.searching = false; medsSetTarget(d, id, matched); medsHost.draw(false); };
+        const choice = (target, text, matched) => {
+            const b = medsButton(text, false, () => choose(String(target.id), matched));
+            b.id = `meds-dog-${target.id}`;
+            b.setAttribute('aria-pressed', String(d.target === String(target.id)));
+            return b;
+        };
+        if (other && other.is_active === true && other._intakeIso) {
+            sec.append(medsP(`Slip number ${slipNo} is another dog's. Which kennel is this slip on?`));
+            choices.setAttribute('aria-label', 'Which dog the slip is for');
+            choices.append(choice(dog, medsDogLabel(dog), false), choice(other, medsDogLabel(other), true));
+        } else {
+            sec.append(medsP(slipNo ? `Slip number ${slipNo} isn't a dog in the shelter now.` : 'The slip number couldn\'t be read.'));
+            choices.setAttribute('aria-label', 'Which dog the slip is for');
+            choices.append(choice(dog, `This slip is on ${dog.name || dog.id}'s kennel`, false));
+            const diff = medsButton('It\'s a different dog', false, () => { d.searching = true; if (d.target === d.dogId) medsSetTarget(d, null, false); medsHost.draw('medsSearch'); });
+            diff.id = 'meds-dog-other';
+            diff.setAttribute('aria-pressed', String(!!d.searching || (!!d.target && d.target !== d.dogId)));
+            choices.append(diff);
+        }
+        sec.append(choices);
+        if (d.searching || (d.target && d.target !== d.dogId && !(other && d.target === String(other.id)))) {
+            sec.append(...medsSearchBox(d, t => choice(t, medsDogLabel(t), false)));
+        }
+        if (d.whichError) sec.append(medsWhichErrorLine());
+        return sec;
+    }
+
+    function medsWhichErrorLine() {
+        const err = medsP(MEDS_WHICH_ERROR, 'meds-error');
+        err.id = 'medsWhichError';
+        return err;
+    }
+
+    // The search by name or ID: the label, the field, and one button (made by `button`) per dog found.
+    function medsSearchBox(d, button) {
+        const label = document.createElement('label');
+        label.className = 'meds-field-label';
+        label.htmlFor = 'medsSearch';
+        label.textContent = 'Find the dog by name or ID';
+        const input = document.createElement('input');
+        input.type = 'search';
+        input.id = 'medsSearch';
+        input.className = 'meds-search';
+        input.autocomplete = 'off';
+        input.value = d.query || '';
+        if (d.whichError) {
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-describedby', 'medsWhichError');
+        }
+        const results = document.createElement('div');
+        results.className = 'meds-dog-choices';
+        const none = medsP('', 'meds-muted');
+        none.setAttribute('role', 'status');
+        const draw = () => {
+            const hits = medsSearch(d.query || '', d.slipDog);
+            results.replaceChildren(...hits.map(t => {
+                const b = button(t);
+                b.id = `meds-hit-${t.id}`;
+                return b;
+            }));
+            none.textContent = !hits.length && (d.query || '').trim() ? 'No dog in the shelter matches that.' : '';
+        };
+        input.addEventListener('input', () => { d.query = input.value; draw(); });
+        draw();
+        return [label, input, results, none];
+    }
+
+    // Up to six dogs in the shelter: a name prefix or any run of digits; ids
+    // one digit away from the number that was read come first.
+    function medsSearch(query, slipDog) {
+        const q = String(query || '').trim().toLowerCase();
+        const read = slipDog ? slipDog.slice(1) : '';
+        const near = (id) => {
+            const a = String(id).slice(1);
+            if (!read || a.length !== read.length) return false;
+            let diff = 0;
+            for (let i = 0; i < a.length; i++) if (a[i] !== read[i]) diff++;
+            return diff === 1;
+        };
+        const pool = medsHost.dogs().filter(dog => dog.is_active === true && dog._intakeIso);
+        let hits;
+        if (!q) hits = pool.filter(dog => near(dog.id));
+        else if (/^a?\d+$/.test(q)) hits = pool.filter(dog => String(dog.id).toLowerCase().includes(q.replace(/^a/, '')));
+        else hits = pool.filter(dog => (dog.name || '').toLowerCase().startsWith(q));
+        hits.sort((a, b) => (near(b.id) ? 1 : 0) - (near(a.id) ? 1 : 0));
+        return hits.slice(0, 6);
+    }
+
+    function medsSelect(options, value, label, onChange) {
+        const s = document.createElement('select');
+        options.forEach(o => {
+            if (o.group) {
+                const g = document.createElement('optgroup');
+                g.label = o.group;
+                o.items.forEach(([v, t]) => { const opt = document.createElement('option'); opt.value = v; opt.textContent = t; g.append(opt); });
+                s.append(g);
+            } else {
+                const opt = document.createElement('option');
+                opt.value = o[0];
+                opt.textContent = o[1];
+                s.append(opt);
+            }
+        });
+        s.value = value;
+        s.setAttribute('aria-label', label);
+        s.addEventListener('change', () => onChange(s.value));
+        return s;
+    }
+
+    function medsRowSummary(row) {
+        const bits = [row.drug ? medsDrugName(row.drug) : 'Medication not chosen'];
+        if (row.dose) bits.push(row.dose);
+        if (row.freq) bits.push(medsFreqText(row.freq));
+        const md = (m, dd) => m && dd ? `${MED_MONTHS[m - 1]} ${dd}` : '';
+        const s = md(row.sm, row.sd), e = md(row.em, row.ed);
+        if (s && e) bits.push(`${s} to ${e}`);
+        else if (s) bits.push(`from ${s}`);
+        else if (e) bits.push(`until ${e}`);
+        if (row.mark === 'line') bits.push('crossed out');
+        if (row.mark === 'x') bits.push('marked X');
+        return bits.join(' · ');
+    }
+
+    function medsRowEditor(d, row, i) {
+        const box = document.createElement('div');
+        box.className = 'meds-row' + (row.removed ? ' removed' : '');
+        const head = document.createElement('div');
+        head.className = 'meds-row-line';
+        const text = document.createElement('span');
+        if (row.removed) {
+            text.textContent = `Row ${i + 1} removed`;
+            const undo = medsLinkButton('Undo', () => { row.removed = false; medsHost.draw(`meds-${row.key}-toggle`); });
+            undo.id = `meds-${row.key}-undo`;
+            head.append(text, undo);
+            box.append(head);
+            return box;
+        }
+        text.textContent = medsRowSummary(row);
+        const toggle = medsLinkButton(row.open ? 'Done' : 'Edit', () => { row.open = !row.open; medsHost.draw(false); });
+        toggle.id = `meds-${row.key}-toggle`;
+        toggle.setAttribute('aria-expanded', String(row.open));
+        toggle.setAttribute('aria-label', `${row.open ? 'Done editing' : 'Edit'} row ${i + 1}`);
+        head.append(text, toggle);
+        box.append(head);
+        if (row.check.size && !row.open) box.append(medsP('Check the slip: something here was hard to read.', 'meds-check'));
+        if (!row.open) return box;
+        const fields = document.createElement('div');
+        fields.className = 'meds-fields';
+        const touched = (f) => { row.confirmed.add(f); row.invalid = null; };
+        const field = (f, labelText, control, wide) => {
+            const wrap = document.createElement('div');
+            if (wide) wrap.className = 'wide';
+            const id = `meds-${row.key}-${f}`;
+            const label = document.createElement('label');
+            label.htmlFor = id;
+            label.textContent = labelText;
+            control.id = id;
+            if (row.invalid === f) control.setAttribute('aria-invalid', 'true');
+            wrap.append(label, control);
+            if (row.check.has(f) && !row.confirmed.has(f)) {
+                const note = document.createElement('p');
+                note.className = 'meds-check';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-triangle-exclamation';
+                icon.setAttribute('aria-hidden', 'true');
+                note.append(icon, document.createTextNode('Check the slip'));
+                const ok = document.createElement('label');
+                ok.className = 'meds-confirm';
+                const box2 = document.createElement('input');
+                box2.type = 'checkbox';
+                box2.id = `${id}-ok`;
+                if (row.invalid === f) box2.setAttribute('aria-invalid', 'true');
+                box2.addEventListener('change', () => { if (box2.checked) { touched(f); medsHost.draw(false); const c = medsEl(id); if (c) c.focus(); } });
+                ok.append(box2, document.createTextNode('Matches the slip'));
+                wrap.append(note, ok);
+            }
+            if (row.invalid === f && row.invalidText) wrap.append(medsP(row.invalidText, 'meds-error'));
+            fields.append(wrap);
+        };
+        const groups = MED_TYPES.map(([t, label]) => ({
+            group: label === 'On meds' ? 'Other' : `${label}s`,
+            items: MED_DRUGS.filter(x => x[1] === t).map(x => [x[0], medsDrugName(x[0])]),
+        }));
+        const drugOptions = [['', 'Choose…'], ...groups, ['other', 'Other medication (not on this list)']];
+        field('drug', 'Medication', medsSelect(drugOptions, row.drug, 'Medication', v => { row.drug = v; touched('drug'); }), true);
+        const dose = document.createElement('input');
+        dose.type = 'text';
+        dose.inputMode = 'numeric';
+        dose.autocomplete = 'off';
+        dose.value = row.dose;
+        dose.addEventListener('input', () => { row.dose = dose.value.trim(); touched('dose'); });
+        field('dose', 'Dose (number as written)', dose);
+        field('freq', 'How often', medsSelect([['', 'None on the slip'], ...MED_FREQS.map(([code, words]) => [code, `${words.charAt(0).toUpperCase()}${words.slice(1)} (${code})`])], row.freq, 'How often', v => { row.freq = v; touched('freq'); }));
+        const monthDay = (f, m, dd, setM, setD) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'meds-md';
+            const months = medsSelect([['0', 'None on the slip'], ...MED_MONTHS.map((n, k) => [String(k + 1), n])], String(m), 'Month', v => { setM(Number(v)); touched(f); });
+            const days = medsSelect([['0', 'Day'], ...Array.from({ length: 31 }, (_, k) => [String(k + 1), String(k + 1)])], String(dd), 'Day', v => { setD(Number(v)); touched(f); });
+            days.id = `meds-${row.key}-${f}-day`;
+            wrap.append(months, days);
+            return [wrap, months];
+        };
+        // The label names the month select (it gets the field's id); the day
+        // select carries its own name. field() places the month, then the pair
+        // takes its place.
+        [['start', 'Start date', row.sm, row.sd, v => { row.sm = v; }, v => { row.sd = v; }],
+            ['end', 'End date', row.em, row.ed, v => { row.em = v; }, v => { row.ed = v; }]].forEach(([f, text, m, dd, setM, setD]) => {
+            const [pair, month] = monthDay(f, m, dd, setM, setD);
+            field(f, text, month, false);
+            month.replaceWith(pair);
+            pair.prepend(month);
+        });
+        field('mark', 'Marked on the slip', medsSelect(MED_MARKS, row.mark, 'Marked on the slip', v => { row.mark = v; touched('mark'); }));
+        box.append(fields);
+        const rm = medsLinkButton('Remove row', () => { row.removed = true; medsHost.draw(`meds-${row.key}-undo`); });
+        rm.id = `meds-${row.key}-remove`;
+        box.append(rm);
+        return box;
+    }
+
+    // ---- saving -----------------------------------------------------------
+
+    function medsValidDay(m, dd) {
+        if (!m && !dd) return true;
+        if (!m || !dd) return false;
+        const at = new Date(Date.UTC(2028, m - 1, dd));
+        return at.getUTCMonth() === m - 1 && at.getUTCDate() === dd;
+    }
+
+    // The first problem, as [row, field, text], or a which-dog / no-rows problem.
+    function medsProblem(d) {
+        // Every new entry needs its dog, by hand too; an edit always has one.
+        if (d.from !== 'edit' && !d.target) return { which: true };
+        const live = d.rows.filter(r => !r.removed);
+        if (!live.length) return { none: true };
+        if (live.length > MEDS_MAX_ROWS) return { tooMany: true };
+        for (const row of live) {
+            if (!row.drug) return { row, field: 'drug', text: 'Choose the medication, or Other.' };
+            for (const f of ['drug', 'dose', 'freq', 'start', 'end', 'mark']) {
+                if (row.check.has(f) && !row.confirmed.has(f)) return { row, field: f, text: 'Check this against the slip, then tick "Matches the slip" or change it.', confirm: true };
+            }
+            if (row.dose && !/^\d{1,4}$/.test(row.dose)) return { row, field: 'dose', text: 'A whole number from 1 to 5000, or leave it empty.' };
+            if (row.dose && (Number(row.dose) < 1 || Number(row.dose) > 5000)) return { row, field: 'dose', text: 'A whole number from 1 to 5000, or leave it empty.' };
+            if (!medsValidDay(row.sm, row.sd)) return { row, field: 'start', text: 'Choose both a month and a day that exists, or None.' };
+            if (!medsValidDay(row.em, row.ed)) return { row, field: 'end', text: 'Choose both a month and a day that exists, or None.' };
+        }
+        return null;
+    }
+
+    function medsFailure(e) {
+        const code = e && e.code;
+        const status = e && e.status;
+        if (code === 'signed_out') return { reason: 'signed_out', text: 'Your volunteer sign-in has ended.' };
+        if (code === 'timeout') return { reason: 'timeout', text: 'No answer yet. It may have gone through.' };
+        if (code === 'network' || code === 'unavailable') return { reason: code, text: 'That didn\'t go through. Try again.' };
+        if (status === 428) return { reason: 'guidelines', text: 'Accept the volunteer guidelines first, then try again.' };
+        if (status === 429) return { reason: 'rate_limited', text: 'Too many changes just now. Wait a minute and try again.' };
+        if (status === 404) return { reason: 'not_available', text: 'Med slips aren\'t available yet.' };
+        if (status === 409) return { reason: 'stale', text: 'A newer reading was put on file. Your changes are kept: check them, then put on file again.' };
+        return { reason: 'failed', text: 'That didn\'t go through. Try again.' };
+    }
+
+    // Not optimistic: the form stays until the Worker answers, and a failure keeps
+    // the form, the photo and the dog choice.
+    async function medsSave(d) {
+        if (d.busy) return;
+        d.saveError = '';
+        d.whichError = false;
+        d.rows.forEach(r => { r.invalid = null; r.invalidText = null; });
+        const problem = medsProblem(d);
+        if (problem) {
+            if (problem.which) {
+                d.whichError = true;
+                medsHost.draw(false);
+                const which = medsEl('medsWhich');
+                const first = medsEl('medsSearch') || (which && which.querySelector('button'));
+                if (first) first.focus();
+                medsAnnounce(MEDS_WHICH_ERROR);
+                return;
+            }
+            if (problem.none) { d.saveError = 'Add at least one row. To take the reading off file, use Remove.'; medsHost.draw(false); medsAnnounce(d.saveError); return; }
+            if (problem.tooMany) { d.saveError = `At most ${MEDS_MAX_ROWS} rows. Remove one, then put on file again.`; medsHost.draw(false); medsAnnounce(d.saveError); return; }
+            problem.row.open = true;
+            problem.row.invalid = problem.field;
+            problem.row.invalidText = problem.text;
+            medsHost.draw(false);
+            const id = `meds-${problem.row.key}-${problem.field}` + (problem.confirm ? '-ok' : '');
+            const el = medsEl(id);
+            if (el) el.focus();
+            return;
+        }
+        const target = medsHost.dog(d.target);
+        if (!target || !target._intakeIso || target.is_active !== true) { d.saveError = 'That dog is no longer listed.'; medsHost.draw(false); return; }
+        const live = d.rows.filter(r => !r.removed);
+        const rows = live.map(r => {
+            const out = { drug: r.drug, mark: r.mark };
+            if (r.dose) out.dose = Number(r.dose);
+            if (r.freq) out.freq = r.freq;
+            if (r.sm && r.sd) out.start = { month: r.sm, day: r.sd };
+            if (r.em && r.ed) out.end = { month: r.em, day: r.ed };
+            return out;
+        });
+        const body = { dog: String(target.id), intake: target._intakeIso, from: d.from, matched: !!d.matched, rows };
+        // The revision the volunteer was shown (medsCapture), not the newest one.
+        if (d.rev) body.rev = d.rev;
+        const seq = ++medsSetSeq;
+        d.busy = true;
+        medsHost.draw(false);
+        medsAnnounce('Putting it on file…');
+        let result = null;
+        let failure = null;
+        try {
+            result = await medsWithin(medsHost.call('meds.set', body), MEDS_SAVE_MS);
+        } catch (e) {
+            failure = medsFailure(e);
+        }
+        const props = {
+            page: medsHost.page, ok: !failure, from: d.from, rows: rows.length,
+            edited: live.filter(r => r.confirmed.size > 0).length,
+            added: live.filter(r => r.added).length,
+            removed: d.rows.filter(r => r.removed).length,
+            review_ms: Date.now() - (d.reviewStarted || Date.now()),
+            dog: medsDogHow(d),
+        };
+        if (failure) props.reason = failure.reason;
+        track('med_slip_set', props);
+        if (failure && failure.reason === 'signed_out') { medsHost.signedOut(); return; }
+        if (seq !== medsSetSeq) { d.busy = false; return; }
+        if (failure) {
+            d.saveError = failure.text;
+            // A newer reading (or this save's own late answer): fetch it and show what a save would
+            // now replace; the next save carries that revision. The form stays closed until then,
+            // and the draft, the photo and the corrections stay.
+            if (failure.reason === 'stale' || failure.reason === 'timeout') {
+                try { await medsWithin(medsHost.reload(), MEDS_RELOAD_MS); } catch (e) { /* the message still stands */ }
+                if (seq !== medsSetSeq || medsDrafts.get(d.dogId) !== d) { d.busy = false; return; }
+                medsCapture(d);
+                if (failure.reason === 'timeout' && d.rev && d.rev !== body.rev) {
+                    d.saveError += ` ${target.name || target.id} now has a reading from ${medsShort(d.replaces)}.`;
+                } else if (failure.reason === 'timeout') {
+                    d.saveError += ' Wait a moment, then try again.';
+                }
+            }
+            d.busy = false;
+            medsHost.draw(false);
+            medsAnnounce(d.saveError);
+            const save = medsEl('medsSave');
+            if (save) save.focus();
+            return;
+        }
+        if (result && result.meds) medsHost.store(result.dog, result.meds);
+        medsDrafts.delete(d.dogId);
+        medsHost.onFile(d, target);
+    }
+    // --- end med slips shared ---
+
+        let medsDone = null;     // the reading just put on file, kept until the next scan: "Wrong dog?" needs it
+        let medsLeaving = null;  // what to do on "Leave", while the page asks
+        let medsJumped = false;  // the card sent the volunteer to the guidelines
+        let medsEpoch = 0;       // counts sign-outs: a late answer from before one is dropped
+        let slipChanges = 0;     // counts readings this page put on file or took off
+
+        const medsHost = {
+            page: 'volunteers',
+            dog: (id) => (lists && lists.dogs.find((x) => x.id === id)) || null,
+            dogs: () => (lists ? lists.dogs : []),
+            slip: (dog) => (lists ? medsReadingFor(dog, lists.slips) : null),
+            store: (id, meds) => medsStore(id, meds),
+            call: (name, body) => medsGate(Volunteer.call(name, body)),
+            upload: (input, blob, signal) => medsGate(Volunteer.upload('meds.scan', input, blob, signal)),
+            signedOut: () => renderSignedOut(true),
+            reload: () => medsReload(),
+            shows: (d) => medsDrafts.get(null) === d,
+            draw: (focus) => medsDraw(focus),
+            settle: (d, signal) => medsSettle(d, signal),
+            head: (d, dog, parts) => medsDogHead(d, parts),
+            onFile: (d, target) => medsPutDone(d, target),
+        };
+
+        // A 428 means the Worker's guidelines are newer than this volunteer's acceptance: show the
+        // accept button again.
+        function medsGate(promise) {
+            const epoch = medsEpoch;
+            return promise.catch((e) => {
+                if (e && e.status === 428 && epoch === medsEpoch && lists) {
+                    lists.guidelines = false;
+                    renderGuidelines({ current: GUIDELINES_VERSION, accepted: false });
+                }
+                throw e;
+            });
+        }
+
+        function medsStore(id, meds) {
+            if (!lists) return;
+            const one = Volunteer.medSlips({ v: 2, meds: 1, guidelines: true, dogs: { [id]: { intake: meds.intake, meds } } });
+            if (!one) return;
+            slipChanges++;
+            lists.slips.set(id, one.slips.get(id));
+        }
+
+        // The readings alone, after a save or a removal the Worker refused as out of date.
+        async function medsReload() {
+            const epoch = medsEpoch;
+            let meds = null;
+            try {
+                meds = Volunteer.medSlips(await Volunteer.call('overlay', {}));
+            } catch (e) {
+                if (epoch === medsEpoch && e && e.code === 'signed_out') renderSignedOut(true);
+                throw e;
+            }
+            if (epoch !== medsEpoch || !lists || !meds) return;
+            slipChanges++;
+            lists.slips = meds.slips;
+        }
+
+        // Finds the dog for the number that was read. A number no dog has may belong to a dog
+        // listed since this page loaded, so the list is fetched once more, for at most 3 seconds.
+        async function medsSettle(d, signal) {
+            const find = () => medsFindDog(d.slipDog, lists ? lists.dogs : [], lists ? lists.slips : new Map());
+            let found = find();
+            if (found.kind === 'unlisted') {
+                const epoch = medsEpoch;
+                const again = fetchDogs(true).then((dogs) => { if (epoch === medsEpoch && lists) lists.dogs = dogs; });
+                const cancelled = new Promise((resolve) => { signal.addEventListener('abort', resolve, { once: true }); });
+                try { await medsWithin(Promise.race([again, cancelled]), 3000); } catch (e) { /* the search remains */ }
+                found = find();
+            }
+            d.found = found.kind;
+            d.foundId = found.id;
+            d.auto = found.kind === 'matched' ? found.id : null;
+            d.searching = found.kind === 'unlisted' || found.kind === 'unreadable';
+            d.begun = true;
+            medsSetTarget(d, d.auto, !!d.auto);
+            return found.kind === 'unreadable' ? 'none' : found.kind === 'unlisted' ? 'unlisted' : 'current';
+        }
+
+        // ---- the dog, at the top of the review ----
+
+        function medsWhere(dog) {
+            const age = dog.pd ? siteDayDiff(dog.pd, siteToday()) : null;
+            const old = typeof age === 'number' && age > PK_STALE_DAYS;
+            const kennel = dog.pk ? `Kennel ${dog.pk}${old ? ` (walk sheet from ${medsShort(dog.pd)})` : ''}` : 'No kennel listed';
+            return [kennel, dog.id, dog.breed].filter(Boolean).join(' · ');
+        }
+
+        // Returns false when nothing belongs under it: no dog chosen yet for an entry by hand, or
+        // a dog that cannot have a reading.
+        function medsDogHead(d, parts) {
+            const sec = document.createElement('section');
+            sec.className = 'vol-meds-dog';
+            sec.id = 'medsWhich';
+            sec.inert = !!d.busy;
+            parts.push(sec);
+            const number = d.slipDog ? d.slipDog.slice(1) : '';
+            const box = [];
+            const dog = medsHost.dog(d.target);
+            if (d.notice) box.push(medsP(d.notice));
+            const search = () => {
+                d.keep = d.target ? [d.target, d.matched] : null;
+                d.searching = true;
+                medsSetTarget(d, null, false);
+                medsDraw('medsSearch');
+            };
+            const notThis = () => {
+                const b = medsLinkButton('Not this dog?', search);
+                b.id = 'medsNotThis';
+                return b;
+            };
+            if (d.found === 'no_intake' && !d.searching && !dog) {
+                const named = medsHost.dog(d.foundId);
+                box.push(medsHeading(`This slip is for ${named ? medsCallName(named) : d.foundId}`));
+                if (named) box.push(medsP(medsWhere(named), 'vol-meds-where'));
+                box.push(medsP(`Read from the slip: ${number}`, 'meds-muted'));
+                box.push(medsP('This dog has no intake date listed, so a slip can\'t be put on file yet.'));
+                box.push(notThis());
+                sec.append(...box);
+                parts.push(medsButton('Discard', false, () => medsDiscard(d)));
+                return false;
+            }
+            if (dog && !d.searching) {
+                box.push(medsHeading(`This slip is for ${medsCallName(dog)}`));
+                box.push(medsP(medsWhere(dog), 'vol-meds-where'));
+                box.push(medsP(d.from === 'hand' ? 'By hand, without a photo. Have the slip in front of you.'
+                    : number ? `Read from the slip: ${number}` : 'The number on the slip couldn\'t be read.', 'meds-muted'));
+                medsReplacesLine(d, box);
+                box.push(notThis());
+                sec.append(...box);
+                return true;
+            }
+            box.push(medsHeading('Which dog is this slip for?'));
+            if (d.from === 'hand') box.push(medsP('Find the dog first, then enter what the slip says.', 'meds-muted'));
+            else if (!number) box.push(medsP('The number on the slip couldn\'t be read.'));
+            else if (d.auto) box.push(medsP(`Read from the slip: ${number}`, 'meds-muted'));
+            else box.push(medsP(`Slip number ${number} isn't a dog in the shelter now. Check it against the photo, then find the dog.`));
+            const pick = (id, matched) => {
+                d.searching = false;
+                d.begun = true;
+                d.keep = null;
+                d.notice = '';
+                d.saveError = '';
+                medsSetTarget(d, id, matched);
+                medsDraw(true);
+            };
+            box.push(...medsSearchBox(d, (t) => medsButton(medsDogLabel(t), false, () => pick(t.id, t.id === d.slipDog))));
+            if (d.whichError) box.push(medsWhichErrorLine());
+            const kept = d.keep ? medsHost.dog(d.keep[0]) : null;
+            if (kept) box.push(medsLinkButton(`Keep ${medsCallName(kept)}`, () => pick(...d.keep)));
+            sec.append(...box);
+            if (d.begun) return true;
+            parts.push(medsButton('Cancel', false, () => medsDiscard(d)));
+            return false;
+        }
+
+        // ---- the card: start, on file, and what stands in the way ----
+
+        // The buttons in the page (not the sticky bar) that take a photo.
+        function medsScanButtons(label, via) {
+            const row = document.createElement('div');
+            row.className = 'vol-meds-actions';
+            const scan = medsButton(label, true, () => medsPick(true, via));
+            scan.id = 'medsScan';
+            const choose = medsButton('Choose a photo', false, () => medsPick(false, via));
+            choose.id = 'medsChoose';
+            row.append(scan, choose);
+            return row;
+        }
+        function medsToGuidelines() {
+            const b = medsButton('Go to the guidelines', false, () => {
+                medsJumped = true;
+                $('volGuidelinesTitle').focus({ preventScroll: true });
+                $('volGuidelines').scrollIntoView({ block: 'start' });
+            });
+            b.id = 'medsToGuidelines';
+            return b;
+        }
+        function medsDrawCard(parts) {
+            if (medsDone) return medsDrawDone(medsDone, parts);
+            const title = $('volMedsTitle');
+            if (listState === 'loading') { parts.push(medsP('Loading…', 'meds-muted')); return title; }
+            if (listState === 'failed') {
+                parts.push(medsP('The dogs in the shelter didn\'t load, so a slip can\'t be matched to its dog. Check your connection and try again.'));
+                const retry = medsButton('Try again', true, () => { loadLists(false); title.focus(); });
+                retry.id = 'medsRetry';
+                parts.push(retry);
+                return title;
+            }
+            if (!lists.known || !lists.scanAny) {
+                parts.push(medsP(lists.known
+                    ? 'Scanning from this page isn\'t available yet. On the dashboard, open the dog\'s notes and use the Meds tab.'
+                    : 'Med slips aren\'t available yet.'));
+                return title;
+            }
+            if (!lists.guidelines) {
+                parts.push(medsP('To scan med slips, read and accept the volunteer guidelines first.'), medsToGuidelines());
+                return title;
+            }
+            parts.push(medsP('Photograph the slip on a kennel. The number on it finds the dog.'));
+            const hints = document.createElement('ul');
+            hints.className = 'meds-hints';
+            ['Fill the screen with the slip.', 'Sideways is fine.', 'Tilt the phone to lose the glare.'].forEach((t) => {
+                const li = document.createElement('li');
+                li.textContent = t;
+                hints.append(li);
+            });
+            const hand = medsLinkButton('Add by hand instead', () => medsHand(null));
+            hand.id = 'medsHandStart';
+            parts.push(hints, medsScanButtons('Scan med slip', 'empty'), hand);
+            return title;
+        }
+
+        // After a save. The draft, its photo and its rows stay in memory for "Wrong dog?".
+        function medsPutDone(d, target) {
+            const slip = medsHost.slip(target);
+            d.busy = false;
+            medsDone = {
+                draft: d, id: target.id, intake: target._intakeIso, name: target.name, call: medsCallName(target),
+                rows: slip ? slip.rows : [], rev: slip ? slip.rev : null, replaced: d.replaces, busy: false, error: '',
+            };
+            medsDraw(true);
+            medsAnnounce(`On file for ${target.name ? `${target.name}, ${target.id}` : target.id}.`);
+        }
+        function medsDrawDone(done, parts) {
+            parts.push(medsHeading(done.name ? `On file for ${done.name} (${done.id})` : `On file for ${done.id}`));
+            const list = document.createElement('ul');
+            list.className = 'meds-current';
+            done.rows.forEach((r) => {
+                const li = document.createElement('li');
+                const name = document.createElement(r.mark === 'none' ? 'span' : 's');
+                name.className = 'meds-drug';
+                name.textContent = medsDrugName(r.drug);
+                const why = r.mark === 'line' ? 'crossed out' : r.mark === 'x' ? 'marked X' : '';
+                li.append(name, document.createTextNode([medsRowLine(r), why].filter(Boolean).join(' · ')));
+                list.append(li);
+            });
+            parts.push(list, medsP('Every signed-in volunteer now sees this on the dog\'s card.', 'meds-muted'));
+            const again = medsScanButtons('Scan another slip', 'another');
+            again.inert = done.busy;
+            parts.push(again);
+            if (done.rev) {
+                const wrong = medsLinkButton(done.busy ? 'Taking it off…' : 'Wrong dog?', medsWrongDog);
+                wrong.id = 'medsWrongDog';
+                if (done.busy) wrong.setAttribute('aria-disabled', 'true');
+                parts.push(wrong);
+            }
+            const status = medsP(done.error, 'meds-error');
+            status.setAttribute('role', 'status');
+            parts.push(status);
+            return 'heading';
+        }
+
+        // Takes the reading just put on file off that dog, then reopens the same photo and rows at
+        // the dog search. The revision goes along, so a reading someone put there since stays.
+        async function medsWrongDog() {
+            const done = medsDone;
+            if (!done || done.busy) return;
+            const epoch = medsEpoch;
+            const d = done.draft;
+            done.busy = true;
+            done.error = '';
+            medsDraw(false);
+            let failure = null;
+            try {
+                await medsWithin(Volunteer.call('meds.remove', { dog: done.id, intake: done.intake, rev: done.rev }), MEDS_SAVE_MS);
+            } catch (e) {
+                failure = medsFailure(e);
+            }
+            const props = {
+                page: 'volunteers', ok: !failure, from: 'wrong_dog', rows: 0, edited: 0, added: 0,
+                removed: done.rows.length, review_ms: 0, dog: medsDogHow(d),
+            };
+            if (failure) props.reason = failure.reason;
+            track('med_slip_set', props);
+            if (epoch !== medsEpoch || medsDone !== done) return;
+            if (failure && failure.reason === 'signed_out') { renderSignedOut(true); return; }
+            const stale = !!failure && failure.reason === 'stale';
+            if (failure && !stale) {
+                done.busy = false;
+                done.error = failure.reason === 'timeout' ? 'No answer yet. Try again.' : failure.text;
+                medsDraw('medsWrongDog');
+                return;
+            }
+            if (stale) {
+                try { await medsWithin(medsReload(), MEDS_RELOAD_MS); } catch (e) { /* the message still stands */ }
+                if (epoch !== medsEpoch) return;
+                d.notice = `Someone has changed the reading for ${done.call} since, so it was left alone.`;
+            } else {
+                if (lists) lists.slips.delete(done.id);
+                slipChanges++;
+                d.notice = `Taken off ${done.call}.` + (done.replaced
+                    ? ` The earlier reading from ${medsShort(done.replaced)} is gone too: that kennel's slip needs a rescan.` : '');
+            }
+            medsDone = null;
+            Object.assign(d, { mode: 'review', saveError: '', searching: true, keep: null, query: '', discarding: false, reviewStarted: Date.now() });
+            medsSetTarget(d, null, false);
+            medsDrafts.set(null, d);
+            medsDraw(true);
+            medsAnnounce(`${d.notice} Choose which dog this slip is for.`);
+        }
+
+        // ---- drawing, leaving, clearing ----
+
+        function medsHolding() {
+            const d = medsDrafts.get(null);
+            return !!d && (d.mode === 'reading' || (d.mode === 'review' && (d.from !== 'hand' || !!d.begun)));
+        }
+        function medsBeforeUnload(e) { e.preventDefault(); e.returnValue = ''; }
+
+        function medsDraw(focus) {
+            const d = medsDrafts.get(null);
+            const bar = $('medsBar');
+            if (!medsHolding()) medsLeaving = null;
+            bar.classList.toggle('sticky', medsHolding());
+            medsPaint(focus, (parts, actions) => {
+                if (!d) return medsDrawCard(parts);
+                const target = medsDrawDraft(d, null, parts, actions);
+                const refused = d.error ? d.error.reason === 'guidelines' : false;
+                if ((d.mode === 'error' && refused) || (d.mode === 'review' && lists && !lists.guidelines)) parts.push(medsToGuidelines());
+                if (medsLeaving) actions.splice(0, actions.length, medsAskLeave());
+                return target;
+            });
+            medsSyncHold();
+            // A new view (a reading, its review, on file) starts at the top of the card, not halfway down a phone.
+            if (focus === true && (d || medsDone)) $('volMeds').scrollIntoView({ block: 'start' });
+        }
+
+        // What an open reading or review changes around it: the browser's own question on leaving
+        // (attached only now, since it costs the back-forward cache), the announcement card, and
+        // the room a focused field needs above the bar.
+        let medsHeld = false;
+        function medsSyncHold() {
+            const hold = medsHolding();
+            if (hold !== medsHeld) {
+                medsHeld = hold;
+                if (hold) window.addEventListener('beforeunload', medsBeforeUnload);
+                else window.removeEventListener('beforeunload', medsBeforeUnload);
+                if (hold) announceHeld = true;
+                else announceRelease();
+            }
+            const bar = $('medsBar');
+            const sticks = !bar.hidden && getComputedStyle(bar).position === 'sticky';
+            document.documentElement.style.setProperty('--meds-bar', sticks ? `${bar.offsetHeight + 12}px` : '0px');
+        }
+
+        function medsAskLeave() {
+            const ask = document.createElement('div');
+            ask.className = 'meds-ask';
+            const stay = medsButton('Stay', true, () => { medsLeaving = null; medsDraw(true); });
+            stay.id = 'medsStay';
+            ask.append(medsP('Leave without saving?'), medsButton('Leave', false, () => {
+                const go = medsLeaving;
+                const d = medsDrafts.get(null);
+                if (d && d.mode === 'review') track('med_slip_review_closed', { page: 'volunteers', how: 'leave' }, TRACK_LEAVING);
+                medsForget();
+                medsDraw(false);
+                if (go) go();
+            }), stay);
+            return ask;
+        }
+        // Runs `go` now, or after "Leave" while a reading or a review is open.
+        function medsLeave(go) {
+            if (!medsHolding()) { go(); return; }
+            medsLeaving = go;
+            medsDraw('medsStay');
+        }
+
+        // Removes every draft, photo and reading from the page and drops answers still on their way.
+        function medsForget() {
+            medsEpoch++;
+            medsSetSeq++;
+            medsDrafts.forEach((d) => medsDropDraft(d));
+            medsDrafts.clear();
+            if (medsDone) medsDropDraft(medsDone.draft);
+            medsDone = null;
+            medsLeaving = null;
+            medsStatus = '';
+            $('medsPanel').replaceChildren();
+            $('medsBar').replaceChildren();
+            $('medsBar').hidden = true;
+            $('medsLive').textContent = '';
+            $('medsFile').value = '';
+            medsSyncHold();
+        }
+        // The guidelines were accepted: unlock the card, and let a refused read or save go again.
+        function medsUnlock() {
+            if (lists) lists.guidelines = true;
+            const d = medsDrafts.get(null);
+            if (d && d.mode === 'error' && d.error && d.error.reason === 'guidelines') d.error = { reason: 'accepted', text: 'You accepted the guidelines. Try again.' };
+            if (d && d.saveError) d.saveError = '';
+            medsDraw(false);
+            if (medsJumped) {
+                medsJumped = false;
+                $('volMedsTitle').focus({ preventScroll: true });
+                $('volMeds').scrollIntoView({ block: 'start' });
+            }
+        }
+
+        $('medsFile').addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file || !lists) return;
+            if (medsDone) { medsDropDraft(medsDone.draft); medsDone = null; }
+            medsStart(null, file);
+        });
+        // A link to another page of this site, while a reading or a review is open: ask in the
+        // page. iPhones do not reliably show the browser's own question.
+        document.addEventListener('click', function (e) {
+            if (!medsHolding() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const link = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download') || link.origin !== location.origin) return;
+            if (link.hash && link.pathname === location.pathname && link.search === location.search) return;
+            e.preventDefault();
+            const href = link.href;
+            medsLeave(() => location.assign(href));
+        }, true);
+        if (window.visualViewport) {
+            // The keyboard is open when the visible part is much shorter than the page's own view
+            // (times the scale, so a pinch zoom does not count).
+            const fit = () => {
+                const v = window.visualViewport;
+                $('volMeds').classList.toggle('keyboard', window.innerHeight - v.height * v.scale > 150);
+                medsSyncHold();
+            };
+            window.visualViewport.addEventListener('resize', fit);
+        }
+        window.addEventListener('resize', medsSyncHold);
+        // --- end med slips on this page ---
+
         function setStatus(text, kind) {
             const el = $('volAcceptStatus');
             el.textContent = text;
@@ -2838,7 +4536,7 @@
             try {
                 if (typeof posthog !== 'undefined' && typeof posthog.stopSessionRecording === 'function') posthog.stopSessionRecording();
             } catch (e) {}
-            loadPending();
+            loadLists(false);
         }
 
         async function load() {
@@ -2864,12 +4562,14 @@
             Volunteer.signIn();
         });
         $('volSignOut').addEventListener('click', function () {
-            track('volunteer_signout', {}, TRACK_LEAVING);
-            clearPrivate();
-            Volunteer.signOut();
+            medsLeave(function () {
+                track('volunteer_signout', {}, TRACK_LEAVING);
+                clearPrivate();
+                Volunteer.signOut();
+            });
         });
         $('volRetry').addEventListener('click', load);
-        $('volPendingRetry').addEventListener('click', loadPending);
+        $('volPendingRetry').addEventListener('click', function () { loadLists(false); });
         $('volAccept').addEventListener('click', async function () {
             const button = this;
             button.disabled = true;
@@ -2878,6 +4578,7 @@
                 const result = await Volunteer.call('guidelines.accept', { version: GUIDELINES_VERSION });
                 track('volunteer_guidelines_accept', { ok: true });
                 renderGuidelines({ current: GUIDELINES_VERSION, accepted: result && result.accepted === true });
+                if (result && result.accepted === true) medsUnlock();
             } catch (e) {
                 track('volunteer_guidelines_accept', { ok: false });
                 if (e && e.code === 'signed_out') { renderSignedOut(true); return; }
@@ -2889,9 +4590,22 @@
         });
 
         // A page restored from the back-forward cache could show the previous
-        // person's email after a sign-out: wipe it and ask again.
+        // person's email after a sign-out: the parked copy holds nothing, and a
+        // restored page asks again.
+        window.addEventListener('pagehide', function (e) {
+            if (e.persisted) clearPrivate();
+        });
         window.addEventListener('pageshow', function (e) {
             if (e.persisted) load();
+        });
+        // Signed out in another tab (or the site data was cleared): clear this one too.
+        window.addEventListener('storage', function (e) {
+            if (e.key !== null && e.key !== 'caccVolunteer') return;
+            if (!Volunteer.flagged() && !$('volIn').hidden) renderSignedOut(true);
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState !== 'visible' || $('volIn').hidden || !lists) return;
+            if (listState === 'ready' && Date.now() - lists.at > REFRESH_MS) loadLists(true);
         });
 
         load();
