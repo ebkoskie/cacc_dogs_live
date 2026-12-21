@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Volunteers — CACC Dogs</title><link rel=preload href=https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-text@5.0.13/files/big-shoulders-text-latin-800-normal.woff2 as=font type=font/woff2 crossorigin><link rel=icon type=image/svg+xml href=favicon.svg><meta name=robots content=noindex><link rel=preconnect href=https://us.i.posthog.com><script>
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Volunteers — CACC Dogs</title><link rel=preload href=https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-text@5.0.13/files/big-shoulders-text-latin-800-normal.woff2 as=font type=font/woff2 crossorigin><link rel=icon type=image/svg+xml href=favicon.svg><meta name=description content="Dogs at Chicago Animal Care & Control: who is there now, how long they have waited, and recent adoptions and rescues. Run by a volunteer, not an official CACC site."><meta property=og:type content=website><meta property=og:title content="Volunteers — CACC Dogs"><meta property=og:description content="Who is at Chicago Animal Care & Control now, how long they have waited, and recent adoptions and rescues. Run by a volunteer."><meta property=og:site_name content=CACC.DOG><meta property=og:image content=https://cacc.dog/assets/icons/icon-512.png><meta name=twitter:card content=summary><meta name=robots content=noindex><link rel=preconnect href=https://us.i.posthog.com><script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     // Production hosts only. Saved copies opened from file:// and local previews were
     // polluting the project with phantom entry pages ("/C:/Users/.../index.html") and
@@ -1267,12 +1267,13 @@
            attribute tags, which keep their taps (and the notes double-tap). */
         .tag.pavilion .pk-report { position: relative; }
         .tag.pavilion .pk-report::after { content: ""; position: absolute; inset: -13px -22px -13px -3px; }
-        /* A reported ("disputed") badge stays visible but dims and carries a
-           small warning mark — only consensus or an admin changes the value. */
-        .tag.pavilion.flagged { opacity: 0.65; }
-        /* A badge whose source sheet has gone stale dims the same way —
-           sheets persist until a newer upload replaces them. */
-        .tag.pavilion.pk-stale { opacity: 0.65; }
+        /* A badge whose source sheet has gone stale loses its fill and keeps its
+           text and border at full strength (fading them fell to about 2.4:1 in
+           light mode); sheets persist until a newer upload replaces them. After
+           the hl- rules, so it wins. A reported ("disputed") badge looks as
+           before plus a small warning mark: only consensus or an admin changes
+           the value. */
+        .tag.pavilion.pk-stale { background: none; }
         .tag.pavilion .pk-flag-mark { font-size: 0.8em; color: var(--warning-text); }
 
         .tag.color { border: 1px solid transparent; }
@@ -1317,7 +1318,7 @@
         tr:hover { background-color: var(--row-hover); }
         
         .footer { margin-top: 60px; border-top: 1px solid var(--border); padding-top: 20px; color: var(--text-muted); font-size: 0.85rem; text-align: center; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
-        .footer .disclaimer { font-size: 0.75rem; opacity: 0.8; max-width: 800px; margin: 0 auto; }
+        .footer .disclaimer { font-size: 0.75rem; max-width: 800px; margin: 0 auto; }
         .footer .footer-links { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 0.8rem; }
         .footer .footer-links a { color: var(--text-muted); text-decoration: underline; }
         .footer .footer-links a:hover { color: var(--text); }
@@ -1338,8 +1339,15 @@
 
         /* Shared empty / no-data states */
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted); font-size: 1.1rem; }
-        .empty-state i { font-size: 3rem; display: block; margin-bottom: 15px; opacity: 0.4; }
+        /* Only the state's own icon, not one inside its button. */
+        .empty-state > i { font-size: 3rem; display: block; margin-bottom: 15px; opacity: 0.4; }
         .table-empty { text-align: center; padding: 20px; color: var(--text-muted); }
+
+        /* Page toast (#pageToast: index.html, rescues.html).
+           --announce-offset: an announcement card's height (partials/announce.html); the toast sits above it. */
+        .page-toast { position: fixed; bottom: max(40px, calc(var(--announce-offset, 0px) + 12px)); left: 50%; transform: translateX(-50%); z-index: 10000; background: var(--row); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; font-size: 0.85rem; box-shadow: 0 4px 12px var(--card-shadow); opacity: 0; pointer-events: none; transition: opacity 0.3s; max-width: 90vw; text-align: center; }
+        .page-toast.show { opacity: 1; }
+        @media (prefers-reduced-motion: reduce) { .page-toast { transition: none; } }
 
         /* Chart / section caption note */
         .chart-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; }
@@ -1606,16 +1614,17 @@ html {
         --input-bg: #ffffff;
         --card-shadow: rgba(0,0,0,0.1);
 
-        --gender-male-text: #0075BB; --gender-male-bg: #E1F3F8; --gender-male-border: #A4D5EE;
+        /* Badge text is at least 4.5:1 on its own -bg (tests/test_contrast.py). */
+        --gender-male-text: #0069A8; --gender-male-bg: #E1F3F8; --gender-male-border: #A4D5EE;
         --gender-female-text: #bf3989; --gender-female-bg: #ffeff7; --gender-female-border: #ff80c8;
         --stray-text: #8250df; --stray-bg: #fbefff; --stray-border: #d4a7ff;
-        --hold-text: #8a6d3b; --hold-bg: #FFF1D2; --hold-border: #F9C642;
+        --hold-text: #806434; --hold-bg: #FFF1D2; --hold-border: #F9C642;
         --rescue-only-text: #9a4a2a; --rescue-only-bg: #fdf0eb; --rescue-only-border: #e09070;
 
-        --success-text: #2E8540; --success-bg: #E7F4E4; --success-border: #94BFA2;
-        --warning-text: #9a6700; --warning-bg: #FFF1D2; --warning-border: #F9C642;
-        --danger-text: #CC393E; --danger-bg: #FBD9DF; --danger-border: #E59393;
-        --info-text: #0075BB;    --info-bg: #E1F3F8;    --info-border: #A4D5EE;
+        --success-text: #267337; --success-bg: #E7F4E4; --success-border: #94BFA2;
+        --warning-text: #8F5F00; --warning-bg: #FFF1D2; --warning-border: #F9C642;
+        --danger-text: #B02A30; --danger-bg: #FBD9DF; --danger-border: #E59393;
+        --info-text: #0069A8;    --info-bg: #E1F3F8;    --info-border: #A4D5EE;
         --hl-orange-text: #bc4c00; --hl-orange-bg: #FFF1E5; --hl-orange-border: #F0883E;
         
         --row-hover: #eaeef2;
@@ -1914,7 +1923,7 @@ html {
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volMeds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volGuidelines><h2 id=volGuidelinesTitle tabindex=-1>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 21, 2026 03:51 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volMeds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volGuidelines><h2 id=volGuidelinesTitle tabindex=-1>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 21, 2026 04:25 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -1943,6 +1952,9 @@ html {
         // before 2026-11-19 have no via, and chip re-rank queries should keep
         // via = chip (or absent). chip_selected.filters lists chip keys only, as
         // before the panel (panel flags and facets are in facet_selected).
+        // From 2026-12-21 a TODAY pill replaces the filters already on instead of
+        // adding to them, so via = today sends active: false only when its filter
+        // was the only one, and filters is that one key.
         // filters_cleared.source is view_title |
         // empty_state | panel (the panel's Clear all) | token (the last applied
         // filter removed from its token). filter_panel_opened.active is the
