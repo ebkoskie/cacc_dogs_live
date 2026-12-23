@@ -1394,20 +1394,166 @@
         .skip-link:focus { top: 8px; }
 
         
-/* Inputs & Controls */
-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 10px; width: 100%; max-width: 300px; border-radius: 6px; margin-bottom: 10px; }
+/* Chart cards, data tables and the range bar, shared by trends.html and rescues.html (included
+   inside their styles block: plain CSS, no style tag). */
 
-.chart-container { background: var(--row); padding: 20px; border-radius: 6px; border: 1px solid var(--border); height: 600px; position: relative; margin-bottom: 10px; }
-.chart-legend { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
-.chart-legend-gradient { width: 120px; height: 10px; border-radius: 5px; background: linear-gradient(to right, #4AA564, #F9C642, #CC393E); }
-body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #2E8540, #9a6700, #CC393E); }
-.chart-hint { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 5px; font-style: italic; margin-bottom: 30px; }
+/* Series colors, one per outcome everywhere on the site (tiles, charts, the mix bar), mirrored by the
+   `C` palette in trends.html. Each step passes the dataviz palette check against the card surface of its theme. */
+:root { --tr-adopted: #4AA564; --tr-rescue: #3aa7d6; --tr-rto: #c9921f; --tr-removed: #CC393E; --tr-intake: #a371f7;
+--intake-chipped: #db6d28; }
+body.light-mode { --tr-adopted: #2E8540; --tr-rescue: #0075BB; --tr-rto: #b58900; --tr-removed: #CC393E; --tr-intake: #8250df;
+--intake-chipped: #9a4a2a; }
+
+.chart-card { background: var(--row); padding: 20px; border-radius: 12px; border: 1px solid var(--border);
+margin: 0 0 20px 0; min-width: 0; }
+.chart-card h3 { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--text-muted); }
+.chart-card h3 i { margin-right: 6px; }
+/* What is counted, in the title line instead of an axis title */
+.chart-unit { font-weight: 400; }
+.chart-unit::before { content: '· '; }
+/* The finding, above the picture that shows it */
+.chart-summary { font-size: 1.25rem; font-weight: 600; line-height: 1.35; color: var(--text); margin: 6px 0 16px 0;
+max-width: 46em; text-wrap: pretty; }
+.chart-summary:empty { display: none; }
+/* What each color is: a list, so it wraps, scales with the text and follows the theme by itself */
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px 0; padding: 0; list-style: none;
+font-size: 0.85rem; color: var(--text); }
+.chart-key li { display: inline-flex; align-items: center; gap: 7px; }
+.chart-key li::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: var(--key); }
+.chart-key li.line::before { width: 16px; height: 3px; border-radius: 2px; }
+.chart-key li.thin::before { width: 16px; height: 1.5px; border-radius: 0; }
+.chart-key li.band::before { width: 16px; background: var(--text-muted); opacity: 0.25; }
+.canvas-container { position: relative; height: 16.25rem; width: 100%; }
+@media (min-width: 768px) { .canvas-container { height: 20rem; } }
+.chart-card .chart-note { margin: 10px 0 0 0; max-width: 70em; }
+.chart-card .chart-note:empty { display: none; }
+.chart-card .chart-note a { color: var(--accent); }
+.chart-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+
+/* "View data" (built only when opened) and "About this chart", side by side until one is open */
+.chart-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; font-size: 0.85rem; }
+.chart-more > details[open] { flex: 1 0 100%; min-width: 0; }
+.chart-more summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px;
+display: inline-flex; align-items: center; }
+.chart-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.chart-about p { margin: 0 0 10px 0; color: var(--text-muted); max-width: 70em; }
+.chart-table-wrap { max-height: 320px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+.chart-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.chart-table caption { text-align: left; padding: 8px 10px; color: var(--text-muted); }
+.chart-table th, .chart-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right;
+white-space: nowrap; cursor: auto; font-size: 0.85rem; }
+.chart-table thead th { position: sticky; top: 0; background: var(--row); border-bottom: 2px solid var(--border);
+white-space: normal; vertical-align: bottom; }
+.chart-table th:first-child { text-align: left; }
+.chart-table tbody th { font-weight: 400; background: none; color: var(--text); }
+
+/* Ranked bars in HTML: name, bar, count, share. A row is a button where it opens something. */
+.rank-list { list-style: none; margin: 0; padding: 0; }
+.rank-row { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 4.5rem 3rem; gap: 0 14px; align-items: center;
+width: 100%; box-sizing: border-box; padding: 6px 8px; min-height: 44px; margin: 0; background: none; border: 0; border-radius: 8px;
+color: var(--text); font-family: inherit; font-size: 0.9rem; line-height: 1.3; text-align: left; }
+button.rank-row { cursor: pointer; -webkit-appearance: none; appearance: none; }
+button.rank-row:hover { background: var(--row-hover); }
+button.rank-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+button.rank-row .rank-name { color: var(--accent); font-weight: 600; }
+button.rank-row[aria-current="true"] { background: var(--row-hover); }
+.rank-name { min-width: 0; overflow-wrap: break-word; }
+.rank-track { height: 14px; }
+.rank-fill { display: block; height: 100%; min-width: 3px; background: var(--tr-rescue); border-radius: 0 4px 4px 0; }
+.rank-n, .rank-share { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank-n { font-weight: 600; }
+.rank-share { color: var(--text-muted); }
+.rank-row.compact { min-height: 30px; padding: 2px 0; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) 2.5rem; }
+@media (max-width: 600px) {
+/* The name sits above its bar, and at a large text size above its numbers too */
+button.rank-row { display: flex; flex-wrap: wrap; gap: 5px 10px; padding: 8px 6px; }
+button.rank-row .rank-name { flex: 1 1 8rem; }
+button.rank-row .rank-share { width: 2.75rem; }
+button.rank-row .rank-track { order: 1; flex: 1 0 100%; height: 10px; }
+.rank-row.compact { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 2rem; }
+}
+
+/* No data overlay */
+.no-data-overlay {
+position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+display: none; align-items: center; justify-content: center; text-align: center; padding: 0 20px;
+color: var(--text-muted); font-size: 0.9rem;
+background: var(--row); border-radius: 4px; z-index: 5;
+}
+
+/* Section Divider */
+.section-divider {
+display: flex; align-items: center; gap: 15px;
+margin: 0 0 20px 0; color: var(--text-muted);
+font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;
+}
+.section-divider::before, .section-divider::after {
+content: ""; flex: 1; height: 1px; background: var(--border); opacity: 0.5;
+}
+
+/* Section jump links (in-page only: these are not site navigation) */
+.jump-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px 0; }
+.jump-links a {
+color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px;
+padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center;
+font-size: 0.85rem; font-weight: 600; text-decoration: none;
+}
+.jump-links a:hover, .jump-links a:focus-visible { color: var(--accent); border-color: var(--accent); }
+/* Clear the fixed header and the sticky range bar when a jump link lands */
+.jump-section { scroll-margin-top: 140px; }
+
+/* Range bar */
+.controls-bar {
+position: sticky; top: 64px; z-index: 100;
+background: var(--bg); border-bottom: 1px solid var(--border);
+padding: 10px 0; margin-bottom: 10px;
+display: flex; flex-wrap: wrap; gap: 10px 15px; align-items: center;
+backdrop-filter: blur(8px);
+}
+.control-group { display: flex; align-items: center; gap: 8px; }
+.control-group label { font-weight: 600; color: var(--text-muted); font-size: 0.9rem; }
+.date-input {
+background: var(--row); color: var(--text); border: 1px solid var(--border);
+padding: 6px 10px; border-radius: 6px; font-family: inherit; min-height: 44px;
+}
+.range-custom > summary { cursor: pointer; color: var(--text-muted); font-weight: 600; font-size: 0.85rem;
+min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; }
+.range-custom[open] > summary, .range-custom > summary.is-on { color: var(--accent); }
+.range-custom .date-range { padding: 6px 0; flex-wrap: wrap; }
+.range-status { margin: 0 0 24px 0; }
+.quick-btns { display: flex; gap: 6px; }
+.quick-btn {
+background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+padding: 4px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+font-weight: 600; transition: all 0.2s; font-family: inherit; min-height: 44px; min-width: 48px;
+}
+.quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+.quick-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.quick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+.controls-bar { padding: 8px 0; gap: 4px 10px; scroll-margin-top: 64px; }
+/* The open date panel makes the bar too tall to keep on screen (bindRangePanel scrolls to it) */
+.controls-bar:has(.range-custom[open]) { position: static; }
+.date-input { padding: 8px 6px; font-size: 0.85rem; min-width: 0; width: 130px; }
+.control-group label { font-size: 0.8rem; }
+.quick-btns { flex: 1; }
+.quick-btn { flex: 1; text-align: center; padding: 4px 6px; }
+.chart-card { padding: 16px; }
+.chart-summary { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .quick-btn { transition: none; } }
+
+/* Text inputs (the group search and the card filter) */
+.text-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 10px; width: 100%; max-width: 340px; box-sizing: border-box; min-height: 44px; border-radius: 6px; font-family: inherit; font-size: 1rem; }
 
 /* Tile Grid */
 .dog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; animation: fadeIn 0.5s ease-in forwards; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-.dog-card { background: var(--row); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 5px var(--card-shadow); display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; }
+/* content-visibility: a long range draws thousands of cards, so only those near the screen are laid out.
+   It clips a card's content at the card's edge: the footer badge's 9px tap area fits inside the 16px padding. */
+.dog-card { background: var(--row); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 5px var(--card-shadow); display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; content-visibility: auto; contain-intrinsic-size: auto 165px; }
 .dog-card:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); border-color: var(--accent); }
 .dog-card:active { transform: scale(0.98); }
 
@@ -1439,6 +1585,8 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 .breed-info { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 5px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .tag.id { color: var(--text-muted); font-family: monospace; font-size: 0.85rem; flex-shrink: 0; }
 .drill-id { display: block; font-family: monospace; font-size: 0.8rem; font-weight: normal; color: var(--text-muted); }
+.drill-name { font-weight: 600; color: var(--accent); }
+.drill-name [data-toggle-name] { cursor: pointer; }
 .card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); }
 .los-badge { display: inline-flex; align-items: center; gap: 4px; }
 .los-badge i { font-size: 0.75rem; }
@@ -1458,67 +1606,49 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 .card-footer button.status-rescue { padding: 0; border: 0; border-radius: 0; font-size: inherit; font-weight: inherit; text-align: left; overflow: visible; position: relative; }
 .card-footer button.status-rescue::after { content: ""; position: absolute; inset: -9px 0; }
 
-/* Drill Down */
-#drillDownSection { display: none; margin-top: 40px; animation: slideDown 0.4s ease-out; }
+/* Group details */
+#drillDownSection { scroll-margin-top: 140px; animation: slideDown 0.4s ease-out; }
 @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-.details-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 20px; }
-.details-title { font-size: 1.5rem; margin: 0; color: var(--text); }
-.close-btn { background: transparent; border: 1px solid var(--border); color: var(--text); min-width: 44px; min-height: 44px; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; }
+.details-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px; }
+.details-title { font-size: 1.5rem; margin: 0; color: var(--text); outline: none; overflow-wrap: anywhere; }
+.details-actions { display: inline-flex; gap: 8px; }
+.close-btn { background: transparent; border: 1px solid var(--border); color: var(--text); min-width: 44px; min-height: 44px; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; font-family: inherit; }
 .close-btn:hover { background: var(--row-hover); border-color: var(--accent); color: var(--accent); }
 .close-btn:active { transform: scale(0.95); background: var(--row-hover); }
-
-.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-.charts-column { display: flex; flex-direction: column; gap: 20px; }
-.charts-column .pie-container { height: 340px; }
-.pie-container { background: var(--row); padding: 20px; border-radius: 8px; border: 1px solid var(--border); height: 400px; display: flex; justify-content: center; align-items: center; }
-
-.drill-down-stats { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
-.drill-stat { background: var(--row); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; flex: 1; min-width: 120px; text-align: center; }
-.drill-stat-value { font-size: 1.3rem; font-weight: 700; color: var(--text); }
-.drill-stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-.drill-down-footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
-.btn-back { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.detail-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; margin: 0; }
+.detail-stats dt { font-size: 0.85rem; color: var(--text-muted); }
+.detail-stats dd { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.detail-stats dd small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+.chart-card .details-sub { margin: 24px 0 10px 0; font-size: 1rem; color: var(--text); }
+.breed-bars { max-width: 640px; }
+#drillDownSection .table-container { margin-top: 0; }
+.drill-down-footer { text-align: center; margin-top: 24px; }
+.btn-back { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-family: inherit; transition: all 0.2s; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-back:hover { border-color: var(--accent); color: var(--accent); }
 .btn-back:active { transform: scale(0.97); }
 
-/* Controls Bar */
-.controls-bar { position: sticky; top: 64px; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); padding: 15px 0; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; backdrop-filter: blur(8px); }
-.control-group { display: flex; align-items: center; gap: 8px; }
-.control-group label { font-weight: 600; color: var(--text-muted); font-size: 0.9rem; }
-.date-input { background: var(--row); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; font-family: inherit; min-height: 44px; }
-.btn-apply { background: var(--accent); color: var(--on-accent); border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s; min-height: 44px; }
-.btn-apply:hover { opacity: 0.9; }
-.btn-apply:active { transform: scale(0.95); opacity: 0.8; }
-.btn-reset { background: transparent; color: var(--text-muted); border: 1px solid var(--border); padding: 6px 15px; border-radius: 6px; cursor: pointer; transition: all 0.2s; min-height: 44px; }
-.btn-reset:hover { border-color: var(--accent); color: var(--accent); }
-.btn-reset:active { transform: scale(0.95); border-color: var(--accent); color: var(--accent); }
-
-/* Quick-select date buttons */
-.quick-dates { display: flex; gap: 6px; flex-wrap: wrap; }
-.btn-quick { background: rgba(128,128,128,0.1); border: 1px solid var(--border); color: var(--text-muted); padding: 4px 12px; border-radius: 16px; cursor: pointer; font-size: 0.8rem; transition: all 0.15s; min-height: 32px; white-space: nowrap; }
-.btn-quick:hover { border-color: var(--accent); color: var(--accent); }
-.btn-quick:active { transform: scale(0.95); background: var(--accent); color: var(--on-accent); }
-.btn-quick.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-
-/* Stats Banner */
-.stats-banner { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
-.stat-card { background: var(--row); border: 1px solid var(--border); padding: 15px 20px; border-radius: 8px; flex: 1; min-width: 200px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-.stat-icon { font-size: 2rem; color: var(--accent); opacity: 0.8; }
-.stat-info { display: flex; flex-direction: column; }
-.stat-value { font-size: 1.5rem; font-weight: 700; color: var(--text); line-height: 1.1; }
-.stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
-
-.stat-card.clickable { cursor: pointer; transition: all 0.2s ease; position: relative; overflow: hidden; }
-.stat-card.clickable:hover { border-color: var(--accent); background: var(--row-hover); transform: translateY(-2px); }
-.stat-card.clickable:active { transform: scale(0.97); background: var(--row-hover); border-color: var(--accent); }
+/* Stat tiles: two across on a phone, four from 900px */
+.stats-banner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+@media (min-width: 900px) { .stats-banner { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; } }
+.stat-card { background: var(--row); border: 1px solid var(--border); padding: 14px 16px; border-radius: 12px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-family: inherit; font-size: 1rem; text-align: left; color: var(--text); }
+.stat-value { font-size: 1.9rem; font-weight: 700; color: var(--text); line-height: 1.15; }
+.stat-label { font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.stat-label i { color: var(--tr-rescue); margin-right: 4px; }
+.stat-sub { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+.stat-sub:empty { display: none; }
+button.stat-card { cursor: pointer; transition: all 0.2s ease; -webkit-appearance: none; appearance: none; }
+button.stat-card:hover { border-color: var(--accent); background: var(--row-hover); transform: translateY(-2px); }
+button.stat-card:active { transform: scale(0.97); }
+button.stat-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Nothing rescued yet today: not a button to press */
+button.stat-card:disabled { cursor: default; border-color: var(--border); background: var(--row); transform: none; }
 
 /* Active Filter Banner */
 .active-filter-bar { display: none; align-items: center; gap: 10px; padding: 10px 16px; background: var(--row); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 20px; flex-wrap: wrap; animation: fadeIn 0.3s ease-out; }
 .active-filter-bar.visible { display: flex; }
 .active-filter-bar-label { font-size: 0.85rem; color: var(--text-muted); flex-shrink: 0; }
-.filter-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: var(--on-accent); padding: 4px 12px; border-radius: 16px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
-.filter-pill-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; padding: 0 0 0 4px; line-height: 1; opacity: 0.8; transition: opacity 0.15s; }
+.filter-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: var(--on-accent); padding: 4px 12px; border-radius: 16px; font-size: 0.85rem; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.filter-pill-close { background: none; border: none; color: inherit; cursor: pointer; font-size: 1.1rem; padding: 0 0 0 4px; line-height: 1; opacity: 0.8; transition: opacity 0.15s; }
 .filter-pill-close:hover { opacity: 1; }
 .btn-reset-filter { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 14px; border-radius: 16px; cursor: pointer; font-size: 0.82rem; transition: all 0.15s; margin-left: auto; min-height: 32px; white-space: nowrap; }
 .btn-reset-filter:hover { border-color: var(--accent); color: var(--accent); }
@@ -1526,29 +1656,30 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 
 /* Empty State styles live in base.html (.empty-state) */
 
-/* Partner Picker (filterable combobox) */
-.partner-picker { position: relative; max-width: 340px; margin: 0 auto 30px auto; }
-.partner-picker label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; text-align: center; }
-.partner-input { margin-bottom: 0; max-width: none; }
-.partner-list { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 200; background: var(--row); border: 1px solid var(--border); border-radius: 6px; margin-top: 4px; max-height: 280px; overflow-y: auto; box-shadow: 0 4px 12px var(--card-shadow); }
+/* The groups card: search, ranked list, "Show all" */
+.groups-lede { margin: 6px 0 16px 0; font-size: 0.9rem; color: var(--text-muted); max-width: 60em; }
+.partner-picker { position: relative; max-width: 340px; margin: 0 0 14px 0; }
+.partner-picker label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+.partner-list { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 98; background: var(--row); border: 1px solid var(--border); border-radius: 6px; margin-top: 4px; max-height: 280px; overflow-y: auto; box-shadow: 0 4px 12px var(--card-shadow); }
 .partner-list.open { display: block; }
-.partner-option { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; min-height: 44px; cursor: pointer; font-size: 0.9rem; color: var(--text); }
+.partner-option { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; cursor: pointer; font-size: 0.9rem; color: var(--text); }
 .partner-option:hover, .partner-option.is-active { background: var(--row-hover); color: var(--accent); }
-.partner-option .partner-count { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.partner-option .partner-count { font-size: 0.8rem; color: var(--text-muted); text-align: right; flex-shrink: 0; max-width: 50%; }
 .partner-list .partner-no-match { padding: 12px 14px; font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+.show-all-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 8px; background: transparent; color: var(--accent); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; font-family: inherit; }
+.show-all-btn:hover { background: var(--row-hover); }
+.show-all-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Page toast styles live in base.html (.page-toast) */
 
-/* Loading skeletons & chart overlay */
-.stat-value.skeleton { display: inline-block; min-width: 48px; height: 1.5rem; border-radius: 6px; color: transparent !important; background: linear-gradient(90deg, rgba(128,128,128,0.15) 25%, rgba(128,128,128,0.3) 50%, rgba(128,128,128,0.15) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-.chart-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--text-muted); font-size: 0.9rem; background: var(--row); border-radius: 6px; z-index: 5; }
-.chart-loading i { font-size: 1.8rem; color: var(--accent); }
+/* `hidden` wins over the display each of these sets */
+.jump-links a[hidden], .show-all-btn[hidden], .stat-sub[hidden] { display: none; }
 
-/* Disabled "Rescues Today" card */
-.stat-card.clickable.disabled { opacity: 0.55; cursor: default; }
-.stat-card.clickable.disabled:hover { border-color: var(--border); background: var(--row); transform: none; }
-.stat-card.clickable.disabled:active { transform: none; }
+/* Loading skeletons & chart overlay */
+.stat-value.skeleton { display: inline-block; min-width: 48px; height: 1.9rem; border-radius: 6px; color: transparent !important; background: linear-gradient(90deg, rgba(128,128,128,0.15) 25%, rgba(128,128,128,0.3) 50%, rgba(128,128,128,0.15) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.chart-loading { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--text-muted); font-size: 0.9rem; }
+.chart-loading i { font-size: 1.8rem; color: var(--accent); }
 
 /* Share/copy-link buttons */
 .share-btn.copied { border-color: var(--success-text); color: var(--success-text); }
@@ -1558,12 +1689,15 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 .filter-share-btn.copied { border-color: var(--success-text); color: var(--success-text); }
 
 /* Sticky search on mobile */
+#gridTitle { margin: 0 0 10px 0; outline: none; }
 .search-wrapper { position: relative; }
+#searchRecent { max-width: 480px; }
+.jump-links { margin-bottom: 20px; }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-.dog-card, .stat-card.clickable, .btn-apply, .btn-reset, .btn-back, .close-btn,
-.filter-pill-close, .btn-reset-filter, .btn-quick, .page-toast, .filter-share-btn, .partner-option { transition: none !important; }
+.dog-card, button.stat-card, .btn-back, .close-btn,
+.filter-pill-close, .btn-reset-filter, .page-toast, .filter-share-btn { transition: none !important; }
 .dog-grid, #drillDownSection { animation: none !important; }
 .dog-card.highlight-today { animation: none !important; }
 .stat-value.skeleton { animation: none !important; background: rgba(128,128,128,0.2); }
@@ -1571,16 +1705,16 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 }
 
 @media (max-width: 800px) {
-.details-grid { grid-template-columns: 1fr; }
-.pie-container { height: 280px; }
-.chart-container { height: 450px; }
-.search-wrapper { position: sticky; top: 130px; z-index: 99; background: var(--bg); padding: 8px 0; margin: 0 -5px; padding-left: 5px; padding-right: 5px; }
-.btn-quick { min-height: 44px; }
+.search-wrapper { position: sticky; top: 130px; z-index: 99; background: var(--bg); padding: 8px 5px; margin: 0 -5px; }
 }
 
 @media (max-width: 600px) {
 .dog-grid { grid-template-columns: 1fr; gap: 12px; }
-.chart-container { height: 380px; }
+.details-title { font-size: 1.25rem; }
+/* Four columns in a phone's width */
+#drillDownTable th, #drillDownTable td { padding: 10px 6px; font-size: 0.8rem; }
+#drillDownTable th:first-child, #drillDownTable td:first-child { padding-left: 10px; white-space: nowrap; }
+.drill-id { font-size: 0.72rem; }
 }
 
     </style></head><body><a class=skip-link href=#main-content>Skip to main content</a><style>
@@ -1973,7 +2107,7 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=controls-bar><fieldset class=date-range><legend>Date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset><button onclick=applyDateFilter() class=btn-apply><i class="fas fa-filter"></i> Apply</button><button onclick=resetDates() class=btn-reset>Reset (30 Days)</button><div class=quick-dates><button class=btn-quick data-days=7 onclick=quickDate(7)>7d</button><button class="btn-quick active" data-days=30 onclick=quickDate(30)>30d</button><button class=btn-quick data-days=90 onclick=quickDate(90)>90d</button><button class=btn-quick data-days=0 onclick=quickDate(0)>All</button></div></div><div id=activeFilterBar class=active-filter-bar><span class=active-filter-bar-label><i class="fas fa-filter" style=margin-right:4px;></i> Viewing:</span><span id=filterPill class=filter-pill><span id=filterPillText></span><button class=filter-pill-close onclick=clearActiveFilter() title="Clear filter">&times;</button></span><button class=filter-share-btn onclick=copyCurrentLink(this) title="Copy a shareable link to this view"><i class="fas fa-link"></i> Copy Link</button><button class=btn-reset-filter onclick=clearActiveFilter()><i class="fas fa-undo"></i> Reset to 30 Days</button></div><div class=stats-banner><div class="stat-card clickable" id=todayCard role=button tabindex=0 onclick=showTodayRescues() title="Click to see today's heroes!"><i class="fas fa-calendar-day stat-icon"></i><div class=stat-info><span class="stat-value skeleton" id=countToday>0</span><span class=stat-label>Rescues Today</span></div></div><div class=stat-card><i class="fas fa-history stat-icon" style="color: var(--success-text);"></i><div class=stat-info><span class="stat-value skeleton" id=countTotal>0</span><span class=stat-label id=labelTotal>Total in Range</span></div></div><div class=stat-card><i class="fas fa-clock stat-icon" style="color: var(--warning-text);"></i><div class=stat-info><span class="stat-value skeleton" id=avgLos>&mdash;</span><span class=stat-label>Avg Shelter Stay</span></div></div><div class=stat-card><i class="fas fa-hands-helping stat-icon" style="color: var(--info-text);"></i><div class=stat-info><span class="stat-value skeleton" id=uniquePartners>0</span><span class=stat-label id=labelPartners>Partners in Range</span></div></div></div><div class=chart-container><canvas id=rescueChart role=img aria-label="Top Rescue Partners bar chart. Tells how many dogs each partner pulled in the selected date range. Tap a bar to view breed details."></canvas><div id=chartLoading class=chart-loading><i class="fas fa-circle-notch fa-spin"></i><span>Loading rescue data&hellip;</span></div></div><div class=chart-legend><span>Short stay</span><div class=chart-legend-gradient></div><span>Long stay</span></div><div class=chart-hint>Bar color reflects average shelter stay before rescue. Tap any bar for breed details.</div><div class=partner-picker><label for=partnerSearch>Or find any partner in range:</label><input type=text id=partnerSearch class=partner-input placeholder="Type a rescue partner name..." autocomplete=off role=combobox aria-expanded=false aria-controls=partnerList aria-autocomplete=list><div id=partnerList class=partner-list role=listbox aria-label="Rescue partners"></div></div><div id=drillDownSection><div class=details-header><h2 class=details-title id=selectedPartnerName tabindex=-1 style="outline: none;">Partner Details</h2><div style="display:inline-flex; gap:8px;"><button class="close-btn share-btn" onclick=copyCurrentLink(this) title="Copy a shareable link to this partner's stats"><i class="fas fa-link"></i> Copy Link</button><button class=close-btn onclick=closeDrillDown()>Close Details <i class="fas fa-times"></i></button></div></div><div id=drillDownStats class=drill-down-stats></div><div class=details-grid><div class=charts-column><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Breed Composition </h3><div class=pie-container><canvas id=breedPieChart role=img aria-label="Breed Composition doughnut chart for this rescue partner. Detailed data is available in the Recent Pulls table on the right."></canvas></div></div><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Breed Sizes</h3><div class=pie-container id=sizeChartContainer><canvas id=sizePieChart role=img aria-label="Dog Size Category doughnut chart for this rescue partner."></canvas></div></div></div><div><h3 style="margin-top:0; color:var(--text-muted); font-size:1rem; margin-bottom:10px;">Recent Pulls (In Range)</h3><div class=table-container><table id=drillDownTable><thead><tr><th>Date</th><th>Name</th><th>Breed</th><th>Stay</th></tr></thead><tbody id=drillDownBody></tbody></table></div></div></div><div class=drill-down-footer><button class=btn-back onclick=closeDrillDown()><i class="fas fa-arrow-left"></i> Back to all rescues</button></div></div><div id=recentRescuesSection><h2 id=gridTitle tabindex=-1 style="margin: 0 0 10px 0; outline: none;">Rescues in Range</h2><div class=search-wrapper><input type=text id=searchRecent placeholder="Filter visible cards (e.g. 'Paws', 'Bulldog', an A#)..."></div><div id=recentGrid class=dog-grid></div></div><div id=pageToast class=page-toast role=status aria-live=polite></div><p class=visually-hidden id=outcomeCycleHint>Steps through this dog's dates</p><p class=visually-hidden id=outcomeCycleLive role=status></p><div class=footer><span>Last Updated: December 23, 2026 01:32 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary id=rangeCustomLabel>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><div id=activeFilterBar class=active-filter-bar><span class=active-filter-bar-label><i class="fas fa-filter" style=margin-right:4px; aria-hidden=true></i> Viewing:</span><span id=filterPill class=filter-pill><span id=filterPillText></span><button type=button class=filter-pill-close onclick=clearActiveFilter() aria-label=Clear title="Clear filter">&times;</button></span><button type=button class=filter-share-btn onclick=copyCurrentLink(this) title="Copy a shareable link to this view"><i class="fas fa-link" aria-hidden=true></i> Copy Link</button><button type=button class=btn-reset-filter onclick=clearActiveFilter()><i class="fas fa-undo" aria-hidden=true></i> Reset to 30 Days</button></div><div class=stats-banner><button type=button class=stat-card id=todayCard disabled><span class="stat-value skeleton" id=countToday>0</span><span class=stat-label><i class="fas fa-calendar-day" aria-hidden=true></i> Rescues today</span><span class=stat-sub id=todaySub></span></button><div class=stat-card><span class="stat-value skeleton" id=countTotal>0</span><span class=stat-label><i class="fas fa-ambulance" aria-hidden=true></i> Dogs rescued</span><span class=stat-sub id=totalSub></span></div><div class=stat-card><span class="stat-value skeleton" id=medianStay>&mdash;</span><span class=stat-label><i class="fas fa-clock" aria-hidden=true></i> Typical wait before rescue (median)</span><span class=stat-sub id=medianNote hidden>Changed Dec 2026: this used to show the average, which reads higher.</span></div><div class=stat-card><span class="stat-value skeleton" id=uniquePartners>0</span><span class=stat-label><i class="fas fa-hands-helping" aria-hidden=true></i> Rescue groups</span><span class=stat-sub id=groupsSub></span></div></div><nav class=jump-links aria-label="Jump to a section of this page"><a href=#overTime data-section=over_time>Over time</a><a href=#groups data-section=groups>Groups</a><a href=#recentRescuesSection data-section=dogs>Dogs</a></nav><div id=chartLoading class="chart-card chart-loading"><i class="fas fa-circle-notch fa-spin" aria-hidden=true></i><span>Loading rescue data&hellip;</span></div><div id=rescuesMain hidden><figure class="chart-card jump-section" id=overTime aria-labelledby=t-overTime hidden><h3 id=t-overTime><i class="fas fa-chart-bar text-accent" aria-hidden=true></i>Rescues Over Time <span class=chart-unit id=overTimeUnit>dogs per day</span></h3><p class=chart-summary id=overTimeSummary></p><div class=canvas-container><canvas id=overTimeChart role=img aria-label="Rescues over time"></canvas><div class=no-data-overlay id=overTimeNoData>No rescues on the full days in this range</div></div><p class=chart-note id=overTimeNote></p><div class=chart-more><details class=chart-data data-chart=over_time><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=over_time><summary>About this chart</summary><p>Dogs that went from the city shelter to a rescue group, counted on the day they left. Ranges over 45 days are drawn as 7-day bars that end yesterday, so up to 6 of the first days may not be drawn.</p></details></div></figure><section class="chart-card jump-section" id=groups aria-labelledby=t-groups><h3 id=t-groups tabindex=-1 style="outline: none;"><i class="fas fa-hands-helping text-accent" aria-hidden=true></i>Rescue groups that took in these dogs</h3><p class=groups-lede>Rescue groups are independent organizations that take dogs from the city shelter and find them homes.</p><div class=partner-picker><label for=partnerSearch>Find a rescue group:</label><input type=text id=partnerSearch class=text-input placeholder="Type a name" autocomplete=off role=combobox aria-expanded=false aria-controls=partnerList aria-autocomplete=list><div id=partnerList class=partner-list role=listbox aria-label="Rescue groups"></div></div><ol class=rank-list id=partnerRows></ol><p class=chart-note id=partnerRowsEmpty hidden>No rescues in these dates.</p><button type=button class=show-all-btn id=partnersToggle aria-expanded=false aria-controls=partnerRows hidden></button></section><section class=chart-card id=drillDownSection aria-labelledby=selectedPartnerName hidden><div class=details-header><h2 class=details-title id=selectedPartnerName tabindex=-1>Group details</h2><div class=details-actions><button type=button class="close-btn share-btn" onclick=copyCurrentLink(this) title="Copy a shareable link to this group's details"><i class="fas fa-link" aria-hidden=true></i> Copy Link</button><button type=button class=close-btn onclick=closeDrillDown()>Close <i class="fas fa-times" aria-hidden=true></i></button></div></div><div id=detailsEmpty hidden><p>This group took in no dogs in these dates.</p><button type=button class=btn-back id=detailsSeeAll>See all time</button></div><div id=detailsBody><dl class=detail-stats id=detailStats></dl><p class=chart-note>This is time at the city shelter before the group took them. A longer wait often means the group took dogs who had been passed over.</p><div id=breedBlock><h3 class=details-sub>Breeds</h3><ul class="rank-list breed-bars" id=breedRows></ul><p class=chart-note id=breedRest></p></div><p class=chart-note id=sizeLine></p><h3 class=details-sub>Dogs this group took in</h3><div class=table-container><table id=drillDownTable><thead><tr><th scope=col>Date</th><th scope=col>Name</th><th scope=col>Breed</th><th scope=col>Stay</th></tr></thead><tbody id=drillDownBody></tbody></table></div></div><div class=drill-down-footer><button type=button class=btn-back onclick=closeDrillDown()><i class="fas fa-arrow-left" aria-hidden=true></i> Back to all rescues</button></div></section></div><div id=recentRescuesSection class=jump-section><h2 id=gridTitle tabindex=-1>Dogs rescued</h2><div class=search-wrapper><input type=text id=searchRecent class=text-input aria-label="Filter the dogs shown" placeholder="Filter visible cards (e.g. 'Paws', 'Bulldog', an A#)..."></div><div id=recentGrid class=dog-grid></div></div><div id=pageToast class=page-toast role=status aria-live=polite></div><p class=visually-hidden id=outcomeCycleHint>Steps through this dog's dates</p><p class=visually-hidden id=outcomeCycleLive role=status></p><div class=footer><span>Last Updated: December 23, 2026 01:35 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -1982,6 +2116,62 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                 clearTimeout(timeout);
                 timeout = setTimeout(() => func.apply(context, args), wait);
             };
+        }
+
+        // --- date range ---
+        // Two <input type="date"> that act as one custom range (trends.html,
+        // breeds.html, rescues.html). A date field fires `change` on every
+        // keystroke once it holds a full date, so a typed year passes through
+        // 0002, 0020 and 0202: nothing is applied until the typing rests, and
+        // never while a field is empty or outside its min / max.
+        // tests/test_date_range_js.py runs this block under node.
+        const DATE_RANGE_WAIT_MS = 800;
+        // apply(from, to) is called with two valid dates, as entered (the page
+        // orders them); sync() must write the applied range into both fields.
+        function bindDateRange(fromEl, toEl, apply, sync) {
+            let timer = null;
+            let seen = null;   // the pair when the field got focus, or as last applied
+            const pair = () => fromEl.value + '_' + toEl.value;
+            const usable = el => !!el.value && el.validity.valid;
+            const flush = () => {
+                clearTimeout(timer);
+                if (!usable(fromEl) || !usable(toEl) || pair() === seen) return;
+                apply(fromEl.value, toEl.value);
+                seen = pair();   // read again: apply may have rewritten the other field
+            };
+            [fromEl, toEl].forEach(el => {
+                el.addEventListener('focus', () => { seen = pair(); });
+                el.addEventListener('change', () => {
+                    clearTimeout(timer);
+                    timer = setTimeout(flush, DATE_RANGE_WAIT_MS);
+                });
+                el.addEventListener('keydown', e => { if (e.key === 'Enter') flush(); });
+                el.addEventListener('blur', () => { flush(); sync(); });
+            });
+            return {
+                // Drops an edit in progress. Call it before applying a preset: a
+                // tap on a button does not take focus from a field in Safari.
+                release() {
+                    clearTimeout(timer);
+                    seen = pair();
+                    [fromEl, toEl].forEach(el => { if (el === document.activeElement) el.blur(); });
+                }
+            };
+        }
+        // Shows a date in a field, unless someone is typing in it.
+        function setDateField(el, value) {
+            if (el !== document.activeElement) el.value = value;
+        }
+        // --- end date range ---
+
+        // The "Custom dates" panel of a range bar. On a phone the bar stops
+        // being sticky while the panel is open (CSS), which would drop it back
+        // to its place further up the page, out of sight: bring it into view.
+        function bindRangePanel(details) {
+            details.addEventListener('toggle', () => {
+                if (!details.open || !window.matchMedia('(max-width: 600px)').matches) return;
+                details.closest('.controls-bar').scrollIntoView({ block: 'start' });
+            });
         }
 
         // --- Analytics ---
@@ -2063,10 +2253,16 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         //   location_report_submitted kennel-badge report or correction         {kind}
         //   today_strip_clicked       "Today at CACC" pill                      {kind, count}
         //   freshness_time_toggled    "Today" label tapped to show/hide time    {shown}
-        //   trends_card_clicked       trends KPI tile                           {card}
+        //   trends_card_clicked       trends KPI tile, or the "waiting longest" link {card: population|intake|adopted|rescued|rto|removed|longest}
         //   trends_section_jumped     trends in-page section link               {section}
         //   trends_range_selected     trends range button or custom dates       {range, days}
         //   trends_table_opened       trends chart "View data" opened           {chart}
+        //   rescues_range_selected    rescues range button, custom dates or today tile {range: 7d|30d|90d|all|custom|today, days}
+        //   rescues_section_jumped    rescues in-page section link              {section: over_time|groups|dogs}
+        //   rescues_table_opened      rescues chart "View data" opened          {chart}
+        //   rescues_partner_opened    a rescue group's details opened (never its name) {via: list|search}
+        //   rescues_partners_expanded "Show all N groups" toggled               {expanded}
+        //   chart_about_opened        a chart's "About this chart" opened       {chart, page}
         //   breeds_range_selected     breeds range button or custom dates       {range, days}
         //   breeds_table_opened       breeds chart "View data" opened           {chart}
         //   data_loaded               index payload fetched + first render      {total_ms, nav_ms, early, retry, fcp_ms, fetch_ms, transfer_kb, dogs, restored, load_id}
@@ -2859,21 +3055,35 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 </script><script src=https://cdn.jsdelivr.net/npm/chart.js@4.5.1 crossorigin=anonymous></script><script>
     // --- Global Chart.js Configuration ---
     // matches your CSS variables for consistency
-    Chart.defaults.color = '#8b949e';
-    Chart.defaults.borderColor = '#30363d';
-    Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+    // Chart.js comes from a CDN and can fail to load. Nothing here may throw
+    // without it: the pages still have tiles, tables and dog cards to show, and
+    // use the constants below (tests/test_chart_setup_js.py).
+    const CHART_FONT_FAMILY = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+    // Canvas text follows the reader's text size, as rem does in the CSS.
+    function chartPx(px) {
+        return px * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
+    }
+    function chartFont(px, weight) { return (weight || 400) + ' ' + chartPx(px) + 'px ' + CHART_FONT_FAMILY; }
+    if (typeof Chart !== 'undefined') {
+        Chart.defaults.color = '#8b949e';
+        Chart.defaults.borderColor = '#30363d';
+        Chart.defaults.font.family = CHART_FONT_FAMILY;
+        Chart.defaults.font.size = chartPx(12);
+    }
 
     // Shared Options Object (Reuse this in your individual templates)
     const CHART_THEMES = {
         dark: {
-            text: '#c9d1d9', muted: '#8b949e', grid: '#30363d',
+            text: '#c9d1d9', muted: '#8b949e', grid: '#30363d', surface: '#161b22',
             tooltipBg: 'rgba(22, 27, 34, 0.95)', tooltipBorder: '#30363d'
         },
         light: {
-            text: '#24292f', muted: '#57606a', grid: '#d0d7de',
+            text: '#24292f', muted: '#57606a', grid: '#d0d7de', surface: '#f6f8fa',
             tooltipBg: 'rgba(255, 255, 255, 0.95)', tooltipBorder: '#d0d7de'
         }
     };
+    // The theme on now. Canvas plugins read it while drawing, so they need no colorMapLight entry.
+    function chartTheme() { return document.body.classList.contains('light-mode') ? CHART_THEMES.light : CHART_THEMES.dark; }
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2896,8 +3106,8 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                 boxHeight: 8,
                 padding: 10,
                 caretPadding: 6,
-                titleFont: { weight: 'bold', size: 13 },
-                bodyFont: { size: 12 },
+                titleFont: { weight: 'bold', size: chartPx(13) },
+                bodyFont: { size: chartPx(12) },
                 bodySpacing: 4
             }
         },
@@ -2914,37 +3124,193 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         }
     };
 
-    // Shared color interpolation helper (Green -> Gold -> Red)
-    // t should be a value from 0 to 1
-    function getThemeColorInterpolation(t) {
-        var isLight = document.body.classList.contains('light-mode');
-        // Endpoints:
-        // Short/Young (Green): Dark = (74, 165, 100), Light = (46, 133, 64)
-        // Mid (Gold): Dark = (249, 198, 66), Light = (154, 103, 0)
-        // Long/Old (Red): Dark = (204, 57, 62), Light = (204, 57, 62)
-        var g_r = isLight ? 46 : 74,  g_g = isLight ? 133 : 165, g_b = isLight ? 64 : 100;
-        var y_r = isLight ? 154 : 249, y_g = isLight ? 103 : 198, y_b = isLight ? 0 : 66;
-        var r_r = 204,                r_g = 57,                  r_b = 62;
-        var r, g, b;
-        
-        t = Math.max(0, Math.min(1, t)); // clamp t to 0..1
-        
-        if (t < 0.5) {
-            var p = t * 2; // 0..1 within first half
-            r = Math.round(g_r + (y_r - g_r) * p);
-            g = Math.round(g_g + (y_g - g_g) * p);
-            b = Math.round(g_b + (y_b - g_b) * p);
-        } else {
-            var p = (t - 0.5) * 2; // 0..1 within second half
-            r = Math.round(y_r + (r_r - y_r) * p);
-            g = Math.round(y_g + (r_g - y_g) * p);
-            b = Math.round(y_b + (r_b - y_b) * p);
-        }
-        return 'rgb(' + r + ',' + g + ',' + b + ')';
+    // The look of the Trends and Rescues charts: no x gridlines, no axis lines,
+    // no Chart.js legend (the key is a list above the canvas) and no axis
+    // titles (the unit is in the figure's title). extra(options) adds the rest.
+    function chartBaseOptions(extra) {
+        const { x, y } = GLOBAL_CHART_OPTS.scales;
+        const o = {
+            ...GLOBAL_CHART_OPTS,
+            layout: { padding: { top: 6 } },
+            scales: {
+                x: { ...x, grid: { display: false }, border: { display: false }, ticks: { ...x.ticks, maxRotation: 0, autoSkip: true, autoSkipPadding: 16 } },
+                y: { ...y, grid: { ...y.grid }, border: { display: false }, ticks: { ...y.ticks, precision: 0, maxTicksLimit: 6 } }
+            },
+            plugins: {
+                ...GLOBAL_CHART_OPTS.plugins,
+                legend: { display: false },
+                tooltip: { ...GLOBAL_CHART_OPTS.plugins.tooltip, callbacks: {} }
+            }
+        };
+        if (extra) extra(o);
+        return o;
     }
+    // Bars over time: as wide as the slot allows, up to 24px.
+    const CHART_BAR = { maxBarThickness: 24, categoryPercentage: 0.86, barPercentage: 0.95 };
+    // The strip above the plot for chartEventsPlugin's and valueLabelsPlugin's text.
+    const CHART_LABEL_ROOM = chartPx(20);
+
+    // --- Opt-in plugins (a chart lists the ones it wants in `plugins: [...]`) ---
+
+    // Days worth naming on a chart over time.
+    const CHART_EVENTS = [
+        { date: '2025-12-02', label: 'Giving Tuesday' },
+        { date: '2026-12-01', label: 'Giving Tuesday' }
+    ];
+    // Where a "YYYY-MM-DD" day sits on the x axis: a time axis places it at local
+    // midnight, as it parses its labels; a bar chart by the {start, end} block in
+    // chart.$blocks that holds it. null when no bar does.
+    function chartDayPixel(chart, day) {
+        const x = chart.scales.x;
+        if (x.type === 'time') return x.getPixelForValue(new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)).valueOf());
+        const i = (chart.$blocks || []).findIndex(b => b.start <= day && day <= b.end);
+        return i < 0 ? null : x.getPixelForValue(i);
+    }
+    // A hairline and a label above the plot (give the chart layout.padding.top)
+    // for each event in view, chart.$events first. A label that would run off the
+    // right edge goes to the left of its line; one that would touch another label
+    // is left out, with its line.
+    const chartEventsPlugin = {
+        id: 'chartEvents',
+        beforeDatasetsDraw(chart) {
+            const { ctx, chartArea: area } = chart;
+            const t = chartTheme();
+            const placed = [];
+            ctx.save();
+            ctx.font = chartFont(11);
+            ctx.textBaseline = 'bottom';
+            ctx.textAlign = 'left';
+            ctx.lineWidth = 1;
+            (chart.$events || []).concat(CHART_EVENTS).forEach(ev => {
+                const px = chartDayPixel(chart, ev.date);
+                if (px === null || px < area.left - 0.5 || px > area.right + 0.5) return;
+                const width = ctx.measureText(ev.label).width;
+                const from = px + 4 + width > chart.width ? px - 4 - width : px + 4;
+                if (from < 0 || placed.some(p => from < p.to + 8 && from + width > p.from - 8)) return;
+                placed.push({ from: from, to: from + width });
+                ctx.strokeStyle = t.muted;
+                ctx.globalAlpha = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(px, area.top - chartPx(14));
+                ctx.lineTo(px, area.bottom);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = t.muted;
+                ctx.fillText(ev.label, from, area.top - 2);
+            });
+            ctx.restore();
+        }
+    };
+
+    // The last value of each line that sets `$end` (its short name, or '' for
+    // the value alone): a ringed dot and text to the right of the plot. Labels
+    // closer than 14px share one line of text ("Rescue 6 · Removed 7"). A chart
+    // under 480px shows values only, and so does one whose names would take more
+    // than a third of it: the legend has the names.
+    function endLabelGroups(chart) {
+        const y = chart.scales.y;
+        const ends = [];
+        chart.data.datasets.forEach((ds, i) => {
+            if (ds.$end == null || !chart.isDatasetVisible(i)) return;
+            let last = ds.data.length - 1;
+            while (last >= 0 && ds.data[last] == null) last--;
+            if (last < 0) return;
+            ends.push({ i: i, last: last, y: y.getPixelForValue(ds.data[last]), name: ds.$end, value: ds.data[last].toLocaleString() });
+        });
+        const groups = [];
+        ends.slice().sort((a, b) => a.y - b.y).forEach(e => {
+            const g = groups[groups.length - 1];
+            if (g && e.y - g[g.length - 1].y < chartPx(14)) g.push(e); else groups.push([e]);
+        });
+        const named = chart.width >= 480;
+        const build = withNames => groups.map(g => ({
+            ends: g,
+            y: g.reduce((s, e) => s + e.y, 0) / g.length,
+            text: g.slice().sort((a, b) => a.i - b.i).map(e => (withNames && e.name ? e.name + ' ' : '') + e.value).join(' · ')
+        }));
+        const widest = gs => {
+            chart.ctx.save();
+            chart.ctx.font = chartFont(12, 600);
+            const w = Math.max(0, ...gs.map(g => chart.ctx.measureText(g.text).width));
+            chart.ctx.restore();
+            return w;
+        };
+        let out = build(named), width = widest(out);
+        if (named && width > chart.width / 3) { out = build(false); width = widest(out); }
+        return { groups: out, width: width };
+    }
+    const endLabelsPlugin = {
+        id: 'endLabels',
+        // Room for the text depends on which labels merge, so on the first
+        // layout's y positions; a second layout then makes the room.
+        afterLayout(chart) {
+            const { width } = endLabelGroups(chart);
+            const need = width ? Math.ceil(width) + 12 : 0;
+            if (need === chart.$endRoom) return;
+            chart.$endRoom = need;
+            // The page's own padding, kept on every side but the right one.
+            if (!chart.$pad) chart.$pad = Object.assign({}, (chart.config.options.layout || {}).padding);
+            chart.options.layout.padding = Object.assign({}, chart.$pad, { right: need });
+            Chart.layouts.update(chart, chart.width, chart.height);
+            // As Chart.js does after its own layout: the scales take their new pixels here.
+            chart.boxes.forEach(box => { if (box.configure) box.configure(); });
+        },
+        afterDatasetsDraw(chart) {
+            const { ctx, chartArea: area } = chart;
+            const t = chartTheme();
+            ctx.save();
+            ctx.font = chartFont(12, 600);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            endLabelGroups(chart).groups.forEach(g => {
+                g.ends.forEach(e => {
+                    const point = chart.getDatasetMeta(e.i).data[e.last];
+                    if (!point) return;
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = t.surface;
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = chart.data.datasets[e.i].borderColor;
+                    ctx.fill();
+                });
+                ctx.fillStyle = t.text;
+                ctx.fillText(g.text, area.right + 10, g.y);
+            });
+            ctx.restore();
+        }
+    };
+
+    // Each bar's value above it, in whole numbers (the data table has the
+    // decimals). Such a chart needs no value axis.
+    const valueLabelsPlugin = {
+        id: 'valueLabels',
+        afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            ctx.save();
+            ctx.font = chartFont(12, 600);
+            // Neighbors in a pair of bars must not run together at a large text size.
+            const labels = chart.data.datasets.flatMap(ds => ds.data.map(v => Math.round(v || 0).toLocaleString()));
+            const widest = Math.max(1, ...labels.map(s => ctx.measureText(s).width));
+            const first = chart.data.datasets.length > 1 && chart.getDatasetMeta(0).data[0];
+            if (first && widest > first.width) ctx.font = chartFont(12 * first.width / widest, 600);
+            ctx.fillStyle = chartTheme().text;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            chart.data.datasets.forEach((ds, i) => {
+                if (!chart.isDatasetVisible(i)) return;
+                chart.getDatasetMeta(i).data.forEach((bar, j) => {
+                    if (ds.data[j] != null) ctx.fillText(Math.round(ds.data[j]).toLocaleString(), bar.x, bar.y - 4);
+                });
+            });
+            ctx.restore();
+        }
+    };
 
     // Light/dark mode observer — updates Chart.js defaults when theme toggles
     (function () {
+        if (typeof Chart === 'undefined') return;   // no charts, so window.applyChartTheme stays undefined
         const isLightInit = document.body.classList.contains('light-mode');
         const tInit = isLightInit ? CHART_THEMES.light : CHART_THEMES.dark;
 
@@ -3101,7 +3467,10 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                         if (c.options.scales[axis].ticks) c.options.scales[axis].ticks.color = t.muted;
                     }
                 });
-                c.update('none');
+                // Not 'none': in that mode Chart.js 4.5 keeps the colors that a
+                // dataset's bars and points share, so bars stayed in the old
+                // theme. 'resize' has no animation either.
+                c.update('resize');
             });
         }
         const observer = new MutationObserver(applyChartTheme);
@@ -3113,27 +3482,214 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         window.applyChartTheme = applyChartTheme;
     })();
 </script><script src=assets/js/decompress.js></script><script>
+    // --- rescues core ---
+    // The page's arithmetic and the sentences built from it. Pure: no DOM, no
+    // Chart.js and no base.html helper, so tests/test_rescues_core_js.py runs
+    // this block as it stands under node. A row is a rescued dog; its `los`
+    // (days at the shelter) is -1 when unknown.
+    const RC_DAY_MS = 86400000;
+    const RC_DAILY_MAX_DAYS = 45;   // longer ranges are drawn as 7-day blocks
+    const RC_MIN_STAYS = 10;        // known stays a median needs
+    const RC_MIN_BREED_DOGS = 10;   // dogs a group needs for breed bars
+    const RC_BREED_ROWS = 8;
+
+    function rcTs(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
+    function rcAddDays(s, n) { return new Date(rcTs(s) + n * RC_DAY_MS).toISOString().slice(0, 10); }
+    function rcDayDiff(a, b) { return Math.round((rcTs(b) - rcTs(a)) / RC_DAY_MS); }
+    function rcCount(n, one, many) { return n.toLocaleString('en-US') + ' ' + (n === 1 ? one : many); }
+    // A share in whole percent, as text: a group that took in one dog of 800 is "<1%", not "0%".
+    function rcShare(part, whole) {
+        const pct = whole > 0 ? Math.round(part / whole * 100) : 0;
+        return part > 0 && pct === 0 ? '<1%' : pct + '%';
+    }
+
+    function rcMedian(values) {
+        if (!values.length) return null;
+        const s = values.slice().sort((a, b) => a - b);
+        const mid = Math.floor(s.length / 2);
+        return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+    }
+
+    // The bars over time: one per day up to 45 days, else 7-day blocks that
+    // end on `end` (the last full day) and never start before `start`.
+    function rcBlocks(start, end) {
+        const out = [];
+        if (end < start) return out;
+        const grain = rcDayDiff(start, end) + 1 <= RC_DAILY_MAX_DAYS ? 1 : 7;
+        for (let e = end; rcAddDays(e, -(grain - 1)) >= start; e = rcAddDays(e, -grain)) {
+            out.unshift({ start: rcAddDays(e, -(grain - 1)), end: e });
+        }
+        return out;
+    }
+    // Dogs per block.
+    function rcBlockCounts(blocks, rows) {
+        const out = blocks.map(() => 0);
+        if (!blocks.length) return out;
+        const first = blocks[0].start, grain = rcDayDiff(first, blocks[0].end) + 1, last = blocks[blocks.length - 1].end;
+        rows.forEach(r => { if (r.date >= first && r.date <= last) out[Math.floor(rcDayDiff(first, r.date) / grain)]++; });
+        return out;
+    }
+    // The one day in start..end with the most dogs, as {day, count}; null when
+    // two days share the top or there is only one day.
+    function rcBusiest(rows, start, end) {
+        if (end <= start) return null;
+        const n = {};
+        rows.forEach(r => { if (r.date >= start && r.date <= end) n[r.date] = (n[r.date] || 0) + 1; });
+        const days = Object.keys(n).sort((a, b) => n[b] - n[a]);
+        if (!days.length || (days.length > 1 && n[days[0]] === n[days[1]])) return null;
+        return { day: days[0], count: n[days[0]] };
+    }
+
+    // Rescue groups with their dogs and share, most dogs first, then by name.
+    function rcGroupRows(rows) {
+        const n = {};
+        rows.forEach(r => { n[r.partner] = (n[r.partner] || 0) + 1; });
+        return Object.keys(n).map(name => ({ name: name, count: n[name], share: rcShare(n[name], rows.length) }))
+            .sort((a, b) => b.count - a.count || (a.name < b.name ? -1 : 1));
+    }
+
+    // How long dogs waited. `median` only with RC_MIN_STAYS known stays.
+    function rcStaySummary(rows) {
+        const known = rows.map(r => r.los).filter(d => d >= 0);
+        if (!known.length) return { known: 0, min: null, max: null, over30: 0, median: null };
+        return {
+            known: known.length, min: Math.min(...known), max: Math.max(...known), over30: known.filter(d => d > 30).length,
+            median: known.length >= RC_MIN_STAYS ? rcMedian(known) : null
+        };
+    }
+
+        // One listed breed as the name it is counted under, on the Breeds page and
+    // in a rescue group's details (breeds.html and rescues.html include this
+    // inside their fenced core block: pure JavaScript, no tags, no Jinja). Coat
+    // varieties are one breed; sizes (Poodle, Schnauzer) stay apart. "Jack" is
+    // how the scraper stored "Jack (Parson) Russell Terrier" before the
+    // 2026-12-03 parser fix; old and new rows are one breed here.
+    const BC_COATS = ['Chihuahua', 'Dachshund', 'Fox Terrier', 'Collie', 'St Bernard'];
+    function bcBreedPart(part) {
+        const p = String(part).trim();
+        if (!p) return 'Unknown';
+        if (p === 'Jack' || p === 'Jack (Parson) Russell Terrier') return 'Jack Russell Terrier';
+        if (p.includes('Pit Bull') || p.includes('Pitbull')) return 'Pit Bull';
+        if (p.includes('Husky')) return 'Husky';
+        if (p.includes('German Shepherd')) return 'German Shepherd';
+        for (let i = 0; i < BC_COATS.length; i++) {
+            if (p.indexOf(BC_COATS[i] + ' - ') === 0) return BC_COATS[i];
+        }
+        return p;
+    }
+    // The group a dog is counted in. One breed listed: that breed. Two
+    // listed ("A and B"): one group for the pair, whatever the order.
+    function bcBreed(raw) {
+        const parts = String(raw || 'Unknown').replace(/Black and Tan/g, 'Black\u0000Tan').split(' and ')
+            .map(p => bcBreedPart(p.replace(/\u0000/g, ' and ')));
+        const unique = parts.filter((p, i) => parts.indexOf(p) === i).sort();
+        return unique.join(' + ');
+    }
+
+    // The breeds a group took in: the largest ones as rows, the rest counted.
+    function rcBreedRows(rows) {
+        const n = {};
+        rows.forEach(r => { const b = bcBreed(r.breed); n[b] = (n[b] || 0) + 1; });
+        const all = Object.keys(n).map(name => ({ name: name, count: n[name] })).sort((a, b) => b.count - a.count || (a.name < b.name ? -1 : 1));
+        const rest = all.slice(RC_BREED_ROWS);
+        return { rows: all.slice(0, RC_BREED_ROWS), moreDogs: rest.reduce((s, r) => s + r.count, 0), moreBreeds: rest.length };
+    }
+
+    // A group's name as it is shown. The listing title-cases every word; this
+    // only fixes letter case, so ?partner= links (matched without case) keep working.
+    function rcPartnerName(raw) {
+        return String(raw == null ? '' : raw).replace(/'S\b/g, "'s").replace(/'T\b/g, "'t")
+            .replace(/\bNfp\b/g, 'NFP').replace(/\(Mcp\)/g, '(MCP)');
+    }
+
+    // busiest: {when: "Dec 1", count: 28} or null.
+    function rcHeadOverTime(total, groups, busiest) {
+        if (!total) return '';
+        return rcCount(total, 'dog', 'dogs') + ' went to ' + rcCount(groups, 'rescue group', 'rescue groups') + '.'
+            + (busiest ? ' The busiest day was ' + busiest.when + ', with ' + busiest.count + '.' : '');
+    }
+    function rcRestText(moreDogs, moreBreeds) {
+        return moreDogs ? rcCount(moreDogs, 'more dog', 'more dogs') + ' in ' + rcCount(moreBreeds, 'other breed', 'other breeds') + '.' : '';
+    }
+    // sizes: [{label, count}] in size order.
+    function rcSizeText(sizes) {
+        const parts = sizes.filter(s => s.count > 0).map(s => s.count + ' ' + s.label.toLowerCase());
+        return parts.length ? 'Size, estimated from breed: ' + parts.join(', ') + '.' : '';
+    }
+    // --- end rescues core ---
+
+        // --- chart table ---
+    // A chart's numbers as a table, for "View data" (trends.html and rescues.html
+    // include this inside their script: plain JavaScript, no tags, no Jinja).
+    // rows: the row headings. columns: [{label, cells}], one cell per row; a
+    // missing number shows as a dash. Text only: labels can be scraped names.
+    function buildChartTable(wrap, { caption, rowHead, rows, columns }) {
+        wrap.replaceChildren();
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', caption + ' data');
+        if (!rows.length || !columns.length) { wrap.textContent = 'No data for this date range.'; return; }
+        const cell = (tag, text, scope) => {
+            const el = document.createElement(tag);
+            el.textContent = text;
+            if (scope) el.setAttribute('scope', scope);
+            return el;
+        };
+        const table = document.createElement('table');
+        table.className = 'chart-table';
+        table.appendChild(cell('caption', caption));
+        const head = document.createElement('tr');
+        head.appendChild(cell('th', rowHead, 'col'));
+        columns.forEach(c => head.appendChild(cell('th', c.label, 'col')));
+        const thead = document.createElement('thead');
+        thead.appendChild(head);
+        table.appendChild(thead);
+        const tbody = document.createElement('tbody');
+        rows.forEach((label, i) => {
+            const tr = document.createElement('tr');
+            tr.appendChild(cell('th', label, 'row'));
+            columns.forEach(c => tr.appendChild(cell('td', c.cells[i] == null ? '–' : c.cells[i].toLocaleString())));
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+    }
+    // --- end chart table ---
+
     let ALL_DATA = [];
     let FILTERED_DATA = [];
-    let rescueChart = null;
-    let pieChart = null;
-    let sizeChart = null;
-    let ACTIVE_DRILL_DOWN_PARTNER = null;
     let META = null;
+    // The dates on now. Everything reads them from here, never from the date
+    // fields, which can hold a date still being typed.
+    let RANGE = { start: '', end: '' };
+    let TILES_RANGE = null;                 // the dates the dog cards were drawn for
+    let ACTIVE_DRILL_DOWN_PARTNER = null;
     let SUPPRESS_URL_SYNC = false;
     let toastTimer = null;
+    let overTimeChart = null;
+    let overTimeTable = { caption: 'Rescues Over Time', rowHead: 'Date', rows: [], columns: [] };
 
     // Motion preference helper (prefersReducedMotion is declared globally in chart_setup.html)
     const smoothOrAuto = () => prefersReducedMotion ? 'auto' : 'smooth';
-    const isMobile = () => window.innerWidth <= 800;
+    const setText = (id, text) => { document.getElementById(id).textContent = text; };
 
     // escapeHtml comes from base.html (shared by every page).
 
-    // Scroll utility: accounts for fixed header (64px) + sticky controls bar
+    function fmtDay(d, withYear) {
+        return formatSiteDate(d, withYear ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+    }
+    function fmtSpan(a, b) {
+        return a === b ? fmtDay(a, true) : fmtDay(a, a.slice(0, 4) !== b.slice(0, 4)) + ' – ' + fmtDay(b, true);
+    }
+    function fmtSpanShort(a, b) {
+        const years = a.slice(0, 4) !== b.slice(0, 4);
+        return a === b ? fmtDay(a) : fmtDay(a, years) + ' – ' + fmtDay(b, years);
+    }
+
+    // Scroll utility: accounts for the fixed header (64px) and the range bar while it is sticky
     function scrollToElement(element) {
         const headerHeight = 64;
         const controlsBar = document.querySelector('.controls-bar');
-        const controlsHeight = controlsBar ? controlsBar.offsetHeight : 0;
+        const controlsHeight = getComputedStyle(controlsBar).position === 'sticky' ? controlsBar.offsetHeight : 0;
         const totalOffset = headerHeight + controlsHeight + 16;
         const elementTop = element.getBoundingClientRect().top + window.pageYOffset - totalOffset;
         window.scrollTo({ top: Math.max(0, elementTop), behavior: smoothOrAuto() });
@@ -3183,54 +3739,49 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
     }
 
     // --- State <-> URL Core ---
+    // The range buttons. Unlike Trends, these count today as well.
+    const PRESET_DAYS = { '7d': 7, '30d': 30, '90d': 90 };
+
     function earliestDataDate() {
         if (ALL_DATA.length === 0) return siteDateNDaysAgo(365 * 5);
         return ALL_DATA.reduce((min, d) => d.date < min ? d.date : min, ALL_DATA[0].date);
     }
-
-    // Returns 7|30|90 for matching quick presets, 0 for "All", null for custom ranges
-    function detectPreset(startStr, endStr) {
-        if (endStr !== siteToday()) return null;
-        for (const days of [7, 30, 90]) {
-            if (startStr === siteDateNDaysAgo(days)) return days;
-        }
-        if (startStr === earliestDataDate()) return 0;
-        return null;
+    function presetRange(key) {
+        return { start: key === 'all' ? earliestDataDate() : siteDateNDaysAgo(PRESET_DAYS[key]), end: siteToday() };
     }
 
-    function setActiveQuickButton(days) {
-        document.querySelectorAll('.btn-quick').forEach(btn => {
-            btn.classList.toggle('active', days !== null && btn.getAttribute('data-days') === String(days));
-        });
+    // The name of the dates on now: a range button's key, 'today' or 'custom'.
+    function rangeKey() {
+        const today = siteToday();
+        if (RANGE.start === today && RANGE.end === today) return 'today';
+        return ['7d', '30d', '90d', 'all'].find(k => {
+            const p = presetRange(k);
+            return p.start === RANGE.start && p.end === RANGE.end;
+        }) || 'custom';
     }
 
     function urlFromState() {
-        const startStr = document.getElementById('startDate').value;
-        const endStr = document.getElementById('endDate').value;
-        const todayStr = siteToday();
         const qs = new URLSearchParams();
-
-        if (startStr === todayStr && endStr === todayStr) {
-            qs.set('view', 'today');
-        } else {
-            const preset = detectPreset(startStr, endStr);
-            if (preset === 7 || preset === 90) qs.set('range', String(preset));
-            else if (preset === 0) qs.set('range', 'all');
-            else if (preset !== 30 && startStr && endStr) { qs.set('start', startStr); qs.set('end', endStr); }
-            // preset 30 = default view: no params
-        }
+        const key = rangeKey();
+        if (key === 'today') qs.set('view', 'today');
+        else if (key === 'custom') { qs.set('start', RANGE.start); qs.set('end', RANGE.end); }
+        else if (key === 'all') qs.set('range', 'all');
+        else if (key !== '30d') qs.set('range', String(PRESET_DAYS[key]));
+        // 30d is the default view: no parameter
         if (ACTIVE_DRILL_DOWN_PARTNER) qs.set('partner', ACTIVE_DRILL_DOWN_PARTNER);
 
         const str = qs.toString();
         return str ? window.location.pathname + '?' + str : window.location.pathname;
     }
 
+    // Opening a group adds a history entry marked {dd, range}: Back closes the
+    // group, and closeDrillDown() can tell whether the dates changed since.
     function syncUrl(push) {
         if (SUPPRESS_URL_SYNC) return;
         const url = urlFromState();
         const current = window.location.pathname + window.location.search;
         if (url === current) return;
-        if (push) history.pushState({ dd: true }, '', url);
+        if (push) history.pushState({ dd: true, range: RANGE.start + '_' + RANGE.end }, '', url);
         else history.replaceState(history.state, '', url);
     }
 
@@ -3238,51 +3789,33 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         opts = opts || {};
         const todayStr = siteToday();
         const dateRe = /^\d{4}-\d{2}-\d{2}$/;
-        let startStr = null, endStr = null, preset = null;
+        let range;
 
         if (params.get('view') === 'today') {
-            startStr = todayStr; endStr = todayStr;
+            range = { start: todayStr, end: todayStr };
         } else if (params.get('range')) {
-            const r = params.get('range');
-            preset = (r === 'all') ? 0 : (r === '7' || r === '90' ? parseInt(r, 10) : 30);
+            range = presetRange({ '7': '7d', '90': '90d', 'all': 'all' }[params.get('range')] || '30d');
         } else if (dateRe.test(params.get('start') || '') && dateRe.test(params.get('end') || '')
             && params.get('start') <= params.get('end')) {
-            startStr = params.get('start'); endStr = params.get('end');
+            range = { start: params.get('start'), end: params.get('end') };
         } else {
-            preset = 30; // default / malformed fallback
+            range = presetRange('30d'); // default / malformed fallback
         }
 
         SUPPRESS_URL_SYNC = true;
         try {
-            if (preset !== null) {
-                quickDate(preset);
-            } else {
-                document.getElementById('startDate').value = startStr;
-                document.getElementById('endDate').value = endStr;
-                const todayCount = ALL_DATA.filter(d => d.date === todayStr).length;
-                if (opts.celebrate && startStr === todayStr && endStr === todayStr && todayCount > 0) {
-                    // Seed countToday so showTodayRescues' guard can read it; it
-                    // runs applyDateFilter itself (avoids a double render here)
-                    document.getElementById('countToday').innerText = todayCount;
-                    showTodayRescues();
-                } else {
-                    applyDateFilter();
-                }
-            }
+            // Close first: the group in the URL, if any, is opened again below.
+            hideDrillDown();
+            applyRange(range.start, range.end);
+            if (opts.celebrate && rangeKey() === 'today' && FILTERED_DATA.length > 0) celebrateToday();
 
             // Apply partner drill-down (case-insensitive match against real data)
             const rawPartner = params.get('partner');
             if (rawPartner) {
-                let canonical = null;
                 const wanted = rawPartner.toLowerCase();
-                for (const d of ALL_DATA) {
-                    if (d.partner.toLowerCase() === wanted) { canonical = d.partner; break; }
-                }
-                if (canonical) {
-                    showDrillDown(canonical, FILTERED_DATA);
-                } else {
-                    showToast('Couldn’t find rescue partner “' + rawPartner + '” — showing all rescues');
-                }
+                const row = ALL_DATA.find(d => d.partner.toLowerCase() === wanted);
+                if (row) showDrillDown(row.partner);
+                else showToast('Couldn’t find rescue group “' + rawPartner + '”. Showing all rescues.');
             }
         } finally {
             SUPPRESS_URL_SYNC = false;
@@ -3293,44 +3826,31 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 
     window.addEventListener('popstate', function () {
         if (ALL_DATA.length === 0) return; // data not loaded yet
+        // A jump link's #hash also lands here: nothing to redraw then.
+        if (urlFromState() === window.location.pathname + window.location.search) return;
+        const wasOpen = ACTIVE_DRILL_DOWN_PARTNER;
         applyStateFromUrl(new URLSearchParams(window.location.search), { celebrate: false });
+        // After the browser has restored its own scroll position, and focus for a #hash entry.
+        if (wasOpen && !ACTIVE_DRILL_DOWN_PARTNER) setTimeout(() => returnToPartnerRow(wasOpen), 0);
     });
 
     // --- Active Filter Banner ---
-    function isDefaultDateRange() {
-        const startStr = document.getElementById('startDate').value;
-        const endStr = document.getElementById('endDate').value;
-        return detectPreset(startStr, endStr) !== null;
-    }
-
     function updateFilterBanner() {
-        const bar = document.getElementById('activeFilterBar');
-        const pillText = document.getElementById('filterPillText');
-        const todayStr = siteToday();
-        const startStr = document.getElementById('startDate').value;
-        const endStr = document.getElementById('endDate').value;
-        const isTodayView = (startStr === todayStr && endStr === todayStr);
-
+        const key = rangeKey();
         let filterLabel = null;
-        if (ACTIVE_DRILL_DOWN_PARTNER) {
-            filterLabel = ACTIVE_DRILL_DOWN_PARTNER;
-        } else if (isTodayView) {
-            filterLabel = "Today\u2019s Rescues";
-        } else if (!isDefaultDateRange()) {
-            filterLabel = startStr + ' \u2192 ' + endStr;
-        }
+        if (ACTIVE_DRILL_DOWN_PARTNER) filterLabel = ACTIVE_DRILL_DOWN_PARTNER;
+        else if (key === 'today') filterLabel = 'Today’s Rescues';
+        else if (key === 'custom') filterLabel = fmtSpan(RANGE.start, RANGE.end);
 
-        if (filterLabel) {
-            pillText.textContent = filterLabel;
-            bar.classList.add('visible');
-        } else {
-            bar.classList.remove('visible');
-        }
+        if (filterLabel) setText('filterPillText', filterLabel);
+        document.getElementById('activeFilterBar').classList.toggle('visible', !!filterLabel);
     }
 
     function clearActiveFilter() {
         hideDrillDown();
-        resetDates(); // applyDateFilter() drops the partner param from the URL
+        const p = presetRange('30d');
+        dates.release();
+        applyRange(p.start, p.end, '30d'); // drops the partner param from the URL
     }
 
     // Bind Listeners
@@ -3361,28 +3881,131 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         if (!e.target.closest('.partner-picker')) closePartnerList();
     });
 
-    // Keyboard support for the "Rescues Today" card (role="button")
-    document.getElementById('todayCard').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showTodayRescues(); }
+    document.getElementById('todayCard').addEventListener('click', showTodayRescues);
+    document.querySelectorAll('.jump-links a').forEach(a => {
+        a.addEventListener('click', () => track('rescues_section_jumped', { section: a.dataset.section }));
     });
 
-    // --- Partner Picker (filterable combobox) ---
+    // --- Range controls ---
+    const fromEl = document.getElementById('startDate'), toEl = document.getElementById('endDate');
+    const dates = bindDateRange(fromEl, toEl,
+        (from, to) => applyRange(from <= to ? from : to, from <= to ? to : from, 'custom'),
+        () => { fromEl.value = RANGE.start; toEl.value = RANGE.end; });
+    document.querySelectorAll('.quick-btn').forEach(b => {
+        b.addEventListener('click', () => {
+            if (ALL_DATA.length === 0) return; // data not loaded yet
+            dates.release();
+            const p = presetRange(b.dataset.range);
+            applyRange(p.start, p.end, b.dataset.range);
+        });
+    });
+    bindRangePanel(document.getElementById('rangeCustom'));
+
+    // --- partner list ---
+    // The ranked rescue groups and the search box above them. Group names are
+    // scraped text: textContent only, never an HTML sink
+    // (tests/test_template_escaping.py).
     const partnerInput = document.getElementById('partnerSearch');
     const partnerListEl = document.getElementById('partnerList');
+    const partnerRowsEl = document.getElementById('partnerRows');
+    const partnersToggle = document.getElementById('partnersToggle');
+    const narrowScreen = window.matchMedia('(max-width: 600px)');
+    let ALL_PARTNERS = [];          // every group ever seen, by name
+    let partnersExpanded = false;   // survives a redraw
     let pickerActiveIndex = -1;
+    let pickerOptions = [];
 
+    function span(cls, text) {
+        const el = document.createElement('span');
+        el.className = cls;
+        if (text != null) el.textContent = text;
+        return el;
+    }
+    // One ranked row: name, bar (against the largest row), count and, for groups, share.
+    function rankRow(tag, r, largest, shareText) {
+        const row = document.createElement(tag);
+        const track = span('rank-track');
+        track.setAttribute('aria-hidden', 'true');
+        const fill = span('rank-fill');
+        fill.style.width = (r.count / largest * 100) + '%';
+        track.appendChild(fill);
+        row.className = 'rank-row';
+        row.append(span('rank-name', r.name), track, span('rank-n', shareText ? r.count.toLocaleString() + (r.count === 1 ? ' dog' : ' dogs') : String(r.count)));
+        if (shareText) row.append(span('rank-share', shareText));
+        return row;
+    }
+
+    function renderPartnerRows() {
+        const groups = rcGroupRows(FILTERED_DATA);
+        const top = narrowScreen.matches ? 5 : 10;
+        const shown = partnersExpanded ? groups : groups.slice(0, top);
+        partnerRowsEl.replaceChildren(...shown.map(g => {
+            const li = document.createElement('li');
+            const btn = rankRow('button', g, groups[0].count, g.share);
+            btn.type = 'button';
+            btn.dataset.partner = g.name;
+            if (g.name === ACTIVE_DRILL_DOWN_PARTNER) btn.setAttribute('aria-current', 'true');
+            li.appendChild(btn);
+            return li;
+        }));
+        document.getElementById('partnerRowsEmpty').hidden = groups.length > 0;
+        partnersToggle.hidden = groups.length <= top;
+        partnersToggle.setAttribute('aria-expanded', String(partnersExpanded));
+        partnersToggle.textContent = partnersExpanded ? 'Show the top ' + top + ' only' : 'Show all ' + groups.length + ' groups';
+    }
+    function markOpenPartner() {
+        partnerRowsEl.querySelectorAll('button').forEach(b => {
+            if (b.dataset.partner === ACTIVE_DRILL_DOWN_PARTNER) b.setAttribute('aria-current', 'true');
+            else b.removeAttribute('aria-current');
+        });
+    }
+    // After a group's details close: back to its row, or to the list's heading when the row is not shown.
+    function returnToPartnerRow(name) {
+        const row = [...partnerRowsEl.querySelectorAll('button')].find(b => b.dataset.partner === name);
+        const target = row || document.getElementById('t-groups');
+        target.focus({ preventScroll: true });
+        scrollToElement(target);
+    }
+
+    partnerRowsEl.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-partner]');
+        if (!btn) return;
+        track('rescues_partner_opened', { via: 'list' });
+        showDrillDown(btn.dataset.partner);
+    });
+    partnersToggle.addEventListener('click', () => {
+        partnersExpanded = !partnersExpanded;
+        renderPartnerRows();
+        track('rescues_partners_expanded', { expanded: partnersExpanded });
+    });
+    narrowScreen.addEventListener('change', () => { if (ALL_DATA.length) renderPartnerRows(); });
+
+    // The search covers every group ever seen: those in these dates first,
+    // most dogs first, then the others by name.
     function renderPartnerList() {
-        const q = partnerInput.value.trim().toLowerCase();
-        const stats = partnerStats(FILTERED_DATA).filter(s => s.name.toLowerCase().includes(q));
+        const q = searchNormalize(partnerInput.value);
+        const inRange = rcGroupRows(FILTERED_DATA);
+        const names = new Set(inRange.map(g => g.name));
+        pickerOptions = inRange.concat(ALL_PARTNERS.filter(n => !names.has(n)).map(n => ({ name: n, count: 0 })))
+            .filter(g => searchNormalize(g.name).includes(q));
         pickerActiveIndex = -1;
         partnerInput.removeAttribute('aria-activedescendant');
-        if (stats.length === 0) {
-            partnerListEl.innerHTML = '<div class="partner-no-match">No partners match in this date range.</div>';
+        if (pickerOptions.length === 0) {
+            const none = document.createElement('div');
+            none.className = 'partner-no-match';
+            none.textContent = 'No rescue group matches.';
+            partnerListEl.replaceChildren(none);
         } else {
-            partnerListEl.innerHTML = stats.map(function (s, i) {
-                return '<div class="partner-option" role="option" aria-selected="false" id="partnerOpt' + i + '" data-partner="' + s.name.replace(/"/g, '&quot;') + '">'
-                    + '<span>' + escapeHtml(s.name) + '</span><span class="partner-count">' + s.count + (s.count === 1 ? ' dog' : ' dogs') + '</span></div>';
-            }).join('');
+            partnerListEl.replaceChildren(...pickerOptions.map((g, i) => {
+                const opt = document.createElement('div');
+                opt.className = 'partner-option';
+                opt.id = 'partnerOpt' + i;
+                opt.setAttribute('role', 'option');
+                opt.setAttribute('aria-selected', 'false');
+                opt.append(span('', g.name), span('partner-count', g.count
+                    ? g.count.toLocaleString() + (g.count === 1 ? ' dog' : ' dogs') : 'None in these dates. See all time.'));
+                return opt;
+            }));
         }
         partnerListEl.classList.add('open');
         partnerInput.setAttribute('aria-expanded', 'true');
@@ -3395,13 +4018,15 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         pickerActiveIndex = -1;
     }
 
-    function pickPartner(name) {
+    function pickPartner(g) {
         closePartnerList();
         partnerInput.value = '';
-        showDrillDown(name, FILTERED_DATA);
+        track('rescues_partner_opened', { via: 'search' });
+        if (!g.count) showAllTime();
+        showDrillDown(g.name);
     }
 
-    partnerInput.addEventListener('focus', renderPartnerList);
+    partnerInput.addEventListener('focus', () => { if (ALL_DATA.length) renderPartnerList(); });
     partnerInput.addEventListener('input', debounce(renderPartnerList, 150));
     partnerInput.addEventListener('blur', closePartnerList);
     partnerInput.addEventListener('keydown', function (e) {
@@ -3428,17 +4053,27 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         }
         if (e.key === 'Enter') {
             e.preventDefault();
-            if (pickerActiveIndex >= 0 && options[pickerActiveIndex]) {
-                pickPartner(options[pickerActiveIndex].getAttribute('data-partner'));
-            } else if (options.length === 1) {
-                pickPartner(options[0].getAttribute('data-partner'));
-            }
+            // The list is redrawn a moment after typing stops: match what is typed now.
+            if (pickerActiveIndex < 0) renderPartnerList();
+            const pick = pickerActiveIndex >= 0 ? pickerOptions[pickerActiveIndex] : pickerOptions.length === 1 ? pickerOptions[0] : null;
+            if (pick) pickPartner(pick);
         }
     });
     // mousedown (not click) so the input's blur handler doesn't close the list first
     partnerListEl.addEventListener('mousedown', function (e) {
         const opt = e.target.closest('.partner-option');
-        if (opt) { e.preventDefault(); pickPartner(opt.getAttribute('data-partner')); }
+        if (opt) { e.preventDefault(); pickPartner(pickerOptions[[...partnerListEl.children].indexOf(opt)]); }
+    });
+    // --- end partner list ---
+
+    function showAllTime() {
+        const p = presetRange('all');
+        dates.release();
+        applyRange(p.start, p.end, 'all');
+    }
+    document.getElementById('detailsSeeAll').addEventListener('click', () => {
+        showAllTime();
+        document.getElementById('selectedPartnerName').focus();
     });
 
     // Fetch Rescue Data & Init
@@ -3468,7 +4103,7 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
             const ig = igRaw ? igRaw.split(' | ').map(u => decompressUrl(META, u.trim())).join(' | ') : "";
 
             return {
-                partner: partners[row[0]],
+                partner: rcPartnerName(partners[row[0]]),
                 breed: breeds[row[1]],
                 date: row[2], // Backend now guarantees YYYY-MM-DD (Dashes)
                 name: row[3],
@@ -3488,80 +4123,137 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                 stay: rescueStayOf(rescuedById.get(row[12]), row[2])
             };
         });
+        ALL_PARTNERS = [...new Set(ALL_DATA.map(d => d.partner))].sort((a, b) => a.localeCompare(b));
+        [fromEl, toEl].forEach(input => { input.min = earliestDataDate(); input.max = siteToday(); });
 
         // Clear loading state
         document.querySelectorAll('.stat-value.skeleton').forEach(el => el.classList.remove('skeleton'));
-        const loadingEl = document.getElementById('chartLoading');
-        if (loadingEl) loadingEl.remove();
+        document.getElementById('chartLoading').remove();
+        document.getElementById('rescuesMain').hidden = false;
 
         // Restore view from URL (date range + partner drill-down), or default 30 days
         applyStateFromUrl(new URLSearchParams(window.location.search), { celebrate: true });
     }).catch(err => {
         console.error("Failed to load rescue data:", err);
-        const errorHtml = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>Couldn\'t load rescue data. Please check your connection.<br><button class="btn-apply" style="margin-top:12px;" onclick="location.reload()"><i class="fas fa-redo"></i> Retry</button></div>';
+        const errorHtml = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>Couldn\'t load rescue data. Please check your connection.<br><button type="button" class="btn-back" style="margin-top:12px;" onclick="location.reload()"><i class="fas fa-redo"></i> Retry</button></div>';
         const loadingEl = document.getElementById('chartLoading');
-        if (loadingEl) loadingEl.innerHTML = errorHtml;
+        if (loadingEl) loadingEl.remove();
         document.getElementById('recentGrid').innerHTML = errorHtml;
     });
 
-    // --- Quick Date Logic ---
-    function quickDate(days) {
-        document.getElementById('endDate').value = siteToday();
-        document.getElementById('startDate').value = (days === 0) ? earliestDataDate() : siteDateNDaysAgo(days);
-        applyDateFilter();
-    }
-
     // --- Date Control Logic ---
-    function resetDates() {
-        quickDate(30);
-    }
+    // Every change of dates comes through here. byUser is the range key to
+    // report when a visitor chose the dates; absent for page load, Back and links.
+    function applyRange(start, end, byUser) {
+        RANGE = { start: start, end: end };
+        FILTERED_DATA = ALL_DATA.filter(d => d.date >= start && d.date <= end);
+        const key = rangeKey();
+        const today = siteToday();
+        const spanText = fmtSpan(start, end);
 
-    function applyDateFilter() {
-        const startStr = document.getElementById('startDate').value; // YYYY-MM-DD
-        const endStr = document.getElementById('endDate').value;     // YYYY-MM-DD
+        setDateField(fromEl, start);
+        setDateField(toEl, end);
+        document.querySelectorAll('.quick-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.range === key)));
+        // The panel stays as the visitor left it; its label says which dates are on.
+        const customLabel = document.getElementById('rangeCustomLabel');
+        customLabel.textContent = key === 'custom' || key === 'today' ? fmtSpanShort(start, end) : 'Custom dates';
+        customLabel.classList.toggle('is-on', key === 'custom' || key === 'today');
+        setText('rangeStatus', key === 'today' ? 'Showing today so far, ' + spanText + '.'
+            : 'Showing ' + spanText + (end >= today && start <= today ? ', today so far included.' : '.'));
 
-        FILTERED_DATA = ALL_DATA.filter(d => d.date >= startStr && d.date <= endStr);
+        // Tiles
+        const todayCount = ALL_DATA.filter(d => d.date === today).length;
+        setText('countToday', todayCount);
+        document.getElementById('todayCard').disabled = todayCount === 0;
+        setText('todaySub', todayCount ? 'See today’s dogs' : 'None yet');
+        const groupCount = new Set(FILTERED_DATA.map(d => d.partner)).size;
+        setText('countTotal', FILTERED_DATA.length.toLocaleString());
+        setText('uniquePartners', groupCount.toLocaleString());
+        const rangeWords = PRESET_DAYS[key] ? 'Past ' + PRESET_DAYS[key] + ' days' : key === 'all' ? 'All dates' : fmtSpanShort(start, end);
+        setText('totalSub', rangeWords);
+        setText('groupsSub', rangeWords);
+        const stay = rcStaySummary(FILTERED_DATA);
+        setText('medianStay', stay.median == null ? '—' : rcCount(stay.median, 'day', 'days'));
+        // Regulars knew this tile as an average: say so until the end of January 2027.
+        document.getElementById('medianNote').hidden = today > '2027-01-31';
 
-        const todayStr = siteToday();
-        const todayCount = ALL_DATA.filter(d => d.date === todayStr).length;
-
-        document.getElementById('countToday').innerText = todayCount;
-        document.getElementById('countTotal').innerText = FILTERED_DATA.length;
-
-        // Disable the "Rescues Today" card when there's nothing to celebrate
-        const todayCard = document.getElementById('todayCard');
-        todayCard.classList.toggle('disabled', todayCount === 0);
-        todayCard.setAttribute('aria-disabled', todayCount === 0 ? 'true' : 'false');
-
-        // Avg Length of Stay
-        const losValues = FILTERED_DATA.filter(d => d.los >= 0).map(d => d.los);
-        if (losValues.length > 0) {
-            const avg = Math.round(losValues.reduce((a, b) => a + b, 0) / losValues.length);
-            document.getElementById('avgLos').innerText = avg + 'd';
-        } else {
-            document.getElementById('avgLos').innerHTML = '&mdash;';
+        renderOverTime(groupCount);
+        renderPartnerRows();
+        if (partnerListEl.classList.contains('open')) renderPartnerList();
+        // The cards are the slow part: redraw them only for new dates.
+        const cardsFor = start + '_' + end;
+        if (TILES_RANGE !== cardsFor) {
+            TILES_RANGE = cardsFor;
+            setText('gridTitle', 'Dogs rescued, ' + spanText);
+            renderTiles(FILTERED_DATA);
+            if (document.getElementById('searchRecent').value.trim()) filterTiles();
         }
-
-        // Unique Partners
-        const partnerSet = new Set(FILTERED_DATA.map(d => d.partner));
-        document.getElementById('uniquePartners').innerText = partnerSet.size;
-
-        // Dynamic Label Logic
-        const labelEl = document.getElementById('labelTotal');
-        if (endStr === todayStr) {
-            const diffDays = siteDayDiff(startStr, endStr);
-            labelEl.innerText = `Total (Past ${diffDays} Days)`;
-        } else {
-            labelEl.innerText = "Total in Selected Range";
-        }
-
-        document.getElementById('gridTitle').innerText = `Rescues (${startStr} to ${endStr})`;
-
-        updateDashboard();
+        if (ACTIVE_DRILL_DOWN_PARTNER) renderDrillDown();
         updateFilterBanner();
-        setActiveQuickButton(detectPreset(startStr, endStr));
+        if (byUser) track('rescues_range_selected', { range: byUser, days: rcDayDiff(start, end) + 1 });
         syncUrl(false);
     }
+
+    // --- Rescues over time ---
+    // Full days only, so it stops yesterday; with none in range, or without
+    // Chart.js, the figure and its jump link are hidden.
+    function renderOverTime(groupCount) {
+        const yesterday = siteDateNDaysAgo(1);
+        const lastFull = RANGE.end < yesterday ? RANGE.end : yesterday;
+        const blocks = rcBlocks(RANGE.start, lastFull);
+        const show = blocks.length > 0 && typeof Chart !== 'undefined';
+        document.getElementById('overTime').hidden = !show;
+        document.querySelector('.jump-links a[data-section="over_time"]').hidden = !show;
+        if (!show) return;
+
+        const weekly = blocks[0].start !== blocks[0].end;
+        const counts = rcBlockCounts(blocks, FILTERED_DATA);
+        const busiest = rcBusiest(FILTERED_DATA, RANGE.start, lastFull);
+        const headline = rcHeadOverTime(FILTERED_DATA.length, groupCount,
+            busiest && { when: fmtDay(busiest.day, RANGE.start.slice(0, 4) !== RANGE.end.slice(0, 4)), count: busiest.count });
+        setText('overTimeUnit', weekly ? 'dogs per 7 days' : 'dogs per day');
+        setText('overTimeSummary', headline);
+        setText('overTimeNote', RANGE.end > lastFull ? 'The chart stops at yesterday: today is still filling in.' : '');
+        document.getElementById('overTimeNoData').style.display = counts.some(n => n > 0) ? 'none' : 'flex';
+        document.getElementById('overTimeChart').setAttribute('aria-label',
+            ['Rescues over time.', headline, 'The numbers are in the table under the chart.'].filter(Boolean).join(' '));
+
+        if (!overTimeChart) {
+            overTimeChart = new Chart(document.getElementById('overTimeChart'), {
+                type: 'bar',
+                data: { labels: [], datasets: [] },
+                options: chartBaseOptions(o => {
+                    o.layout.padding.top = CHART_LABEL_ROOM;
+                    o.plugins.tooltip.callbacks.title = items => {
+                        const b = items.length && overTimeChart.$blocks[items[0].dataIndex];
+                        return !b ? '' : b.start === b.end
+                            ? formatSiteDate(b.start, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : fmtSpan(b.start, b.end);
+                    };
+                }),
+                plugins: [chartEventsPlugin]
+            });
+        }
+        overTimeChart.$blocks = blocks;
+        overTimeChart.data.labels = blocks.map(b => fmtDay(b.start));
+        // Rescue blue, as on Trends; its light twin is in colorMapLight.
+        overTimeChart.data.datasets = [{ label: 'Dogs rescued', data: counts, backgroundColor: '#3aa7d6', borderWidth: 0, borderRadius: 3, ...CHART_BAR }];
+        // Draws the chart too: a new dataset is always in the dark theme's color.
+        window.applyChartTheme();
+
+        overTimeTable = { caption: 'Rescues Over Time', rowHead: weekly ? '7 days' : 'Date', rows: blocks.map(b => fmtSpan(b.start, b.end)), columns: [{ label: 'Dogs rescued', cells: counts }] };
+        document.querySelectorAll('details.chart-data[open]').forEach(showTable);
+    }
+    function showTable(details) { buildChartTable(details.querySelector('.chart-table-wrap'), overTimeTable); }
+    document.querySelectorAll('details.chart-data').forEach(d => {
+        d.addEventListener('toggle', () => {
+            if (!d.open) return;
+            showTable(d);
+            track('rescues_table_opened', { chart: d.dataset.chart });
+        });
+    });
+    document.querySelectorAll('details.chart-about').forEach(d => {
+        d.addEventListener('toggle', () => { if (d.open) track('chart_about_opened', { chart: d.dataset.chart, page: location.pathname }); });
+    });
 
     // --- Toggle Name Logic ---
     function toggleName(el, currentName, aka) {
@@ -3582,24 +4274,20 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
 
     // --- Warm Fuzzies Interaction ---
     function showTodayRescues() {
-        const count = parseInt(document.getElementById('countToday').innerText);
-        if (count === 0) return; // Nothing to show
-
         const todayStr = siteToday();
-
-        // 1. Clear text filter so everything shows
+        if (!ALL_DATA.some(d => d.date === todayStr)) return; // Nothing to show
+        hideDrillDown();
+        dates.release();
+        // Clear text filter so everything shows
         document.getElementById('searchRecent').value = '';
+        TILES_RANGE = null;
+        applyRange(todayStr, todayStr, 'today');
+        celebrateToday();
+    }
+    function celebrateToday() {
+        scrollToElement(document.getElementById('recentRescuesSection'));
 
-        // 2. Set Filter to Today
-        document.getElementById('startDate').value = todayStr;
-        document.getElementById('endDate').value = todayStr;
-        applyDateFilter();
-
-        // 3. Scroll to Grid
-        const section = document.getElementById('recentRescuesSection');
-        scrollToElement(section);
-
-        // 5. Trigger Staggered Animation (only if motion is OK)
+        // Trigger Staggered Animation (only if motion is OK)
         if (!prefersReducedMotion) {
             const cards = document.querySelectorAll('#recentGrid .dog-card');
             cards.forEach((card, index) => {
@@ -3609,139 +4297,6 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
                 card.style.animationDelay = (index * 80) + 'ms';
             });
         }
-    }
-
-    // --- Dashboard Render Logic ---
-    function updateDashboard() {
-        hideDrillDown();
-        renderTiles(FILTERED_DATA);
-        renderMainChart(FILTERED_DATA);
-    }
-
-    // --- LOS Color Helpers ---
-    // Maps avg LOS to a green → amber → red gradient
-    function losColor(avgLos) {
-        var isLight = document.body.classList.contains('light-mode');
-        if (avgLos < 0) return isLight ? '#0075BB' : '#41B6E6'; // fallback blue
-        // Clamp to 0..90 range for gradient
-        var t = Math.min(avgLos, 90) / 90; // 0 = short, 1 = long
-        return getThemeColorInterpolation(t);
-    }
-
-    function partnerStats(data) {
-        var counts = {};
-        var losAccum = {};
-        var total = data.length;
-        data.forEach(function (r) {
-            counts[r.partner] = (counts[r.partner] || 0) + 1;
-            if (!losAccum[r.partner]) losAccum[r.partner] = { sum: 0, n: 0 };
-            if (r.los >= 0) { losAccum[r.partner].sum += r.los; losAccum[r.partner].n++; }
-        });
-        var entries = Object.entries(counts).sort(function (a, b) { return b[1] - a[1]; });
-        return entries.map(function (e) {
-            var name = e[0], count = e[1];
-            var la = losAccum[name];
-            var avg = la.n > 0 ? Math.round(la.sum / la.n) : -1;
-            var pct = total > 0 ? Math.round(count / total * 100) : 0;
-            return { name: name, count: count, pct: pct, avgLos: avg };
-        });
-    }
-
-    // Custom Chart.js plugin: draw "count (X%)" labels at end of bars
-    var barLabelPlugin = {
-        id: 'barLabels',
-        afterDatasetsDraw: function (chart) {
-            var ctx = chart.ctx;
-            var meta = chart.getDatasetMeta(0);
-            if (!meta || !chart._barLabelData) return;
-            var labelData = chart._barLabelData;
-            var isLight = document.body.classList.contains('light-mode');
-            ctx.save();
-            ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
-            ctx.textBaseline = 'middle';
-            meta.data.forEach(function (bar, i) {
-                if (i >= labelData.length) return;
-                var d = labelData[i];
-                var label = d.count + ' (' + d.pct + '%)';
-                var x = bar.x + 6;
-                var y = bar.y;
-                // If bar extends too far right, put label inside
-                var chartRight = chart.chartArea.right;
-                var textW = ctx.measureText(label).width;
-                if (x + textW > chartRight - 4) {
-                    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-                    x = bar.x - textW - 6;
-                } else {
-                    ctx.fillStyle = isLight ? '#57606a' : '#c9d1d9';
-                }
-                ctx.fillText(label, x, y);
-            });
-            ctx.restore();
-        }
-    };
-
-    function renderMainChart(data) {
-        var stats = partnerStats(data);
-        var topN = isMobile() ? 10 : 15;
-        var sorted = stats.slice(0, topN);
-
-        var ctx = document.getElementById('rescueChart').getContext('2d');
-        if (rescueChart) rescueChart.destroy();
-
-        var colors = sorted.map(function (s) { return losColor(s.avgLos); });
-
-        var isLight = document.body.classList.contains('light-mode');
-        var t = isLight ? CHART_THEMES.light : CHART_THEMES.dark;
-
-        rescueChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: sorted.map(function (s) { return s.name; }),
-                datasets: [{
-                    label: 'Dogs Pulled',
-                    data: sorted.map(function (s) { return s.count; }),
-                    backgroundColor: colors,
-                    borderColor: colors.map(function (c) { return c; }),
-                    borderWidth: 1,
-                    barThickness: isMobile() ? 28 : undefined
-                }]
-            },
-            plugins: [barLabelPlugin],
-            options: {
-                ...GLOBAL_CHART_OPTS,
-                indexAxis: 'y',
-                maintainAspectRatio: false,
-                interaction: { mode: 'y', intersect: false },
-                layout: { padding: { right: 70 } },
-                onHover: function (event, chartElement) { event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default'; },
-                onClick: function (evt, elements, chart) {
-                    var points = chart.getElementsAtEventForMode(evt, 'y', { intersect: false }, true);
-                    if (points.length > 0) showDrillDown(sorted[points[0].index].name, data);
-                },
-                plugins: {
-                    ...GLOBAL_CHART_OPTS.plugins,
-                    title: { display: true, text: 'Top ' + topN + ' Rescue Partners', color: t.text, font: { size: 16 } },
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            title: function (items) { return items[0].label; },
-                            label: function (ctx) {
-                                var s = sorted[ctx.dataIndex];
-                                var lines = [s.count + ' dogs pulled (' + s.pct + '% of total)'];
-                                if (s.avgLos >= 0) lines.push('Avg shelter stay: ' + s.avgLos + ' days');
-                                return lines;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { grid: { color: t.grid }, ticks: { color: t.muted } },
-                    y: { grid: { display: false }, ticks: { color: t.text } }
-                }
-            }
-        });
-        // Stash label data for the plugin
-        rescueChart._barLabelData = sorted;
     }
 
     // "View" link to the dog's 24petconnect profile, only while the dog is still listed there
@@ -4101,9 +4656,7 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         const todayStr = siteToday();
 
         // Determine if we are in "Today Only" mode (Celebration Mode)
-        const startInput = document.getElementById('startDate').value;
-        const endInput = document.getElementById('endDate').value;
-        const isTodayView = (startInput === todayStr && endInput === todayStr);
+        const isTodayView = (RANGE.start === todayStr && RANGE.end === todayStr);
 
         const fragment = document.createDocumentFragment();
         sorted.forEach(row => {
@@ -4209,7 +4762,7 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         });
         // Show empty state if filter hides everything
         let emptyMsg = document.getElementById('filterEmptyMsg');
-        if (visibleCount === 0 && tokens.length > 0) {
+        if (visibleCount === 0 && tokens.length > 0 && cards.length > 0) {
             if (!emptyMsg) {
                 emptyMsg = document.createElement('div');
                 emptyMsg.id = 'filterEmptyMsg';
@@ -4223,194 +4776,108 @@ body.light-mode .chart-legend-gradient { background: linear-gradient(to right, #
         }
     }
 
-    // --- Drill Down Logic ---
-    function showDrillDown(partner, dataContext) {
+    // --- Group details ---
+    function showDrillDown(partner) {
+        const wasOpen = !!ACTIVE_DRILL_DOWN_PARTNER;
         ACTIVE_DRILL_DOWN_PARTNER = partner;
-        const isLight = document.body.classList.contains('light-mode');
-        const t = isLight ? CHART_THEMES.light : CHART_THEMES.dark;
-        document.getElementById('selectedPartnerName').innerText = partner;
-        document.getElementById('drillDownSection').style.display = 'block';
+        document.getElementById('drillDownSection').hidden = false;
+        // The details list this group's dogs, so the cards (and the link to them) step aside.
         document.getElementById('recentRescuesSection').style.display = 'none';
-        document.getElementById('selectedPartnerName').focus();
+        document.querySelector('.jump-links a[data-section="dogs"]').hidden = true;
+        renderDrillDown();
+        markOpenPartner();
+        updateFilterBanner();
+        // From one group to another there is still one step Back to the list.
+        syncUrl(!wasOpen);
+        const title = document.getElementById('selectedPartnerName');
+        title.focus({ preventScroll: true });
         scrollToElement(document.getElementById('drillDownSection'));
+    }
 
-        const partnerRecords = (dataContext || FILTERED_DATA).filter(d => d.partner === partner);
-
-        // Render partner-level stats
-        const losVals = partnerRecords.filter(d => d.los >= 0).map(d => d.los);
-        const statsEl = document.getElementById('drillDownStats');
-        let statsHtml = '<div class="drill-stat"><div class="drill-stat-value">' + partnerRecords.length + '</div><div class="drill-stat-label">Dogs Pulled</div></div>';
-        if (losVals.length > 0) {
-            const avgLos = Math.round(losVals.reduce((a, b) => a + b, 0) / losVals.length);
-            const maxLos = Math.max(...losVals);
-            const minLos = Math.min(...losVals);
-            statsHtml += '<div class="drill-stat"><div class="drill-stat-value">' + avgLos + 'd</div><div class="drill-stat-label">Avg Shelter Stay</div></div>';
-            statsHtml += '<div class="drill-stat"><div class="drill-stat-value">' + minLos + 'd &ndash; ' + maxLos + 'd</div><div class="drill-stat-label">Stay Range</div></div>';
+    function detailStat(label, value, small) {
+        const wrap = document.createElement('div');
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = label;
+        dd.textContent = value;
+        if (small) {
+            const s = document.createElement('small');
+            s.textContent = small;
+            dd.appendChild(s);
         }
-        const uniqueBreeds = new Set(partnerRecords.map(r => r.breed.split('/')[0].trim()));
-        statsHtml += '<div class="drill-stat"><div class="drill-stat-value">' + uniqueBreeds.size + '</div><div class="drill-stat-label">Breeds Pulled</div></div>';
-        statsEl.innerHTML = statsHtml;
+        wrap.append(dt, dd);
+        return wrap;
+    }
 
-        if (pieChart) { pieChart.destroy(); pieChart = null; }
-        if (sizeChart) { sizeChart.destroy(); sizeChart = null; }
+    // The open group in the dates on now.
+    function renderDrillDown() {
+        const partner = ACTIVE_DRILL_DOWN_PARTNER;
+        const rows = FILTERED_DATA.filter(d => d.partner === partner).sort((a, b) => new Date(b.date) - new Date(a.date));
+        setText('selectedPartnerName', partner);
+        document.getElementById('detailsEmpty').hidden = rows.length > 0;
+        document.getElementById('detailsBody').hidden = rows.length === 0;
+        if (rows.length === 0) return;
 
-        // No records in the current range (e.g. deep link to an out-of-range partner):
-        // show stats + empty table, skip the doughnuts
-        if (partnerRecords.length === 0) {
-            document.getElementById('drillDownBody').innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">No pulls by this partner in the selected date range &mdash; try widening the dates.</td></tr>';
-            updateFilterBanner();
-            syncUrl(true);
-            return;
+        const stay = rcStaySummary(rows);
+        const stats = [detailStat('Dogs taken in', rows.length.toLocaleString(), rcShare(rows.length, FILTERED_DATA.length) + ' of the dogs rescued in these dates')];
+        if (stay.known) {
+            stats.push(detailStat('Waited', stay.min === stay.max ? rcCount(stay.min, 'day', 'days') : stay.min + ' to ' + rcCount(stay.max, 'day', 'days'),
+                stay.over30 ? stay.over30.toLocaleString() + ' waited over 30 days' : 'None waited over 30 days'));
         }
-
-        const breedCounts = {};
-        partnerRecords.forEach(r => {
-            let b = r.breed.split('/')[0].trim();
-            if (b.includes('Pit Bull')) b = 'Pit Bull';
-            breedCounts[b] = (breedCounts[b] || 0) + 1;
-        });
-
-        const total = partnerRecords.length;
-        const finalBreeds = { 'Other': 0 };
-        Object.entries(breedCounts).forEach(([breed, count]) => {
-            if (count / total < 0.05 && breed !== 'Pit Bull') finalBreeds['Other'] += count;
-            else finalBreeds[breed] = count;
-        });
-        if (finalBreeds['Other'] === 0) delete finalBreeds['Other'];
-
-        const entries = Object.entries(finalBreeds).filter(([k]) => k !== 'Other').sort((a, b) => b[1] - a[1]);
-        if (finalBreeds['Other']) entries.push(['Other', finalBreeds['Other']]);
-
-        const dynamicPalette = ['#d29922', '#a371f7', '#3fb950', '#f85149', '#39c5cf', '#e3b341', '#f778ba', '#2ea043', '#db6d28', '#8957e5', '#1f6feb', '#ff7b72', '#bc8cff', '#238636', '#d2a8ff'];
-        let paletteIndex = 0;
-        const pieColors = entries.map(e => {
-            if (e[0] === 'Pit Bull') return '#41B6E6';
-            if (e[0] === 'Other') return '#6e7681';
-            return dynamicPalette[paletteIndex++ % dynamicPalette.length];
-        });
-
-        pieChart = new Chart(document.getElementById('breedPieChart').getContext('2d'), {
-            type: 'doughnut',
-            data: { labels: entries.map(e => e[0]), datasets: [{ data: entries.map(e => e[1]), backgroundColor: pieColors, borderWidth: 0 }] },
-            options: {
-                ...GLOBAL_CHART_OPTS,
-                scales: { x: { display: false }, y: { display: false } },
-                plugins: {
-                    ...GLOBAL_CHART_OPTS.plugins,
-                    legend: { position: isMobile() ? 'bottom' : 'right', labels: { color: t.text, boxWidth: 12 } },
-                    tooltip: {
-                        callbacks: {
-                            label: function (context) {
-                                let label = context.label || '';
-                                if (label) label += ': ';
-                                let value = context.raw;
-                                let total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                let percentage = Math.round((value / total) * 100) + '%';
-                                return label + percentage + ' (' + value + ')';
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-        // --- Size Distribution Doughnut ---
-        const sizeCounts = [0, 0, 0, 0, 0]; // Small, Medium, Large, XL, Unknown
-        partnerRecords.forEach(r => {
-            const idx = (r.sizeCategory >= 0 && r.sizeCategory <= 4) ? r.sizeCategory : 4;
-            sizeCounts[idx]++;
-        });
-
-        const SIZE_LABELS = ["Small", "Medium", "Large", "Extra Large", "Unknown"];
-        const SIZE_COLORS = ["#39c5cf", "#4AA564", "#F9C642", "#CC393E", "#6e7681"];
-        const sizeEntries = [];
-        const sizeChartColors = [];
-
-        SIZE_LABELS.forEach(function (label, i) {
-            if (sizeCounts[i] > 0) {
-                sizeEntries.push({ label: label, count: sizeCounts[i] });
-                sizeChartColors.push(SIZE_COLORS[i]);
-            }
-        });
-
-        if (sizeEntries.length > 0) {
-            sizeChart = new Chart(document.getElementById('sizePieChart').getContext('2d'), {
-                type: 'doughnut',
-                data: {
-                    labels: sizeEntries.map(function (e) { return e.label; }),
-                    datasets: [{
-                        data: sizeEntries.map(function (e) { return e.count; }),
-                        backgroundColor: sizeChartColors,
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    ...GLOBAL_CHART_OPTS,
-                    scales: { x: { display: false }, y: { display: false } },
-                    plugins: {
-                        ...GLOBAL_CHART_OPTS.plugins,
-                        legend: {
-                            position: isMobile() ? 'bottom' : 'right',
-                            labels: { color: t.text, boxWidth: 12 }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function (context) {
-                                    var label = context.label || '';
-                                    if (label) label += ': ';
-                                    var value = context.raw;
-                                    var total = context.dataset.data.reduce(function (a, b) { return a + b; }, 0);
-                                    var percentage = Math.round((value / total) * 100) + '%';
-                                    return label + percentage + ' (' + value + ')';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
+        if (stay.median != null) {
+            stats.push(detailStat('Typical wait', rcCount(stay.median, 'day', 'days'), 'median of ' + stay.known.toLocaleString() + ' known stays'));
         }
+        document.getElementById('detailStats').replaceChildren(...stats);
 
-        const drillBody = document.getElementById('drillDownBody');
-        drillBody.innerHTML = '';
-        partnerRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
-        partnerRecords.forEach(row => {
+        // Under 10 dogs the table below says it all.
+        const showBreeds = rows.length >= RC_MIN_BREED_DOGS;
+        document.getElementById('breedBlock').hidden = !showBreeds;
+        if (showBreeds) {
+            const breeds = rcBreedRows(rows);
+            document.getElementById('breedRows').replaceChildren(...breeds.rows.map(b => {
+                const li = rankRow('li', b, breeds.rows[0].count);
+                li.classList.add('compact');
+                return li;
+            }));
+            setText('breedRest', rcRestText(breeds.moreDogs, breeds.moreBreeds));
+        }
+        setText('sizeLine', rcSizeText(["Small", "Medium", "Large", "Extra Large", "Unknown"].map((label, i) => ({
+            label: label, count: rows.filter(r => (r.sizeCategory >= 0 && r.sizeCategory <= 4 ? r.sizeCategory : 4) === i).length
+        }))));
+
+        document.getElementById('drillDownBody').innerHTML = rows.map(row => {
             // The toggle sits on an inner span: toggleName rewrites its element's innerHTML, which would wipe the ID line.
             const idLine = row.id ? '<span class="drill-id">' + escapeHtml(row.id) + profileLinkHtml(row, 'drill-view') + '</span>' : '';
-            let nameCell;
-            if (row.aka) {
-                nameCell = '<td style="font-weight:600; color:#41B6E6; min-height:44px;"><span style="cursor:pointer;" title="Tap to see previous names" data-toggle-name data-name="' + escapeHtml(row.name) + '" data-aka="' + escapeHtml(row.aka) + '" data-showing="current">' + escapeHtml(row.name) + '</span>' + idLine + '</td>';
-            } else {
-                nameCell = '<td style="font-weight:600; color:#41B6E6;">' + escapeHtml(row.name) + idLine + '</td>';
-            }
-
+            const nameHtml = row.aka
+                ? '<span title="Tap to see previous names" data-toggle-name data-name="' + escapeHtml(row.name) + '" data-aka="' + escapeHtml(row.aka) + '" data-showing="current">' + escapeHtml(row.name) + '</span>'
+                : escapeHtml(row.name);
             const losCell = row.los >= 0 ? '<td>' + row.los + 'd</td>' : '<td style="color:var(--text-muted)">&mdash;</td>';
-            drillBody.innerHTML += '<tr><td>' + escapeHtml(row.date) + '</td>' + nameCell + '<td>' + escapeHtml(row.breed) + '</td>' + losCell + '</tr>';
-        });
-        updateFilterBanner();
-        if (window.applyChartTheme) window.applyChartTheme();
-        syncUrl(true);
+            return '<tr><td>' + escapeHtml(row.date) + '</td><td class="drill-name">' + nameHtml + idLine + '</td><td>' + escapeHtml(row.breed) + '</td>' + losCell + '</tr>';
+        }).join('');
     }
 
     // Pure DOM teardown — no focus/scroll/history side effects
     function hideDrillDown() {
         ACTIVE_DRILL_DOWN_PARTNER = null;
-        document.getElementById('drillDownSection').style.display = 'none';
+        document.getElementById('drillDownSection').hidden = true;
         document.getElementById('recentRescuesSection').style.display = 'block';
-        if (pieChart) { pieChart.destroy(); pieChart = null; }
-        if (sizeChart) { sizeChart.destroy(); sizeChart = null; }
+        document.querySelector('.jump-links a[data-section="dogs"]').hidden = false;
+        markOpenPartner();
     }
 
     // User-action close (Close/Back buttons)
     function closeDrillDown() {
-        if (!SUPPRESS_URL_SYNC && history.state && history.state.dd) {
-            // We pushed an entry when opening — going back closes it via popstate
+        const partner = ACTIVE_DRILL_DOWN_PARTNER;
+        const state = history.state;
+        if (state && state.dd && state.range === RANGE.start + '_' + RANGE.end) {
+            // We added an entry when opening, for these same dates: going back
+            // closes the group via popstate. With other dates on, Back would
+            // bring the old ones back.
             history.back();
             return;
         }
         hideDrillDown();
-        document.getElementById('gridTitle').focus();
-        window.scrollTo({ top: 0, behavior: smoothOrAuto() });
         updateFilterBanner();
-        syncUrl(false);
+        history.replaceState(null, '', urlFromState());
+        returnToPartnerRow(partner);
     }
 </script></body></html>

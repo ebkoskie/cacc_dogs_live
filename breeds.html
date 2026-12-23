@@ -1418,7 +1418,7 @@
     }
     .range-custom > summary { cursor: pointer; color: var(--text-muted); font-weight: 600; font-size: 0.85rem;
         min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; }
-    .range-custom[open] > summary { color: var(--accent); }
+    .range-custom[open] > summary, .range-custom > summary.is-on { color: var(--accent); }
     .range-custom .date-range { padding: 6px 0; flex-wrap: wrap; }
     .range-status { margin: 0 0 24px 0; }
     .quick-btns { display: flex; gap: 6px; }
@@ -1432,7 +1432,9 @@
     .quick-btn:focus-visible, .table-toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     @media (max-width: 600px) {
-        .controls-bar { padding: 8px 0; gap: 4px 10px; top: 60px; }
+        .controls-bar { padding: 8px 0; gap: 4px 10px; top: 60px; scroll-margin-top: 60px; }
+        /* The open date panel makes the bar too tall to keep on screen (bindRangePanel scrolls to it) */
+        .controls-bar:has(.range-custom[open]) { position: static; }
         .date-input { padding: 8px 6px; font-size: 0.85rem; min-width: 0; width: 130px; }
         .quick-btns { flex: 1; }
         .quick-btn { flex: 1; text-align: center; padding: 4px 6px; }
@@ -1914,7 +1916,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><div class=breeds-error id=breedsError role=alert><i class="fas fa-exclamation-triangle" aria-hidden=true></i><span id=breedsErrorText>The breed data could not load. Please try refreshing the page.</span></div><div id=loading-overlay><i class="fas fa-circle-notch fa-spin fa-2x" aria-hidden=true></i><p style=margin-top:10px>Loading breed data…</p></div><div id=mainContent class=animate-fade style=display:none;><section class=breeds-section id=left aria-labelledby=h-left><h2 class=section-divider id=h-left>Dogs that left</h2><p class=section-lede> Dogs whose outcome date is in the range, counted in full days. "Removed" means the dog left the listing with no outcome posted; it is dated by the day it was last seen. A dog that has been in the shelter more than once counts once, for its latest stay. A dog listed with two breeds is in a group of its own, such as "German Shepherd + Husky". </p><figure class=chart-card aria-labelledby=t-counts><div class=chart-header><h3 id=t-counts><i class="fas fa-chart-bar text-accent" aria-hidden=true></i> Outcomes by Breed</h3></div><div class=canvas-container><canvas id=countsChart role=img aria-label="Outcomes by Breed"></canvas><div class=no-data-overlay id=countsNoData>No outcomes in this date range</div></div><p class=chart-summary id=countsSummary></p><details class=chart-data data-chart=counts><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=countsNote></figcaption></figure><figure class=chart-card aria-labelledby=t-shares><div class=chart-header><h3 id=t-shares><i class="fas fa-percent text-accent" aria-hidden=true></i> Outcome Shares by Breed</h3></div><div class=canvas-container><canvas id=sharesChart role=img aria-label="Outcome Shares by Breed"></canvas><div class=no-data-overlay id=sharesNoData>No breed has 10 or more outcomes in this date range</div></div><p class=chart-summary id=sharesSummary></p><details class=chart-data data-chart=shares><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=sharesNote></figcaption></figure><div class=fig-grid><figure class=chart-card aria-labelledby=t-gender><div class=chart-header><h3 id=t-gender><i class="fas fa-venus-mars text-accent" aria-hidden=true></i> Male and Female by Breed</h3></div><div class=canvas-container><canvas id=genderChart role=img aria-label="Male and Female by Breed"></canvas><div class=no-data-overlay id=genderNoData>No breed has 10 or more dogs of known sex in this date range</div></div><p class=chart-summary id=genderSummary></p><details class=chart-data data-chart=gender><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=genderNote></figcaption></figure><figure class=chart-card aria-labelledby=t-age><div class=chart-header><h3 id=t-age><i class="fas fa-birthday-cake text-accent" aria-hidden=true></i> Median Age by Breed (known ages)</h3></div><div class=canvas-container><canvas id=ageChart role=img aria-label="Median Age by Breed, known ages only"></canvas><div class=no-data-overlay id=ageNoData>No breed has enough known ages in this date range</div></div><p class=chart-summary id=ageSummary></p><details class=chart-data data-chart=age><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=ageNote></figcaption></figure></div><h3 class=section-divider id=h-table>Every breed</h3><div class=table-collapse-wrapper><div class=table-container id=tableContainer><table id=breed_tbl><caption id=tableCaption>Dogs that left, by breed group</caption><thead><tr><th scope=col>Rank</th><th scope=col>Breed</th><th scope=col>Total</th><th scope=col>Adopted</th><th scope=col>Rescue</th><th scope=col>Returned to owner</th><th scope=col>Removed</th></tr></thead><tbody id=tableBody></tbody></table></div><button type=button id=tableToggle class=table-toggle-btn aria-expanded=false aria-controls=tableBody><span id=toggleText>Show all breeds</span><i id=toggleIcon class="fas fa-chevron-down" aria-hidden=true></i></button></div></section><section class=breeds-section id=arrived aria-labelledby=h-arrived><h2 class=section-divider id=h-arrived>Dogs that arrived</h2><p class=section-lede id=arrivedLede></p><figure class=chart-card aria-labelledby=t-arrivals><div class=chart-header><h3 id=t-arrivals><i class="fas fa-map-marker-alt text-stray" aria-hidden=true></i> Stray or Not, by Breed</h3></div><div class=canvas-container><canvas id=arrivalsChart role=img aria-label="Stray or Not, by Breed"></canvas><div class=no-data-overlay id=arrivalsNoData>No breed has 10 or more arrivals in this date range</div></div><p class=chart-summary id=arrivalsSummary></p><details class=chart-data data-chart=arrivals><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=arrivalsNote></figcaption></figure></section></div><div class=footer><span>Last Updated: December 23, 2026 01:32 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary id=rangeCustomLabel>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><div class=breeds-error id=breedsError role=alert><i class="fas fa-exclamation-triangle" aria-hidden=true></i><span id=breedsErrorText>The breed data could not load. Please try refreshing the page.</span></div><div id=loading-overlay><i class="fas fa-circle-notch fa-spin fa-2x" aria-hidden=true></i><p style=margin-top:10px>Loading breed data…</p></div><div id=mainContent class=animate-fade style=display:none;><section class=breeds-section id=left aria-labelledby=h-left><h2 class=section-divider id=h-left>Dogs that left</h2><p class=section-lede> Dogs whose outcome date is in the range, counted in full days. "Removed" means the dog left the listing with no outcome posted; it is dated by the day it was last seen. A dog that has been in the shelter more than once counts once, for its latest stay. A dog listed with two breeds is in a group of its own, such as "German Shepherd + Husky". </p><figure class=chart-card aria-labelledby=t-counts><div class=chart-header><h3 id=t-counts><i class="fas fa-chart-bar text-accent" aria-hidden=true></i> Outcomes by Breed</h3></div><div class=canvas-container><canvas id=countsChart role=img aria-label="Outcomes by Breed"></canvas><div class=no-data-overlay id=countsNoData>No outcomes in this date range</div></div><p class=chart-summary id=countsSummary></p><details class=chart-data data-chart=counts><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=countsNote></figcaption></figure><figure class=chart-card aria-labelledby=t-shares><div class=chart-header><h3 id=t-shares><i class="fas fa-percent text-accent" aria-hidden=true></i> Outcome Shares by Breed</h3></div><div class=canvas-container><canvas id=sharesChart role=img aria-label="Outcome Shares by Breed"></canvas><div class=no-data-overlay id=sharesNoData>No breed has 10 or more outcomes in this date range</div></div><p class=chart-summary id=sharesSummary></p><details class=chart-data data-chart=shares><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=sharesNote></figcaption></figure><div class=fig-grid><figure class=chart-card aria-labelledby=t-gender><div class=chart-header><h3 id=t-gender><i class="fas fa-venus-mars text-accent" aria-hidden=true></i> Male and Female by Breed</h3></div><div class=canvas-container><canvas id=genderChart role=img aria-label="Male and Female by Breed"></canvas><div class=no-data-overlay id=genderNoData>No breed has 10 or more dogs of known sex in this date range</div></div><p class=chart-summary id=genderSummary></p><details class=chart-data data-chart=gender><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=genderNote></figcaption></figure><figure class=chart-card aria-labelledby=t-age><div class=chart-header><h3 id=t-age><i class="fas fa-birthday-cake text-accent" aria-hidden=true></i> Median Age by Breed (known ages)</h3></div><div class=canvas-container><canvas id=ageChart role=img aria-label="Median Age by Breed, known ages only"></canvas><div class=no-data-overlay id=ageNoData>No breed has enough known ages in this date range</div></div><p class=chart-summary id=ageSummary></p><details class=chart-data data-chart=age><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=ageNote></figcaption></figure></div><h3 class=section-divider id=h-table>Every breed</h3><div class=table-collapse-wrapper><div class=table-container id=tableContainer><table id=breed_tbl><caption id=tableCaption>Dogs that left, by breed group</caption><thead><tr><th scope=col>Rank</th><th scope=col>Breed</th><th scope=col>Total</th><th scope=col>Adopted</th><th scope=col>Rescue</th><th scope=col>Returned to owner</th><th scope=col>Removed</th></tr></thead><tbody id=tableBody></tbody></table></div><button type=button id=tableToggle class=table-toggle-btn aria-expanded=false aria-controls=tableBody><span id=toggleText>Show all breeds</span><i id=toggleIcon class="fas fa-chevron-down" aria-hidden=true></i></button></div></section><section class=breeds-section id=arrived aria-labelledby=h-arrived><h2 class=section-divider id=h-arrived>Dogs that arrived</h2><p class=section-lede id=arrivedLede></p><figure class=chart-card aria-labelledby=t-arrivals><div class=chart-header><h3 id=t-arrivals><i class="fas fa-map-marker-alt text-stray" aria-hidden=true></i> Stray or Not, by Breed</h3></div><div class=canvas-container><canvas id=arrivalsChart role=img aria-label="Stray or Not, by Breed"></canvas><div class=no-data-overlay id=arrivalsNoData>No breed has 10 or more arrivals in this date range</div></div><p class=chart-summary id=arrivalsSummary></p><details class=chart-data data-chart=arrivals><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><figcaption class=chart-note id=arrivalsNote></figcaption></figure></section></div><div class=footer><span>Last Updated: December 23, 2026 01:35 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -1923,6 +1925,62 @@
                 clearTimeout(timeout);
                 timeout = setTimeout(() => func.apply(context, args), wait);
             };
+        }
+
+        // --- date range ---
+        // Two <input type="date"> that act as one custom range (trends.html,
+        // breeds.html, rescues.html). A date field fires `change` on every
+        // keystroke once it holds a full date, so a typed year passes through
+        // 0002, 0020 and 0202: nothing is applied until the typing rests, and
+        // never while a field is empty or outside its min / max.
+        // tests/test_date_range_js.py runs this block under node.
+        const DATE_RANGE_WAIT_MS = 800;
+        // apply(from, to) is called with two valid dates, as entered (the page
+        // orders them); sync() must write the applied range into both fields.
+        function bindDateRange(fromEl, toEl, apply, sync) {
+            let timer = null;
+            let seen = null;   // the pair when the field got focus, or as last applied
+            const pair = () => fromEl.value + '_' + toEl.value;
+            const usable = el => !!el.value && el.validity.valid;
+            const flush = () => {
+                clearTimeout(timer);
+                if (!usable(fromEl) || !usable(toEl) || pair() === seen) return;
+                apply(fromEl.value, toEl.value);
+                seen = pair();   // read again: apply may have rewritten the other field
+            };
+            [fromEl, toEl].forEach(el => {
+                el.addEventListener('focus', () => { seen = pair(); });
+                el.addEventListener('change', () => {
+                    clearTimeout(timer);
+                    timer = setTimeout(flush, DATE_RANGE_WAIT_MS);
+                });
+                el.addEventListener('keydown', e => { if (e.key === 'Enter') flush(); });
+                el.addEventListener('blur', () => { flush(); sync(); });
+            });
+            return {
+                // Drops an edit in progress. Call it before applying a preset: a
+                // tap on a button does not take focus from a field in Safari.
+                release() {
+                    clearTimeout(timer);
+                    seen = pair();
+                    [fromEl, toEl].forEach(el => { if (el === document.activeElement) el.blur(); });
+                }
+            };
+        }
+        // Shows a date in a field, unless someone is typing in it.
+        function setDateField(el, value) {
+            if (el !== document.activeElement) el.value = value;
+        }
+        // --- end date range ---
+
+        // The "Custom dates" panel of a range bar. On a phone the bar stops
+        // being sticky while the panel is open (CSS), which would drop it back
+        // to its place further up the page, out of sight: bring it into view.
+        function bindRangePanel(details) {
+            details.addEventListener('toggle', () => {
+                if (!details.open || !window.matchMedia('(max-width: 600px)').matches) return;
+                details.closest('.controls-bar').scrollIntoView({ block: 'start' });
+            });
         }
 
         // --- Analytics ---
@@ -2004,10 +2062,16 @@
         //   location_report_submitted kennel-badge report or correction         {kind}
         //   today_strip_clicked       "Today at CACC" pill                      {kind, count}
         //   freshness_time_toggled    "Today" label tapped to show/hide time    {shown}
-        //   trends_card_clicked       trends KPI tile                           {card}
+        //   trends_card_clicked       trends KPI tile, or the "waiting longest" link {card: population|intake|adopted|rescued|rto|removed|longest}
         //   trends_section_jumped     trends in-page section link               {section}
         //   trends_range_selected     trends range button or custom dates       {range, days}
         //   trends_table_opened       trends chart "View data" opened           {chart}
+        //   rescues_range_selected    rescues range button, custom dates or today tile {range: 7d|30d|90d|all|custom|today, days}
+        //   rescues_section_jumped    rescues in-page section link              {section: over_time|groups|dogs}
+        //   rescues_table_opened      rescues chart "View data" opened          {chart}
+        //   rescues_partner_opened    a rescue group's details opened (never its name) {via: list|search}
+        //   rescues_partners_expanded "Show all N groups" toggled               {expanded}
+        //   chart_about_opened        a chart's "About this chart" opened       {chart, page}
         //   breeds_range_selected     breeds range button or custom dates       {range, days}
         //   breeds_table_opened       breeds chart "View data" opened           {chart}
         //   data_loaded               index payload fetched + first render      {total_ms, nav_ms, early, retry, fcp_ms, fetch_ms, transfer_kb, dogs, restored, load_id}
@@ -2800,21 +2864,35 @@
 </script><script src=https://cdn.jsdelivr.net/npm/chart.js@4.5.1 crossorigin=anonymous></script><script>
     // --- Global Chart.js Configuration ---
     // matches your CSS variables for consistency
-    Chart.defaults.color = '#8b949e';
-    Chart.defaults.borderColor = '#30363d';
-    Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+    // Chart.js comes from a CDN and can fail to load. Nothing here may throw
+    // without it: the pages still have tiles, tables and dog cards to show, and
+    // use the constants below (tests/test_chart_setup_js.py).
+    const CHART_FONT_FAMILY = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+    // Canvas text follows the reader's text size, as rem does in the CSS.
+    function chartPx(px) {
+        return px * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
+    }
+    function chartFont(px, weight) { return (weight || 400) + ' ' + chartPx(px) + 'px ' + CHART_FONT_FAMILY; }
+    if (typeof Chart !== 'undefined') {
+        Chart.defaults.color = '#8b949e';
+        Chart.defaults.borderColor = '#30363d';
+        Chart.defaults.font.family = CHART_FONT_FAMILY;
+        Chart.defaults.font.size = chartPx(12);
+    }
 
     // Shared Options Object (Reuse this in your individual templates)
     const CHART_THEMES = {
         dark: {
-            text: '#c9d1d9', muted: '#8b949e', grid: '#30363d',
+            text: '#c9d1d9', muted: '#8b949e', grid: '#30363d', surface: '#161b22',
             tooltipBg: 'rgba(22, 27, 34, 0.95)', tooltipBorder: '#30363d'
         },
         light: {
-            text: '#24292f', muted: '#57606a', grid: '#d0d7de',
+            text: '#24292f', muted: '#57606a', grid: '#d0d7de', surface: '#f6f8fa',
             tooltipBg: 'rgba(255, 255, 255, 0.95)', tooltipBorder: '#d0d7de'
         }
     };
+    // The theme on now. Canvas plugins read it while drawing, so they need no colorMapLight entry.
+    function chartTheme() { return document.body.classList.contains('light-mode') ? CHART_THEMES.light : CHART_THEMES.dark; }
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2837,8 +2915,8 @@
                 boxHeight: 8,
                 padding: 10,
                 caretPadding: 6,
-                titleFont: { weight: 'bold', size: 13 },
-                bodyFont: { size: 12 },
+                titleFont: { weight: 'bold', size: chartPx(13) },
+                bodyFont: { size: chartPx(12) },
                 bodySpacing: 4
             }
         },
@@ -2855,37 +2933,193 @@
         }
     };
 
-    // Shared color interpolation helper (Green -> Gold -> Red)
-    // t should be a value from 0 to 1
-    function getThemeColorInterpolation(t) {
-        var isLight = document.body.classList.contains('light-mode');
-        // Endpoints:
-        // Short/Young (Green): Dark = (74, 165, 100), Light = (46, 133, 64)
-        // Mid (Gold): Dark = (249, 198, 66), Light = (154, 103, 0)
-        // Long/Old (Red): Dark = (204, 57, 62), Light = (204, 57, 62)
-        var g_r = isLight ? 46 : 74,  g_g = isLight ? 133 : 165, g_b = isLight ? 64 : 100;
-        var y_r = isLight ? 154 : 249, y_g = isLight ? 103 : 198, y_b = isLight ? 0 : 66;
-        var r_r = 204,                r_g = 57,                  r_b = 62;
-        var r, g, b;
-        
-        t = Math.max(0, Math.min(1, t)); // clamp t to 0..1
-        
-        if (t < 0.5) {
-            var p = t * 2; // 0..1 within first half
-            r = Math.round(g_r + (y_r - g_r) * p);
-            g = Math.round(g_g + (y_g - g_g) * p);
-            b = Math.round(g_b + (y_b - g_b) * p);
-        } else {
-            var p = (t - 0.5) * 2; // 0..1 within second half
-            r = Math.round(y_r + (r_r - y_r) * p);
-            g = Math.round(y_g + (r_g - y_g) * p);
-            b = Math.round(y_b + (r_b - y_b) * p);
-        }
-        return 'rgb(' + r + ',' + g + ',' + b + ')';
+    // The look of the Trends and Rescues charts: no x gridlines, no axis lines,
+    // no Chart.js legend (the key is a list above the canvas) and no axis
+    // titles (the unit is in the figure's title). extra(options) adds the rest.
+    function chartBaseOptions(extra) {
+        const { x, y } = GLOBAL_CHART_OPTS.scales;
+        const o = {
+            ...GLOBAL_CHART_OPTS,
+            layout: { padding: { top: 6 } },
+            scales: {
+                x: { ...x, grid: { display: false }, border: { display: false }, ticks: { ...x.ticks, maxRotation: 0, autoSkip: true, autoSkipPadding: 16 } },
+                y: { ...y, grid: { ...y.grid }, border: { display: false }, ticks: { ...y.ticks, precision: 0, maxTicksLimit: 6 } }
+            },
+            plugins: {
+                ...GLOBAL_CHART_OPTS.plugins,
+                legend: { display: false },
+                tooltip: { ...GLOBAL_CHART_OPTS.plugins.tooltip, callbacks: {} }
+            }
+        };
+        if (extra) extra(o);
+        return o;
     }
+    // Bars over time: as wide as the slot allows, up to 24px.
+    const CHART_BAR = { maxBarThickness: 24, categoryPercentage: 0.86, barPercentage: 0.95 };
+    // The strip above the plot for chartEventsPlugin's and valueLabelsPlugin's text.
+    const CHART_LABEL_ROOM = chartPx(20);
+
+    // --- Opt-in plugins (a chart lists the ones it wants in `plugins: [...]`) ---
+
+    // Days worth naming on a chart over time.
+    const CHART_EVENTS = [
+        { date: '2025-12-02', label: 'Giving Tuesday' },
+        { date: '2026-12-01', label: 'Giving Tuesday' }
+    ];
+    // Where a "YYYY-MM-DD" day sits on the x axis: a time axis places it at local
+    // midnight, as it parses its labels; a bar chart by the {start, end} block in
+    // chart.$blocks that holds it. null when no bar does.
+    function chartDayPixel(chart, day) {
+        const x = chart.scales.x;
+        if (x.type === 'time') return x.getPixelForValue(new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)).valueOf());
+        const i = (chart.$blocks || []).findIndex(b => b.start <= day && day <= b.end);
+        return i < 0 ? null : x.getPixelForValue(i);
+    }
+    // A hairline and a label above the plot (give the chart layout.padding.top)
+    // for each event in view, chart.$events first. A label that would run off the
+    // right edge goes to the left of its line; one that would touch another label
+    // is left out, with its line.
+    const chartEventsPlugin = {
+        id: 'chartEvents',
+        beforeDatasetsDraw(chart) {
+            const { ctx, chartArea: area } = chart;
+            const t = chartTheme();
+            const placed = [];
+            ctx.save();
+            ctx.font = chartFont(11);
+            ctx.textBaseline = 'bottom';
+            ctx.textAlign = 'left';
+            ctx.lineWidth = 1;
+            (chart.$events || []).concat(CHART_EVENTS).forEach(ev => {
+                const px = chartDayPixel(chart, ev.date);
+                if (px === null || px < area.left - 0.5 || px > area.right + 0.5) return;
+                const width = ctx.measureText(ev.label).width;
+                const from = px + 4 + width > chart.width ? px - 4 - width : px + 4;
+                if (from < 0 || placed.some(p => from < p.to + 8 && from + width > p.from - 8)) return;
+                placed.push({ from: from, to: from + width });
+                ctx.strokeStyle = t.muted;
+                ctx.globalAlpha = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(px, area.top - chartPx(14));
+                ctx.lineTo(px, area.bottom);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = t.muted;
+                ctx.fillText(ev.label, from, area.top - 2);
+            });
+            ctx.restore();
+        }
+    };
+
+    // The last value of each line that sets `$end` (its short name, or '' for
+    // the value alone): a ringed dot and text to the right of the plot. Labels
+    // closer than 14px share one line of text ("Rescue 6 · Removed 7"). A chart
+    // under 480px shows values only, and so does one whose names would take more
+    // than a third of it: the legend has the names.
+    function endLabelGroups(chart) {
+        const y = chart.scales.y;
+        const ends = [];
+        chart.data.datasets.forEach((ds, i) => {
+            if (ds.$end == null || !chart.isDatasetVisible(i)) return;
+            let last = ds.data.length - 1;
+            while (last >= 0 && ds.data[last] == null) last--;
+            if (last < 0) return;
+            ends.push({ i: i, last: last, y: y.getPixelForValue(ds.data[last]), name: ds.$end, value: ds.data[last].toLocaleString() });
+        });
+        const groups = [];
+        ends.slice().sort((a, b) => a.y - b.y).forEach(e => {
+            const g = groups[groups.length - 1];
+            if (g && e.y - g[g.length - 1].y < chartPx(14)) g.push(e); else groups.push([e]);
+        });
+        const named = chart.width >= 480;
+        const build = withNames => groups.map(g => ({
+            ends: g,
+            y: g.reduce((s, e) => s + e.y, 0) / g.length,
+            text: g.slice().sort((a, b) => a.i - b.i).map(e => (withNames && e.name ? e.name + ' ' : '') + e.value).join(' · ')
+        }));
+        const widest = gs => {
+            chart.ctx.save();
+            chart.ctx.font = chartFont(12, 600);
+            const w = Math.max(0, ...gs.map(g => chart.ctx.measureText(g.text).width));
+            chart.ctx.restore();
+            return w;
+        };
+        let out = build(named), width = widest(out);
+        if (named && width > chart.width / 3) { out = build(false); width = widest(out); }
+        return { groups: out, width: width };
+    }
+    const endLabelsPlugin = {
+        id: 'endLabels',
+        // Room for the text depends on which labels merge, so on the first
+        // layout's y positions; a second layout then makes the room.
+        afterLayout(chart) {
+            const { width } = endLabelGroups(chart);
+            const need = width ? Math.ceil(width) + 12 : 0;
+            if (need === chart.$endRoom) return;
+            chart.$endRoom = need;
+            // The page's own padding, kept on every side but the right one.
+            if (!chart.$pad) chart.$pad = Object.assign({}, (chart.config.options.layout || {}).padding);
+            chart.options.layout.padding = Object.assign({}, chart.$pad, { right: need });
+            Chart.layouts.update(chart, chart.width, chart.height);
+            // As Chart.js does after its own layout: the scales take their new pixels here.
+            chart.boxes.forEach(box => { if (box.configure) box.configure(); });
+        },
+        afterDatasetsDraw(chart) {
+            const { ctx, chartArea: area } = chart;
+            const t = chartTheme();
+            ctx.save();
+            ctx.font = chartFont(12, 600);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            endLabelGroups(chart).groups.forEach(g => {
+                g.ends.forEach(e => {
+                    const point = chart.getDatasetMeta(e.i).data[e.last];
+                    if (!point) return;
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = t.surface;
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = chart.data.datasets[e.i].borderColor;
+                    ctx.fill();
+                });
+                ctx.fillStyle = t.text;
+                ctx.fillText(g.text, area.right + 10, g.y);
+            });
+            ctx.restore();
+        }
+    };
+
+    // Each bar's value above it, in whole numbers (the data table has the
+    // decimals). Such a chart needs no value axis.
+    const valueLabelsPlugin = {
+        id: 'valueLabels',
+        afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            ctx.save();
+            ctx.font = chartFont(12, 600);
+            // Neighbors in a pair of bars must not run together at a large text size.
+            const labels = chart.data.datasets.flatMap(ds => ds.data.map(v => Math.round(v || 0).toLocaleString()));
+            const widest = Math.max(1, ...labels.map(s => ctx.measureText(s).width));
+            const first = chart.data.datasets.length > 1 && chart.getDatasetMeta(0).data[0];
+            if (first && widest > first.width) ctx.font = chartFont(12 * first.width / widest, 600);
+            ctx.fillStyle = chartTheme().text;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            chart.data.datasets.forEach((ds, i) => {
+                if (!chart.isDatasetVisible(i)) return;
+                chart.getDatasetMeta(i).data.forEach((bar, j) => {
+                    if (ds.data[j] != null) ctx.fillText(Math.round(ds.data[j]).toLocaleString(), bar.x, bar.y - 4);
+                });
+            });
+            ctx.restore();
+        }
+    };
 
     // Light/dark mode observer — updates Chart.js defaults when theme toggles
     (function () {
+        if (typeof Chart === 'undefined') return;   // no charts, so window.applyChartTheme stays undefined
         const isLightInit = document.body.classList.contains('light-mode');
         const tInit = isLightInit ? CHART_THEMES.light : CHART_THEMES.dark;
 
@@ -3042,7 +3276,10 @@
                         if (c.options.scales[axis].ticks) c.options.scales[axis].ticks.color = t.muted;
                     }
                 });
-                c.update('none');
+                // Not 'none': in that mode Chart.js 4.5 keeps the colors that a
+                // dataset's bars and points share, so bars stayed in the old
+                // theme. 'resize' has no animation either.
+                c.update('resize');
             });
         }
         const observer = new MutationObserver(applyChartTheme);
@@ -3129,10 +3366,13 @@
         return key === 'custom' ? range.start + '_' + range.end : key;
     }
 
-    // One listed breed as the name it is counted under. Coat varieties are
-    // one breed; sizes (Poodle, Schnauzer) stay apart. "Jack" is how the
-    // scraper stored "Jack (Parson) Russell Terrier" before the 2026-12-03
-    // parser fix; old and new rows are one breed here.
+    // BC_COATS, bcBreedPart and bcBreed: the group a dog is counted in.
+        // One listed breed as the name it is counted under, on the Breeds page and
+    // in a rescue group's details (breeds.html and rescues.html include this
+    // inside their fenced core block: pure JavaScript, no tags, no Jinja). Coat
+    // varieties are one breed; sizes (Poodle, Schnauzer) stay apart. "Jack" is
+    // how the scraper stored "Jack (Parson) Russell Terrier" before the
+    // 2026-12-03 parser fix; old and new rows are one breed here.
     const BC_COATS = ['Chihuahua', 'Dachshund', 'Fox Terrier', 'Collie', 'St Bernard'];
     function bcBreedPart(part) {
         const p = String(part).trim();
@@ -3251,6 +3491,7 @@
     const charts = {};
     let tableExpanded = false;
     let currentKey = BC_DEFAULT_RANGE;
+    let currentRange = null;
 
     // Dark-theme series colors, the Trends page's `C` palette. Each has a
     // light twin in colorMapLight (partials/chart_setup.html), which
@@ -3569,14 +3810,23 @@
     function fmtSpan(a, b) {
         return a === b ? fmtDay(a, true) : fmtDay(a, a.slice(0, 4) !== b.slice(0, 4)) + ' – ' + fmtDay(b, true);
     }
+    // The same without a year in common: "Nov 1 – Nov 30".
+    function fmtSpanShort(a, b) {
+        const years = a.slice(0, 4) !== b.slice(0, 4);
+        return a === b ? fmtDay(a) : fmtDay(a, years) + ' – ' + fmtDay(b, years);
+    }
     function setRange(key, sel, byUser) {
         if (!LATEST) return;
         currentKey = key;
         const range = bcRange(sel, TRACKING_START, LATEST);
         document.querySelectorAll('.quick-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.range === key)));
-        document.getElementById('startDate').value = range.start;
-        document.getElementById('endDate').value = range.end;
-        if (key === 'custom') document.getElementById('rangeCustom').open = true;
+        currentRange = range;
+        setDateField(document.getElementById('startDate'), range.start);
+        setDateField(document.getElementById('endDate'), range.end);
+        // The panel stays as the visitor left it; its label says which dates are on.
+        const customLabel = document.getElementById('rangeCustomLabel');
+        customLabel.textContent = key === 'custom' ? fmtSpanShort(range.start, range.end) : 'Custom dates';
+        customLabel.classList.toggle('is-on', key === 'custom');
         setText('rangeStatus', range.days
             ? 'Showing ' + fmtSpan(range.start, range.end) + ': ' + plural(range.days, 'full day', 'full days') + '. '
                 + (LATEST === siteToday() ? 'Today' : fmtDay(LATEST)) + ' is still filling in and is not counted.'
@@ -3590,12 +3840,6 @@
         } catch (e) { /* the URL is a convenience; the page does not depend on it */ }
         if (byUser) track('breeds_range_selected', { range: key, days: range.days });
         render(range);
-    }
-    function applyCustomRange() {
-        const from = document.getElementById('startDate').value;
-        const to = document.getElementById('endDate').value;
-        if (!bcIsDay(from) || !bcIsDay(to)) return;
-        setRange('custom', { from: from, to: to }, true);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -3623,14 +3867,17 @@
                 DOGS = payload.dogs;
                 LATEST = bcLatest(DOGS);
                 if (!LATEST) throw new Error('site_data.json: no scrape date');
-                ['startDate', 'endDate'].forEach(id => {
-                    const input = document.getElementById(id);
-                    input.min = TRACKING_START;
-                    input.max = bcAddDays(LATEST, -1);
-                    input.addEventListener('change', applyCustomRange);
-                });
+                const fromEl = document.getElementById('startDate'), toEl = document.getElementById('endDate');
+                [fromEl, toEl].forEach(input => { input.min = TRACKING_START; input.max = bcAddDays(LATEST, -1); });
+                const dates = bindDateRange(fromEl, toEl,
+                    (from, to) => setRange('custom', { from: from, to: to }, true),
+                    () => { fromEl.value = currentRange.start; toEl.value = currentRange.end; });
+                bindRangePanel(document.getElementById('rangeCustom'));
                 document.querySelectorAll('.quick-btn').forEach(b => {
-                    b.addEventListener('click', () => setRange(b.dataset.range, { days: BC_PRESETS[b.dataset.range] }, true));
+                    b.addEventListener('click', () => {
+                        dates.release();
+                        setRange(b.dataset.range, { days: BC_PRESETS[b.dataset.range] }, true);
+                    });
                 });
                 // Shown first: Chart.js sizes a chart from its container, which has no size while hidden.
                 document.getElementById('loading-overlay').style.display = 'none';
