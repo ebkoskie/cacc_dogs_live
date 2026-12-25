@@ -1293,31 +1293,6 @@
         .tag.pavilion.pk-stale { background: none; }
         .tag.pavilion .pk-flag-mark { font-size: 0.8em; color: var(--warning-text); }
 
-        .tag.color { border: 1px solid transparent; }
-        .tag.color-black { background: rgba(100,100,100,0.15); color: #c9d1d9; border: 1px solid rgba(100,100,100,0.5); }
-        .tag.color-white { background: rgba(255,255,255,0.1); color: #f0f6fc; border: 1px solid rgba(255,255,255,0.3); }
-        .tag.color-brown { background: rgba(160, 82, 45, 0.15); color: #dcbfa3; border: 1px solid rgba(160, 82, 45, 0.4); }
-        .tag.color-tan   { background: rgba(210, 180, 140, 0.15); color: #e8d0a9; border: 1px solid rgba(210, 180, 140, 0.4); }
-        .tag.color-blue  { background: rgba(119, 136, 153, 0.15); color: #b0c4de; border: 1px solid rgba(119, 136, 153, 0.4); }
-        .tag.color-red   { background: rgba(205, 92, 92, 0.15); color: #f0a0a0; border: 1px solid rgba(205, 92, 92, 0.4); }
-        .tag.color-brindle { background: rgba(139, 69, 19, 0.15); color: #cdb499; border: 1px solid rgba(139, 69, 19, 0.4); }
-        .tag.color-merle { background: rgba(106, 90, 205, 0.15); color: #b8a9e8; border: 1px solid rgba(106, 90, 205, 0.4); }
-        .tag.color-sable { background: rgba(184, 134, 11, 0.15); color: #dab96f; border: 1px solid rgba(184, 134, 11, 0.4); }
-        .tag.color-tricolor { background: rgba(128, 128, 128, 0.15); color: #d0d0d0; border: 1px solid rgba(128, 128, 128, 0.4); }
-        .tag.color-default { background: rgba(128, 128, 128, 0.1); color: #8b949e; border: 1px solid rgba(128,128,128,0.3); }
-
-        body.light-mode .tag.color-black { background: #f6f8fa; color: #24292f; border-color: #d0d7de; }
-        body.light-mode .tag.color-white { background: #ffffff; color: #24292f; border-color: #d0d7de; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-        body.light-mode .tag.color-brown { background: #fff8f2; color: #8c5e2a; border-color: #e6ccb3; }
-        body.light-mode .tag.color-tan   { background: #fffcf0; color: #9a6700; border-color: #e6ccb3; }
-        body.light-mode .tag.color-blue  { background: #f1f8ff; color: #0969da; border-color: #d0d7de; }
-        body.light-mode .tag.color-red   { background: #ffebe9; color: #cf222e; border-color: #ff8182; }
-        body.light-mode .tag.color-brindle { background: #fff8c5; color: #574619; border-color: #eac54f; }
-        body.light-mode .tag.color-merle { background: #f0eeff; color: #5b4db5; border-color: #c4b5f0; }
-        body.light-mode .tag.color-sable { background: #fef7e0; color: #806515; border-color: #e6cc80; }
-        body.light-mode .tag.color-tricolor { background: #f6f8fa; color: #57606a; border-color: #d0d7de; }
-        body.light-mode .tag.color-default { background: #f6f8fa; color: #57606a; border-color: #d0d7de; }
-
         .status-badge { font-weight: 600; padding: 4px 8px; border-radius: 6px; font-size: 12px; display: inline-block; min-width: 60px; text-align: center; border: 1px solid transparent; }
         .los-green  { color: var(--success-text); background: var(--success-bg); border-color: var(--success-border); }
         .los-yellow { color: var(--warning-text); background: var(--warning-bg); border-color: var(--warning-border); }
@@ -1417,7 +1392,7 @@ position: sticky;
 top: var(--header-height);
 z-index: 90;
 background: var(--header-bg);
-padding: 15px 20px;
+padding: 10px 20px;
 margin: 0 -20px;
 backdrop-filter: blur(5px);
 border-bottom: 1px solid var(--border);
@@ -1427,15 +1402,15 @@ transition: top 0.2s;
 @media (max-width: 600px) {
 .sticky-header {
 top: var(--header-height); /* Match the fixed navbar height */
-padding: 10px 15px;
+padding: 8px 20px;
 }
 }
 
-.search-controls { display: flex; gap: 10px; margin-bottom: 10px; }
+.search-controls { display: flex; gap: 8px; margin-bottom: 8px; }
 .search-container { position: relative; flex-grow: 1; }
 .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
-input.search-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 44px 12px 36px; width: 100%; border-radius: 8px; font-size: 16px; box-sizing: border-box; appearance: none; }
+input.search-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 0 44px 0 38px; height: 44px; width: 100%; border-radius: 10px; font-family: inherit; font-size: 16px; box-sizing: border-box; appearance: none; }
 /* While empty the clear button is hidden, so its 44px of reserved room is dead
    space — reclaiming it is what lets the full placeholder fit at 375px. */
 input.search-input:placeholder-shown { padding-right: 12px; }
@@ -1452,56 +1427,53 @@ input.search-input::-webkit-search-cancel-button { display: none; }
 .suggest-btn { background: var(--row); border: 1px solid var(--border); color: var(--accent); border-radius: 999px; padding: 4px 12px; margin: 2px; font-size: 0.95em; font-weight: 600; cursor: pointer; }
 .suggest-btn:hover { background: var(--row-hover); border-color: var(--accent); }
 
-select.sort-select { flex-shrink: 0; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 0 35px 0 15px; border-radius: 8px; font-size: 14px; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+select.sort-select { flex-shrink: 0; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 0 32px 0 14px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
 
-.filter-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+.filter-chips { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
 /* Right-edge fade hints that more chips are scrollable when the row overflows */
 -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
 mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%); }
 .filter-chips::-webkit-scrollbar { display: none; }
 
 /* --- "Today at CACC" + Legend bar (data clarity, scrolls away with content) --- */
-/* One thin row of text (34px); the ≤600px block restores a full 44px touch area
-   without adding height. min-height reserves the row before the fetch resolves so
-   populating it can't shift the grid below (CLS). */
-.page-meta { margin-bottom: 4px; }
-.freshness-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; min-height: 34px; }
+/* A small scoreboard: tinted tiles, a big number over its word. min-height reserves the row
+   before the fetch resolves, so filling it can't shift the grid below (CLS). */
+.page-meta { margin-bottom: 6px; }
+.freshness-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; min-height: 50px; }
 
 /* Scroll row cloned from .filter-chips, sharing the bar with the Guide button.
    min-width:0 lets it shrink instead of pushing Guide off-screen; the padding /
    negative-margin pair gives the dot's pulse ring room inside the scroll box
    (which clips at the padding edge) while keeping TODAY aligned with the search
    and chips below. */
-.today-strip { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 34px; padding-left: 8px; margin-left: -8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+.today-strip { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 50px; padding-left: 8px; margin-left: -8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
 -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
 mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%); }
 .today-strip::-webkit-scrollbar { display: none; }
+/* The last number can scroll clear of the fade. */
+.today-strip::after { content: ""; flex: 0 0 2px; align-self: stretch; }
 
 /* The label carries the freshness signal (dot + colour) and toggles the exact
-   update time; 7px padding matches the pills so the row stays 34px. */
-.today-label { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 7px 0; line-height: 20px; cursor: pointer; font-family: inherit; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); transition: color 0.3s ease; }
+   update time. */
+.today-label { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; background: none; border: none; padding: 0; line-height: 20px; cursor: pointer; font-family: inherit; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); transition: color 0.3s ease; }
 .today-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Revealed on tap. Stays muted even when fresh — the label and dot carry the colour. */
 .updated-text { flex-shrink: 0; white-space: nowrap; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
 .updated-text[hidden] { display: none; }
-.today-pill { position: relative; flex-shrink: 0; white-space: nowrap; display: inline-block; padding: 7px 0; line-height: 20px; color: var(--accent); text-decoration: none; font-size: 0.85rem; }
-.today-pill:hover { text-decoration: underline; }
+/* The number wears the color its outcome has on the cards; the word stays muted. */
+.today-pill { position: relative; flex-shrink: 0; white-space: nowrap; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 34px; min-height: 48px; padding: 3px 12px 0; box-sizing: border-box; border-radius: 12px; background: color-mix(in srgb, var(--pill) 13%, transparent); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; line-height: 1.2; --pill: var(--accent); border: 2px solid transparent; }
+.today-pill b { font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 800; font-size: 1.55rem; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--pill); }
+.today-pill[data-kind="adopted"], .today-pill[data-kind="adopt_pending"] { --pill: var(--success-text); }
+.today-pill[data-kind="rto"] { --pill: var(--warning-text); }
+.today-pill[data-kind="rescued"] { --pill: var(--info-text); }
+.today-pill[data-kind="removed"] { --pill: var(--text); }
+@media (hover: hover) { .today-pill:hover { color: var(--text); } }
 .today-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.today-pill b { font-variant-numeric: tabular-nums; }
-/* Dot between adjacent *visible* links. The general sibling combinator skips the
-   pills hidden at zero, so the first shown link never gets a leading dot. */
-.today-pill:not([hidden]) ~ .today-pill:not([hidden])::before { content: '·'; color: var(--text-muted); margin-right: 8px; }
 /* The display rule above overrides the UA [hidden] rule; restore it explicitly. */
 .today-pill[hidden] { display: none; }
 /* Selected state for the in-page pills (new/adopted/rto), synced from resetGrid().
-   text-decoration — not a box-shadow at the padding edge — keeps the underline on
-   the text at both the 34px desktop and 44px mobile pill heights, can't clip
-   against the strip's overflow, and currentColor tracks --accent in both themes.
-   After :hover so the 2px thickness survives hovering. */
-.today-pill.active { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-/* Atomic inlines don't inherit an ancestor's decoration — keeps the separator
-   dot out of the underline. */
-.today-pill.active::before { display: inline-block; }
+   The line's room is always there, so selecting a pill moves nothing. */
+.today-pill.active { color: var(--text); border-color: var(--pill); }
 .today-empty { flex-shrink: 0; font-size: 0.8rem; color: var(--text-muted); }
 .today-empty[hidden] { display: none; }
 
@@ -1599,18 +1571,22 @@ body.light-mode .today-label.fresh .status-dot {
     align-items: center;
     padding: 16px 24px;
     border-bottom: 1px solid var(--border);
-    background: var(--bg);
 }
 
-.legend-modal-header h2 {
+/* Every dialog's title, the Filters panel's included. line-height keeps the header
+   the height it had: the walk-sheet callouts are placed from it. */
+.legend-modal-header h2, .fp-head h2 {
     margin: 0;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
+    line-height: 1.265;
     font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-weight: 800;
-    letter-spacing: 0.03em;
-    color: var(--accent);
+    letter-spacing: 0.02em;
+    color: var(--title);
     text-transform: uppercase;
 }
+@media (max-width: 480px) { .legend-modal:not(.notes-modal) .legend-modal-header h2 { font-size: 1.35rem; line-height: 1.5; } }
+.legend-modal-header h2 > i { color: var(--accent); font-size: 0.8em; }
 
 .close-modal-btn {
     background: transparent;
@@ -2177,38 +2153,26 @@ body.light-mode .today-label.fresh .status-dot {
     .thanks-foot { padding-top: 6px; padding-bottom: 8px; }
 }
 
-.legend-group-title {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin: 20px 0 10px 0;
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 6px;
-}
+/* Section headings, the same in the Guide and the Filters panel. */
+.legend-group-title, .fp-sec > legend { font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.2rem; line-height: 1.2; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--title); }
+.legend-group-title { margin: 26px 0 2px; }
+.legend-group-title:first-child { margin-top: 0; }
 
-.legend-group-title:first-child {
-    margin-top: 0;
-}
-
-.legend-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
+.legend-grid { display: flex; flex-direction: column; }
 
 .legend-item {
     display: grid;
-    grid-template-columns: 180px 1fr;
+    grid-template-columns: 170px 1fr;
     gap: 16px;
     align-items: start;
+    padding: 14px 0;
 }
+.legend-item + .legend-item { border-top: 1px solid var(--border); }
 
 @media (max-width: 600px) {
     .legend-item {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 8px;
     }
 }
 
@@ -2245,8 +2209,8 @@ body.light-mode .today-label.fresh .status-dot {
    they render exactly as the old divs (font before font-size, which it would reset).
    Each value equals what a div or span already gets, so the legend's span.chip is unchanged. */
 .chip { -webkit-appearance: none; appearance: none; font: inherit; text-align: inherit; letter-spacing: inherit; word-spacing: inherit; text-transform: inherit; text-indent: inherit; text-shadow: inherit; margin: 0; box-sizing: content-box; -webkit-tap-highlight-color: inherit;
-    white-space: nowrap; padding: 6px 12px; border-radius: 16px; background: var(--row); border: 1px solid var(--border); color: var(--text); font-size: 0.85rem; font-weight: 500; cursor: pointer; user-select: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
-.chip.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    white-space: nowrap; padding: 6px 13px; border-radius: 17px; background: var(--row-hover); border: 0; color: var(--text); font-size: 0.85rem; line-height: 22px; font-weight: 500; cursor: pointer; user-select: none; transition: background 0.2s, color 0.2s; display: flex; align-items: center; gap: 6px; }
+.chip.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 /* The tighter right padding makes room for the × — only chips that have one.
    Applying it to close-less "All" left its label sitting 8px off-centre. */
 .chip.active:has(.chip-close) { padding-right: 8px; }
@@ -2255,19 +2219,25 @@ body.light-mode .today-label.fresh .status-dot {
 .chip.active .chip-close { display: inline-block; }
 
 /* Grid & Cards */
-.dog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; opacity: 0; animation: fadeIn 0.5s ease-in forwards; }
+.dog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 18px; opacity: 0; animation: fadeIn 0.5s ease-in forwards; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-.dog-card { background: var(--row); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 5px var(--card-shadow); display: flex; flex-direction: column; gap: 12px; content-visibility: auto; contain-intrinsic-size: auto 280px; }
+/* contain-intrinsic-size is a typical card's height (phone and desktop): a Back restore
+   and the scrollbar rely on it while cards below the screen are not laid out. */
+.dog-card { background: var(--row); border: 1px solid var(--border); border-radius: 16px; padding: 16px 16px 0; box-shadow: 0 1px 2px var(--card-shadow), 0 10px 24px -14px var(--card-shadow); display: flex; flex-direction: column; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 195px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #dog-grid .dog-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    #dog-grid .dog-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px var(--card-shadow), 0 18px 32px -14px var(--card-shadow); }
+}
 
 /* Adopt pending "kennel tag" (volunteers only; appended by apDecorate, never part
    of the card's HTML string). A full-width strip along the card's bottom edge.
-   The negative margins equal the card's padding, 16px at every breakpoint, so the
-   strip stays inside the padding box: .dog-card paints nothing outside it
-   (content-visibility). The radius is the card's 12px less its 1px border. */
+   The side margins equal the card's padding (16px at every breakpoint; it has none at
+   the bottom), so the strip stays inside the padding box: .dog-card paints nothing
+   outside it (content-visibility). The radius is the card's 16px less its 1px border. */
 .ap-strip {
-    display: flex; align-items: center; gap: 8px; margin: 0 -16px -16px; padding: 7px 16px;
-    border-top: 1px solid var(--success-border); border-radius: 0 0 11px 11px;
+    display: flex; align-items: center; gap: 8px; margin: 0 -16px; padding: 7px 16px;
+    border-top: 1px solid var(--success-border); border-radius: 0 0 15px 15px;
     background: var(--success-bg); color: var(--success-text); font-size: 0.85rem; line-height: 1.3;
 }
 .ap-strip-label { min-width: 0; }
@@ -2313,12 +2283,12 @@ vertical-align: bottom;
 .dog-card.can-add-notes .card-header { padding-right: 30px; }
 .notes-ear {
     position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; margin: 0;
-    background: none; border: none; border-radius: 0 11px 0 8px; cursor: pointer;
+    background: none; border: none; border-radius: 0 15px 0 8px; cursor: pointer;
     font: inherit; color: var(--on-accent); -webkit-tap-highlight-color: transparent;
 }
 .notes-ear-fold {
     position: absolute; top: 0; right: 0; width: 28px; height: 28px;
-    border-radius: 0 11px 0 7px; transform-origin: top right;
+    border-radius: 0 15px 0 7px; transform-origin: top right;
     background: linear-gradient(225deg, var(--bg) 0 50%, var(--accent) 50% 100%);
     box-shadow: -1px 1px 2px var(--card-shadow);
     transition: transform 0.15s;
@@ -2356,7 +2326,7 @@ vertical-align: bottom;
 /* Legend sample: a card corner with the ear, not a control. */
 .notes-ear-sample {
     position: relative; display: inline-block; width: 46px; height: 34px;
-    background: var(--row); border: 1px solid var(--border); border-radius: 4px 12px 4px 4px;
+    background: var(--row); border: 1px solid var(--border); border-radius: 4px 16px 4px 4px;
     color: var(--on-accent);
 }
 @media (max-width: 600px) {
@@ -2381,7 +2351,11 @@ vertical-align: bottom;
 .pwa-standalone .pwa-install-item { display: none; }
 
 /* Name & ID Styling */
-.dog-name { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 0; line-height: 1.2; }
+/* Names and the list's heading: a step brighter than the text in dark mode. */
+:root { --title: #f0f6fc; }
+body.light-mode { --title: var(--text); }
+/* CSS uppercases the name; the text itself stays as the shelter wrote it. */
+.dog-name { font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--title); margin: 0; line-height: 1.05; min-width: 0; overflow-wrap: anywhere; }
 
 /* New: Interactive Name Style */
 .dog-name.has-aka {
@@ -2395,20 +2369,61 @@ text-underline-offset: 4px;
 
 .tag.id { color: var(--text-muted); background: rgba(139, 148, 158, 0.15); border: 1px solid rgba(139, 148, 158, 0.3);
 font-family: monospace; font-size: 0.85rem; letter-spacing: 0.5px; }
-.tag.age { background: var(--row-hover); color: var(--text-muted); border: 1px solid var(--border); }
 /* "Listed <date>": in Fresh In because the site first listed the dog days after its intake. */
 .tag.listed { color: var(--success-text); background: var(--success-bg); border: 1px solid var(--success-border); cursor: help; display: inline-flex; align-items: center; gap: 4px; }
 
-.card-attrs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 4px; }
-.left-attr { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.right-attr { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-.breed-info { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.breed-info .tag.pavilion { flex-shrink: 0; }
+.breed-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 0.95rem; line-height: 1.35; color: var(--text-muted); margin-top: 4px; }
+.breed-info .tag.id { flex-shrink: 0; padding: 0; background: none; border: 0; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.02em; }
 
-.card-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; flex-wrap: wrap; gap: 8px; }
-.status-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+/* The plain facts: sex, age, coat (cardLineHtml). Only what matters on a visit gets a pill. */
+/* Each fact carries its dot in its own left padding, and the line is pulled left by
+   that much and clipped, so a line never starts or ends with a stray dot. */
+.card-line { --sep: 1.1em; display: flex; flex-wrap: wrap; align-items: center; font-size: 0.9rem; line-height: 1.4; color: var(--text); margin: 2px 0 0 calc(-1 * var(--sep)); clip-path: inset(0 0 0 var(--sep)); }
+.card-line > span { position: relative; padding-left: var(--sep); }
+.card-line > span::before { content: '·'; content: '·' / ''; position: absolute; left: 0; width: var(--sep); text-align: center; color: var(--text-muted); }
+.coat { display: inline-flex; align-items: center; gap: 6px; text-transform: capitalize; }
+.coat-dots { display: inline-flex; margin-top: -2px; }
+/* The coat's own colors, ringed so black shows on dark and white on light. */
+.coat-dot { --ring: color-mix(in srgb, var(--text) 50%, transparent); width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--ring); background: #8d8d8d; }
+.coat-dot + .coat-dot { margin-left: -3px; }
+.coat-dot.color-black { background: #17181a; }
+.coat-dot.color-white { background: #f7f5f0; }
+.coat-dot.color-brown { background: #744522; }
+.coat-dot.color-tan { background: #d3a566; }
+.coat-dot.color-cream { background: #ecdcb9; }
+.coat-dot.color-blue { background: #77879a; }
+.coat-dot.color-red { background: #a94f2a; }
+.coat-dot.color-sable { background: linear-gradient(160deg, #33241a 40%, #b98447 60%); }
+.coat-dot.color-brindle { background: repeating-linear-gradient(115deg, #a06a38 0 2px, #2e1f15 2px 4px); }
+.coat-dot.color-merle { background: radial-gradient(circle at 30% 35%, #2f363f 0 28%, transparent 30%), radial-gradient(circle at 70% 70%, #2f363f 0 24%, transparent 26%), #a9b4c0; }
+.coat-dot.color-tricolor { background: conic-gradient(#17181a 0 33%, #f7f5f0 0 66%, #a5642f 0); }
 
-.action-group { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+.card-footer { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; }
+.status-badges { display: flex; gap: 6px 8px; align-items: center; flex-wrap: wrap; }
+/* The days (or the outcome) is the second thing to read after the name: big
+   lettering, no box. Its text and tap steps are the shared badge's. A long rescue
+   partner's name wraps, so it shows in full and never widens the card. */
+.dog-card .status-badge, .legend-badge-wrapper .status-badge { font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.3rem; font-weight: 800; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; text-align: left; min-width: 0; max-width: 100%; white-space: normal; overflow: visible; padding: 0; margin-right: 4px; border: 0; border-radius: 4px; background: none; }
+body:not(.light-mode) .dog-card .los-red, body:not(.light-mode) .legend-badge-wrapper .los-red { color: #ff7b72; }
+.dog-card .status-removed { color: var(--text-muted); }
+.dog-card .status-badge > i, .legend-badge-wrapper .status-badge > i { font-size: 0.78em; }
+.status-badges .tag { padding: 3px 9px; font-size: 12px; font-weight: 600; }
+
+/* The kennel flag's hidden tap area, 26px wide or more: over the pill's own right
+   padding and the gap before the flag, never the next pill. */
+.status-badges .tag.pavilion .pk-report::after { inset: -9px -9px -9px -7px; }
+
+/* One hairline, then the buttons: no boxes. */
+.action-group { display: flex; align-items: center; margin: 12px -16px 0; padding: 0 4px; border-top: 1px solid var(--border); }
+.action-group .action-btn, .action-group .share-btn, .action-group .fav-btn { height: 42px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--text-muted); font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; }
+.action-group .view-btn { color: var(--accent); font-size: 0.95rem; font-weight: 600; }
+.action-group .fav-btn { margin-left: auto; }
+.action-group .fav-btn[aria-pressed="true"] { color: var(--danger-text); }
+@media (hover: hover) {
+    .action-group .action-btn:hover, .action-group .share-btn:hover { color: var(--text); background: var(--row-hover); }
+    .action-group .view-btn:hover { color: var(--accent); }
+    .action-group .fav-btn:hover { color: var(--danger-text); background: var(--row-hover); }
+}
 
 .action-btn {
 cursor: pointer;
@@ -2432,8 +2447,6 @@ transition: background 0.2s;
     .action-btn:hover { background: var(--row-hover); }
 }
 
-.btn-youtube .fa-youtube { color: #cc0000; }
-
 .share-btn { color: var(--text-muted); padding: 6px 10px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: transparent; font-family: inherit; font-size: 1.1em; transition: color 0.2s; }
 @media (hover: hover) {
     .share-btn:hover { color: var(--text); border-color: var(--text-muted); }
@@ -2456,7 +2469,7 @@ transition: background 0.2s;
 .chip.active .chip-badge { background: var(--on-accent); color: var(--accent); }
 
 /* Stale favorite placeholder card */
-.fav-stale-card { border: 1px dashed var(--border); border-radius: 8px; background: var(--row); padding: 20px; display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: flex-start; color: var(--text-muted); opacity: 0.85; }
+.fav-stale-card { border: 1px dashed var(--border); border-radius: 16px; background: var(--row); padding: 20px; display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: flex-start; color: var(--text-muted); opacity: 0.85; }
 .fav-stale-card .stale-title { font-weight: 600; color: var(--text); }
 .fav-stale-card .stale-sub { font-size: 0.85rem; }
 
@@ -2488,15 +2501,14 @@ transition: background 0.2s;
     padding-bottom: 12px;
     border-bottom: 2px solid var(--border);
 }
-/* --- View-title row: a compact label above the grid + clear-filters link --- */
-/* A small eyebrow heading ("ACTIVE DOGS · 195"): muted label, bright count, no
-   divider. Scoped to the wrapper, so .section-title elsewhere is untouched. The
-   row's fixed min-height matches the button's, so showing or hiding Clear filters
-   never moves the grid. */
-.view-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin: 20px 0 14px; }
-.view-title-row .section-title { margin: 0; padding-bottom: 0; border-bottom: none; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-muted); }
-.view-title-row .title-sep { margin: 0 0.4em; }
-.view-title-row .title-count { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+/* --- View-title row: the list's heading ("ACTIVE DOGS 195") + clear-filters link --- */
+/* Scoped to the wrapper, so .section-title elsewhere is untouched. The row's fixed
+   min-height matches the button's, so showing or hiding Clear filters never moves
+   the grid. */
+.view-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin: 18px 0 14px; }
+.view-title-row .section-title { margin: 0; padding-bottom: 0; border-bottom: none; font-size: 1.6rem; line-height: 1; letter-spacing: 0.02em; color: var(--title); }
+.view-title-row .title-sep { display: inline-block; width: 0.35em; overflow: hidden; color: transparent; }
+.view-title-row .title-count { color: var(--accent); font-variant-numeric: tabular-nums; }
 /* A text link rather than a pill: it is secondary to the heading it sits beside. */
 .clear-filters-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--accent); padding: 4px 6px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 0.85rem; min-height: 32px; white-space: nowrap; }
 @media (hover: hover) {
@@ -2527,62 +2539,54 @@ opacity: 0;
 
 @media (max-width: 768px) {
 .dog-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.card-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
-.status-badges { width: 100%; }
-.action-group { width: 100%; margin-left: 0; }
 }
 
 @media (max-width: 600px) {
 /* 44px tap targets on touch devices (WCAG 2.5.5 / Apple HIG minimum) */
-.chip { padding: 12px 16px; }
-.action-btn { height: 44px; }
-.share-btn { height: 44px; min-width: 44px; }
-.fav-btn { height: 44px; min-width: 44px; }
-/* Short targets that sit in empty space: an invisible hit area brings them to
-   44px without moving anything. The first TODAY pill ("4 new", 39px) takes 4px
-   each side, half the strip's 8px gap, so neighbouring pills only meet. The
-   Stray map link and the tap-for-date badge (26-28px tall) take 9px up and down,
-   inside the 26px above the badge row and the 10px+ gap below it. */
-.today-pill::after { content: ""; position: absolute; inset: 0 -4px; }
+.action-btn, .action-group .action-btn, .action-group .share-btn, .action-group .fav-btn { height: 44px; }
+/* Chips are drawn 34px tall. An invisible hit area brings each to 44px and half the
+   gap on either side; the scroller's 5px padding holds it (overflow clips at the
+   padding edge) and the negative margin gives the height back. */
+.filter-chips { padding: 5px 0; margin: -5px 0; }
+.filter-chips .chip { position: relative; }
+.filter-chips .chip::after { content: ""; position: absolute; inset: -5px -4px; }
+/* Short targets that sit in empty space get the same treatment, without moving
+   anything: each badge 9px up and down, inside the 14px above the first row and the
+   12px below the last. Where badges wrap to a second row (6px apart) the areas
+   overlap a little and the later badge wins there, as it always has. */
+.today-pill::after { content: ""; position: absolute; inset: 0 -2px; }
 .status-badges > a, .status-badges .ts-toggle, .status-badges .days-cycle, .status-badges .outcome-cycle, .status-badges .meds-pill { position: relative; }
 .status-badges > a::after, .status-badges .ts-toggle::after, .status-badges .days-cycle::after, .status-badges .outcome-cycle::after, .status-badges .meds-pill::after { content: ""; position: absolute; inset: -9px 0; }
 /* Days badge whose taps step through its dates (cycleDaysBadge). */
 .days-cycle { cursor: pointer; user-select: none; -webkit-user-select: none; }
-/* The meta row is a single line of text; padding it out to 44px spent ~10px of
-   the fold on nothing. Instead the row grows to a full 44px touch height and then
-   pulls 5px back top and bottom, so it still only costs 34px of layout. (An
-   absolutely-positioned hit overlay can't work here — .today-strip scrolls, and
-   overflow clips anything taller than the row.)
-   The row now overlaps its neighbours, so let taps fall through it to whatever is
-   underneath; the controls themselves still catch (and bubble) their own clicks. */
-.freshness-bar { min-height: 44px; margin: -5px 0; pointer-events: none; }
-.today-label, .today-pill, .today-empty, .legend-toggle { pointer-events: auto; }
-.legend-toggle { min-height: 44px; padding: 5px 8px; }
 /* On a phone the TODAY strip is the row's point and it scrolls sideways, so the
    two buttons beside it go icon-only (each keeps its aria-label and a 44px tap
    width). With "Alerts" and "Guide" spelled out they took about half the row. */
 .legend-toggle .legend-label { display: none; }
-.legend-toggle { min-width: 44px; justify-content: center; padding: 5px 4px; font-size: 1rem; }
+.legend-toggle { min-width: 44px; min-height: 44px; justify-content: center; padding: 5px 4px; font-size: 1rem; }
+.page-meta { margin-top: -8px; margin-bottom: 0; }
 .freshness-bar { gap: 0; }
-.today-label, .today-pill { padding: 12px 0; }
+.today-pill { padding: 3px 2px 0; font-size: 0.74rem; letter-spacing: -0.01em; }
+.today-strip { gap: 4px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 12px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 12px), transparent 100%); }
+/* The label stacks like the numbers: the dot over its word. */
+.today-label { flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; font-size: 0.7rem; letter-spacing: 0.04em; }
+.today-label .status-dot { width: 10px; height: 10px; margin: 8px 0 7px; }
 /* Clear filters gets a full 44px tap height but pulls 6px back top and bottom
    (into the row's empty margins), so the row stays 32px and the grid doesn't
-   jump when the button appears. Same trick as .freshness-bar above. */
-.view-title-row { margin-top: 16px; }
+   jump when the button appears. */
+.view-title-row { margin: 14px 0 12px; }
 .clear-filters-btn { min-height: 44px; margin: -6px 0; }
+.dog-grid { gap: 14px; }
 }
 
 @media (max-width: 480px) {
 .dog-grid { grid-template-columns: 1fr; }
-.card-footer { gap: 12px; }
-.status-badges { margin-bottom: 4px; }
-.action-group { display: flex; }
-/* 7px, not 8px: with the heart at 44px wide, a six-button row (YouTube,
-   Instagram, Facebook, View, heart, share) at 375px leaves every button 44px+. */
-.action-btn { flex: 1; justify-content: center; padding: 0 7px; }
-.media-wrapper { flex: 1; }
-.media-wrapper .action-btn { width: 100%; }
-.share-btn { padding: 0 14px; }
+}
+/* Six buttons (YouTube, Instagram, Facebook, View, heart, share) on the narrowest phones. */
+@media (max-width: 360px) {
+.action-group { padding: 0; }
+.action-group .action-btn, .action-group .share-btn, .action-group .fav-btn { padding: 0 3px; gap: 3px; }
+.action-group .view-btn { padding-left: 16px; }
 }
 
 /* --- Filters button + panel (the "filter panel" script block) ---
@@ -2591,7 +2595,7 @@ opacity: 0;
    (the search row has no room there). */
 .chip-row { display: flex; align-items: flex-start; gap: 8px; }
 .chip-row .filter-chips { flex: 1; min-width: 0; }
-.filters-btn { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 0 14px; border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; transition: border-color 0.2s; }
+.filters-btn { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 0 14px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer; transition: border-color 0.2s; }
 /* Hover styles only where hover is real: iOS keeps :hover on the last tapped
    element, which made an untapped-looking chip read as selected. */
 @media (hover: hover) {
@@ -2600,7 +2604,8 @@ opacity: 0;
 }
 .filters-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .filters-btn.has-active { border-color: var(--accent); color: var(--accent); }
-.filters-btn-icon { display: none; width: 44px; height: 44px; padding: 0; border-radius: 22px; background: var(--row); }
+.filters-btn-icon { display: none; width: 44px; height: 34px; padding: 0; border: 0; border-radius: 17px; background: var(--row-hover); }
+.filters-btn-icon::after { content: ""; position: absolute; inset: -5px -4px; }
 .filters-btn-icon .chip-badge { position: absolute; top: -4px; right: -4px; }
 @media (max-width: 600px) {
     .filters-btn-bar { display: none; }
@@ -2621,7 +2626,7 @@ opacity: 0;
 .filter-panel {
     box-sizing: border-box; padding: 0; border: none; margin: 0;
     inset: 0 0 0 auto; width: min(400px, 100vw); max-width: 100vw; height: 100%; max-height: 100%;
-    background: var(--bg); color: var(--text); border-left: 1px solid var(--border);
+    background: var(--row); color: var(--text); border-left: 1px solid var(--border);
     box-shadow: -12px 0 32px rgba(0, 0, 0, 0.35); overflow: hidden;
 }
 .filter-panel[open] { display: flex; flex-direction: column; }
@@ -2639,7 +2644,6 @@ opacity: 0;
     }
 }
 .fp-head { flex: 0 0 auto; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
-.fp-head h2 { margin: 0; font-size: 1.35rem; font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 800; letter-spacing: 0.03em; color: var(--accent); text-transform: uppercase; }
 .fp-grabber { display: none; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--border); }
 @media (max-width: 600px) {
     .fp-grabber { display: block; }
@@ -2650,23 +2654,26 @@ opacity: 0;
 .fp-view-hint[hidden] { display: none; }
 .fp-sec { border: none; margin: 0; padding: 16px 0 4px; min-width: 0; }
 .fp-sec + .fp-sec { border-top: 1px solid var(--border); }
-.fp-sec > legend { float: left; width: 100%; padding: 0; margin: 0 0 10px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.fp-sec > legend { float: left; width: 100%; padding: 0; margin: 0 0 10px; }
 .fp-sec > legend ~ * { clear: both; }
 .fp-sub { border: none; margin: 0 0 12px; padding: 0; min-width: 0; }
 .fp-sub[hidden] { display: none; }
-.fp-sub > legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.fp-sub > legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
 .fp-sub > legend ~ * { clear: both; }
 .fp-intro { margin: 0 0 10px; font-size: 0.82rem; color: var(--text-muted); }
 .fp-archive-hint { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted); }
 .fp-archive-hint[hidden] { display: none; }
-.fp-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.fp-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+/* Drawn 36px tall, like the chip row; ::after brings the tap area to 44px, half
+   the 8px gap on every side. */
 .fp-opt {
-    position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
-    border-radius: 22px; border: 1px solid var(--border); background: var(--row); color: var(--text);
+    position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+    border-radius: 18px; border: 1px solid transparent; background: var(--row-hover); color: var(--text);
     font-size: 0.9rem; cursor: pointer; user-select: none; transition: background 0.15s, border-color 0.15s, opacity 0.15s;
 }
 /* The flex rules above override the UA [hidden] rule; restore it explicitly. */
 .fp-opts[hidden], .fp-opt[hidden] { display: none; }
+.fp-opt::after { content: ""; position: absolute; inset: -5px; }
 .fp-opt input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .fp-opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fp-opt:has(:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -2692,8 +2699,8 @@ opacity: 0;
 .fp-opt.lvl-yellow:has(:checked) { color: var(--warning-text); background: var(--warning-bg); border-color: var(--warning-text); box-shadow: inset 0 0 0 1px var(--warning-text); }
 .fp-opt.lvl-orange:has(:checked) { color: var(--hl-orange-text); background: var(--hl-orange-bg); border-color: var(--hl-orange-text); box-shadow: inset 0 0 0 1px var(--hl-orange-text); }
 .fp-msg { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted); }
-.fp-foot { flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--bg); }
-.fp-clear, .fp-show { min-height: 44px; border-radius: 8px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.fp-foot { flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); }
+.fp-clear, .fp-show { min-height: 44px; border-radius: 10px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 .fp-clear { padding: 0 16px; background: transparent; border: 1px solid var(--border); color: var(--text); }
 .fp-show { flex: 1; padding: 0 16px; background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); }
 .fp-clear:focus-visible, .fp-show:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -3138,7 +3145,7 @@ opacity: 0;
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=page-meta><div class=freshness-bar><nav class=today-strip id=todayStrip aria-label="Today at CACC"><button class=today-label id=todayLabel type=button data-updated="December 24, 2026 11:06 PM" aria-expanded=false aria-controls=updatedText aria-describedby=updatedText title="Updated December 24, 2026 11:06 PM"><span class=status-dot aria-hidden=true></span>Today</button><span class=updated-text id=updatedText hidden>Updated December 24, 2026 11:06 PM</span><a class=today-pill data-kind=new href="./?filter=new" hidden><b>0</b> new</a><a class=today-pill data-kind=adopted href="./?filter=adopted" hidden><b>0</b> adopted</a><a class=today-pill data-kind=rto href="./?filter=rto" hidden><b>0</b> RTO</a><a class=today-pill data-kind=rescued href="rescues.html?view=today" hidden><b>0</b> rescued</a><a class=today-pill data-kind=removed href="removed.html?view=today" hidden><b>0</b> removed</a><a class="today-pill ph-no-capture" data-kind=adopt_pending href=./ hidden><b>0</b> adopt pending</a><span class=today-empty id=todayEmpty hidden>No changes recorded yet.</span></nav><button type=button class="legend-toggle push-bell" id=pushBell hidden onclick="pushOpenDialog('bell')" aria-label=Notifications aria-haspopup=dialog><i class="far fa-bell" aria-hidden=true></i> <span class=legend-label>Alerts</span><span class=push-dot id=pushBellDot hidden></span></button><button class=legend-toggle onclick=openLegendModal() aria-label="Dashboard legend & guide"><i class="fas fa-circle-info" aria-hidden=true></i> <span class=legend-label>Guide</span></button></div><dialog id=legendModal class=legend-modal aria-labelledby=legendTitle><div class=legend-modal-header><h2 id=legendTitle>Dashboard Legend & Guide</h2><button class=close-modal-btn onclick=closeLegendModal() aria-label="Close modal">&times;</button></div><div class=legend-modal-body><div class=legend-grid><div class=legend-group-title>Status & Stay Badges</div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge los-green">5 Days</span><span class="status-badge los-yellow">18 Days</span><span class="status-badge los-red">35 Days</span></div><div class=legend-desc><strong>Time at CACC / Stay Duration:</strong> Shows how many days the dog has been at the shelter. Mapped to filters: <span class=los-detail><span class=text-success>Green</span> (0-14 days), <span class=text-warning>Yellow</span> (15-29 days), and <span class=text-danger>Red</span> (30+ days; matches <strong>Long Stays</strong>). <em>Tap or click the badge once for the intake date the days count from, and again for the date and time (Chicago) the dog was first listed here. For a dog back at CACC for another stay, one tap shows this stay's intake date, and the <strong>Return</strong> tag steps through its earlier stays.</em></span></div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag listed"><i class="fas fa-calendar-plus" aria-hidden=true></i> Listed Dec 11</span></div><div class=legend-desc><strong>Fresh In / Listed:</strong> The <strong>Fresh In</strong> filter shows dogs for 7 days from their intake date. Some dogs are not listed online until days or weeks after intake; those stay in Fresh In for 7 days from the day they were first listed here. This tag marks a dog listed 3 or more days after its intake, which is why its day count can be high for a new face. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge los-green">Available</span></div><div class=legend-desc><strong>Available Status:</strong> Dogs currently at the shelter that are ready for adoption. Aligns with the <strong>Available</strong> filter. </div></div><div class=legend-group-title>Holds & Rescue Indicators</div><div class=legend-item><div class=legend-badge-wrapper><span class="tag hold"><i class="fas fa-clock"></i> Hold for 3 days · ends Nov 15</span></div><div class=legend-desc><strong>Stray Hold:</strong> The mandatory holding period to give owners time to locate and reclaim their lost pet. The hold is 3 days for unchipped dogs and 7 days for chipped dogs. The badge shows the days left and the date the hold ends. To list only dogs on hold, or only Rescue Only dogs, use Stray hold in <strong>Filters</strong>. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag hold"><i class="fas fa-ban"></i> Unavailable</span></div><div class=legend-desc><strong>Unavailable:</strong> The dog is newly arrived and undergoing intake processing, medical checks, or observation, and is not yet ready for adoption. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag rescue-only"><i class="fas fa-hands-helping"></i> Rescue Only</span></div><div class=legend-desc><strong>Rescue Only:</strong> The dog can only be transferred to approved rescue organizations (not directly adopted by the public), usually due to special medical or behavioral needs. </div></div><div class=legend-group-title>Stray & Location Indicators</div><div class=legend-item><div class=legend-badge-wrapper><span class="tag stray"><i class="fas fa-map-marker-alt"></i> Stray</span></div><div class=legend-desc><strong>Stray Status:</strong> Found as a stray. Aligns with the <strong>Strays</strong> filter. If a location was recorded, you can click this tag to see where they were found on the map. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag stray chipped"><i class="fas fa-map-marker-alt"></i> <i class="fas fa-microchip"></i> Stray</span></div><div class=legend-desc><strong>Chipped Stray:</strong> Found as a stray with a microchip. The dashed border simply highlights that a chip was detected (which gives them a 7-day holding period instead of 3 days). </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag pavilion"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span><span class="tag pavilion hl-yellow"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span><span class="tag pavilion hl-orange"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span><span class="tag pavilion flagged"><i class="fas fa-warehouse" aria-hidden=true></i> <i class="fas fa-triangle-exclamation pk-flag-mark" aria-hidden=true></i> C-70</span><span class="tag pavilion pk-stale"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span></div><div class=legend-desc><strong>Pavilion Location:</strong> Where the dog was last housed, read from the most recent handwritten walk sheet (pavilion letter + kennel number). A yellow or orange tint mirrors a marker highlight on the sheet — CACC's walker levels: yellow = intermediate-level dog, orange = advanced-level dog. Sheets are uploaded by onsite volunteers; each badge shows the latest sheet with that kennel on it, and a photo of a partly filled sheet updates its own kennels while the others keep their earlier sheet for up to a week. A badge with no fill (the last example) means its sheet is more than a couple of days old — hover or tap for the sheet date. Spot a wrong one? Tap the small flag to report it — the badge stays visible with a warning mark (like the example with the triangle) until volunteers or an admin confirm the right kennel. To list one pavilion or one walker level, use <strong>Filters</strong>. </div></div><div class=legend-group-title>Special Profile Indicators</div><div class=legend-item><div class=legend-badge-wrapper><span class="tag return"><i class="fas fa-undo-alt"></i> Return</span></div><div class=legend-desc><strong>Return Guest:</strong> This dog has been at CACC before. We know this when we recorded an earlier stay, or guess it automatically from an intake ID much older than the other dogs that arrived around the same time. When earlier dates are on record, tap or click the tag to step through them, most recent first, then back to Return; a date can trail that stay's true intake by a few days. Aligns with the <strong>Returns</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><h3 class="dog-name has-aka" style="margin:0; font-size:1.15rem; display:inline-block;">Dog Name</h3></div><div class=legend-desc><strong>FKA (Formerly Known As):</strong> Underlined names mean the dog has a known previous name. Tap or click the name on their card to switch between their current and past name. </div></div><div class=legend-item id=legendNotes><div class=legend-badge-wrapper><span class=notes-ear-sample aria-hidden=true><span class=notes-ear-fold><svg viewbox="0 0 16 16"><path fill=none stroke=currentColor stroke-width=1.5 stroke-linejoin=round d="M3 1.5h6.5L13 5v9.5H3z"/><path fill=currentColor fill-opacity=0.35 stroke=currentColor stroke-width=1.5 stroke-linejoin=round d="M9.5 1.5V5H13"/></svg></span></span></div><div class=legend-desc><strong>Handling Notes:</strong> A folded top corner means volunteers who walk this dog at the shelter logged how it handles: leash manners, energy, interests, commands, how it reacts to other dogs and, after an adoption showing, who it met there. Tap the folded corner, or double-tap the card, to read them. A dashed "＋" corner means no notes yet; volunteers can tap it to <a href=notes.html>log a visit</a>. To find dogs by the answers volunteers gave most often (energy, leash manners, interests, commands and more), use Volunteer notes in <strong>Filters</strong>. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=fav-btn style="border-color:var(--danger-text); color:var(--danger-text); padding:4px 8px; border-radius:6px; font-size:0.9rem; pointer-events:none;"><i class="fas fa-heart"></i> Favorite</span></div><div class=legend-desc><strong>Favorites:</strong> Click the heart icon on any dog's card to save them. View your saved list anytime by clicking the <strong>Favorites</strong> filter. </div></div><div class=legend-group-title>Demographics & Attributes</div><div class=legend-item><div class=legend-badge-wrapper style=gap:4px;><span class="tag male altered"><i class="fas fa-scissors"></i> <i class="fas fa-mars gender-icon" aria-hidden=true></i> Male</span><span class="tag female"><i class="fas fa-venus gender-icon" aria-hidden=true></i> Female</span></div><div class=legend-desc><strong>Gender & Altered Status:</strong> Shows the dog's gender. A dashed border and scissors icon mean the dog is spayed or neutered. A solid border means CACC hasn't listed them as altered — not necessarily that they are unaltered. Aligns with the <strong>Male</strong>, <strong>Female</strong>, and <strong>S/N</strong> filters. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag age">2 Years</span></div><div class=legend-desc><strong>Age:</strong> Approximate age. Aligns with the <strong>Puppies</strong> (under 12 months) and <strong>Seniors</strong> (5 years and older) filters. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=chip style="pointer-events:none; padding:4px 10px; font-size:0.8rem; height: auto;">Small</span></div><div class=legend-desc><strong>Small Dog Filter:</strong> Filters for breeds that typically weigh 25 lbs or less when fully grown. Aligns with the <strong>Small</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag color color-black">Black</span><span class="tag color color-tan">Tan</span><span class="tag color color-brindle">Brindle</span></div><div class=legend-desc><strong>Color Pills:</strong> Show the primary colors of the dog's coat. </div></div><div class=legend-group-title>Outcome Badges & Today's Activity</div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge status-adopted"><i class="fas fa-heart"></i> Adopted Sep 28</span></div><div class=legend-desc><strong>Adopted:</strong> The dog has been adopted and has left the shelter! Aligns with the <strong>Adopted</strong> filter.<br><em>Tap or click an Adopted, Returned or Rescued badge to step through the dog's dates: intake, when it was first listed here, how many days it stayed, and when this site recorded the change (Chicago time; the shelter's own records may be earlier). Dates we don't have are skipped.</em></div></div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge status-rto"><i class="fas fa-home"></i> Returned Sep 28</span></div><div class=legend-desc><strong>Returned to Owner (RTO):</strong> Reunited with their family! Aligns with the <strong>RTO</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge status-rescue"><i class="fas fa-ambulance"></i> Rescue Partner</span></div><div class=legend-desc><strong>Rescued:</strong> Transferred to an approved rescue group. The badge shows the group's name; tap or click it for the rescue date, then the dog's other dates. Aligns with the <strong>Rescued</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><div class="dog-card highlight-today" style="border: 1px solid #F9C642; background: rgba(253, 184, 30, 0.05); padding: 8px 12px; border-radius: 8px; display:flex; flex-direction:column; gap:4px; width:100%; box-sizing:border-box; max-width: 150px;"><span class=rescue-today-pill style=align-self:flex-start;><i class="fas fa-star" style=font-size:0.65rem></i> Today</span></div></div><div class=legend-desc><strong>Today's Activity:</strong> A card highlighted with a gold border and a "Today" badge means their adoption or rescue happened today. </div></div><div class="legend-group-title pwa-install-item">Install the app</div><div class="legend-item pwa-install-item" id=legendInstall><div class=legend-badge-wrapper><button type=button class=legend-install-btn onclick="closeLegendModal(); pwaOpenInstall('guide')">Install app</button></div><div class=legend-desc><strong>Home Screen:</strong> Add CACC Dogs to your Home Screen (or your computer) and it opens in its own window, like an app. The steps depend on your browser. </div></div><div class=legend-group-title>Walk sheets</div><div class=legend-item id=legendWalkSheet><div class=legend-badge-wrapper><button type=button class=legend-install-btn onclick="closeLegendModal(); openWalkSheetGuide('legend')">Walk Sheet Upload</button></div><div class=legend-desc><strong>Volunteering?</strong> One photo of a pavilion's walk sheet updates the kennel badge for every dog on it. </div></div><div class="legend-group-title push-guide-item" hidden>Notifications</div><div class="legend-item push-guide-item" id=legendPush hidden><div class=legend-badge-wrapper><button type=button class=legend-install-btn onclick="closeLegendModal(); pushOpenDialog('guide')">Notifications</button></div><div class=legend-desc><strong>Alerts:</strong> Get a notification when one of your favorites is adopted, rescued or goes home, and, if you like, one alert per site update that finds new adoptions or rescues. </div></div></div></div></dialog><dialog id=notesModal class="legend-modal notes-modal" aria-labelledby=notesTitle><div class=legend-modal-header><div class=notes-title-wrap><h2 id=notesTitle>Handling notes</h2><span class="tag id" id=notesId></span><p class=notes-subtitle id=notesSubtitle>Volunteer observations at the shelter</p></div><button type=button class=close-modal-btn id=notesCloseBtn aria-label="Close handling notes">&times;</button></div><div class=notes-tabs id=notesTabs role=tablist aria-label="Sections of these notes" hidden></div><div class=notes-empty-state id=notesEmpty hidden><h3>No notes shown for <span id=notesEmptyName>this dog</span> yet</h3><p>Walked or handled this dog at the shelter? Log your visit on the volunteer form.</p></div><div class=legend-modal-body id=notesBody tabindex=0 aria-live=polite></div><div class="meds-panel ph-no-capture" id=medsPanel role=tabpanel aria-labelledby=notesTab-meds tabindex=-1 hidden></div><div class="meds-bar ph-no-capture" id=medsBar hidden></div><p class="visually-hidden ph-no-capture" id=medsLive role=status></p><input type=file accept=image/* id=medsFile class=ph-no-capture hidden><div class="notes-ap ph-no-capture" id=apRow hidden><div class=push-row id=apSwitchRow><label for=apSwitch>Adopt pending<small>Volunteers only. Clears when the dog leaves, or after 30 days.</small></label><input type=checkbox role=switch id=apSwitch class=vm-switch></div><div class=notes-status-row><p class=notes-add-status id=apStatus role=status></p><button type=button class=notes-link-btn id=apSignIn hidden>Sign in again</button><a class=notes-link-btn id=apGuidelines href=volunteer.html hidden>Read the volunteer guidelines</a></div></div><div class=notes-add id=notesAdd><div class=notes-actions><a class="notes-add-btn notes-add-link" id=notesAddLink href=https://docs.google.com/forms/d/e/1FAIpQLSewSDIB4-pA6KDs07Z7Lz6sUsWw0O_C68Fj1u5Pt3ZGSzkOWQ/viewform target=_blank rel=noopener><i class="fas fa-plus" aria-hidden=true></i> Add your visit<span class=visually-hidden> (opens in a new tab)</span></a><a class=notes-link-btn href=notes.html#what-to-log>What to log</a></div><p class=notes-fineprint>Volunteer form, sign-in needed. Visits show after review.</p><div class=notes-status-row><p class=notes-add-status id=notesAddStatus role=status></p></div></div></dialog><dialog id=reportModal class="legend-modal report-modal" aria-labelledby=reportTitle><div class=legend-modal-header><h2 id=reportTitle><i class="fas fa-flag" aria-hidden=true></i> Wrong location?</h2><button type=button class=close-modal-btn id=reportCloseBtn aria-label="Close dialog">&times;</button></div><div class=report-modal-body><p class=report-context id=reportContext></p><div id=ts-report></div><button type=button class=report-remove-btn id=reportRemoveBtn><i class="fas fa-flag" aria-hidden=true></i> Flag this badge as wrong </button><p class=report-hint>The badge stays visible with a warning mark so others know it was reported, and it's queued for admin review. No passcode needed.</p><div class=report-divider><span>or, volunteers</span></div><form id=reportMoveForm><label class=report-field for=reportKennel><span>It moved — the correct kennel is</span><input type=text id=reportKennel autocomplete=off placeholder="e.g. C 70"></label><p class=report-saved-pass id=reportSavedPass hidden><i class="fas fa-key" aria-hidden=true></i> Using your saved volunteer passcode. <button type=button id=reportChangePass>Change</button></p><label class=report-field for=reportPasscode id=reportPassField><span>Volunteer passcode</span><input type=password id=reportPasscode autocomplete=current-password></label><button type=submit class=report-submit-btn id=reportMoveBtn disabled><i class="fas fa-paper-plane" aria-hidden=true></i> Submit correction </button><p class=report-hint>When enough people report the same kennel, the badge updates automatically.</p></form><div id=reportStatus class=report-status role=status aria-live=polite></div></div></dialog><dialog id=notifyModal class="legend-modal report-modal" aria-labelledby=notifyTitle><div class=legend-modal-header><h2 id=notifyTitle><i class="fas fa-bell" aria-hidden=true></i> Notifications</h2><button type=button class=close-modal-btn id=notifyCloseBtn aria-label="Close dialog">&times;</button></div><div class=report-modal-body><p class=report-context id=pushIntro>Get a notification on this device when dogs leave the shelter.</p><div class=push-rows id=pushRows><div class=push-row><label for=pushFavSwitch>My favorites<small>When a dog you saved is adopted, rescued or goes home.</small></label><input type=checkbox role=switch id=pushFavSwitch class=vm-switch checked></div><div class=push-row><label for=pushAllSwitch>All adoptions and rescues<small>One alert per site update that finds new ones.</small></label><input type=checkbox role=switch id=pushAllSwitch class=vm-switch></div></div><div id=ts-push></div><div class=push-actions id=pushActions><button type=button class=report-submit-btn id=pushOnBtn><i class="fas fa-bell" aria-hidden=true></i> <span id=pushOnLabel>Turn on</span></button><button type=button class=push-off-btn id=pushOffBtn hidden>Turn off notifications on this device</button></div><button type=button class=report-submit-btn id=pushInstallBtn hidden><i class="fas fa-mobile-screen" aria-hidden=true></i> Install app</button><div id=pushStatus class=report-status role=status aria-live=polite></div><p class=report-hint>Your favorites list is sent to our server so alerts can match it. See the <a href=privacy.html#notifications>privacy policy</a>.</p></div></dialog><dialog id=uploadNudgeModal class="legend-modal nudge-modal" closedby=any aria-labelledby=nudgeTitle><div class=nudge-clip><div class=legend-modal-header><h2 id=nudgeTitle><i class="fas fa-paw" aria-hidden=true></i> The trail's gone cold</h2><button type=button class=close-modal-btn id=nudgeCloseX aria-label="Close dialog">&times;</button></div><div class=nudge-modal-body><p class=nudge-lede id=nudgeLede></p><p class=nudge-age id=nudgeAge hidden>Last sheet uploaded <b id=nudgeAgeDays></b> (<span id=nudgeAgeDate></span>).</p><ol class=nudge-steps><li><i class="fas fa-clipboard-list" aria-hidden=true></i><span>Find the walk sheet posted in the pavilion you're in</span></li><li><i class="fas fa-camera" aria-hidden=true></i><span>Tap <b>Take photo of sheet</b> and snap it right from the page. We read the pavilion from the sheet</span></li><li><i class="fas fa-location-dot" aria-hidden=true></i><span>Kennel badges refresh for everyone in minutes</span></li></ol><a class=nudge-cta id=nudgeCtaLink href=upload.html autofocus><i class="fas fa-camera" aria-hidden=true></i> Upload a walk sheet </a><button type=button class=nudge-later-btn id=nudgeLaterBtn>Not now</button><p class=nudge-foot id=nudgeFoot></p></div></div><div class=nudge-callout id=nudgeCallout><i class="fas fa-arrow-up nudge-callout-arrow" aria-hidden=true></i><span class=nudge-callout-pill id=nudgeCalloutPill></span></div></dialog><dialog id=givingThanksModal class="legend-modal thanks-modal" aria-labelledby=thanksTitle aria-describedby=thanksLede><button type=button class=close-modal-btn id=thanksCloseX aria-label="Close dialog">&times;</button><div class=thanks-hero><span class=thanks-icon aria-hidden=true><i class="fas fa-hand-holding-heart"></i></span><p class=thanks-eyebrow>Giving Tuesday recap &middot; December 1</p><h2 id=thanksTitle>Thank you, rescue partners</h2></div><div class=thanks-tabs id=thanksTabs role=tablist aria-label="Rescue partners to thank" hidden><button type=button role=tab id=thanksTabToday aria-controls=thanksPanelToday aria-selected=true>Giving Tuesday</button><button type=button role=tab id=thanksTabYear aria-controls=thanksPanelYear aria-selected=false tabindex=-1>Top 5 in 2026</button></div><div class=thanks-panels id=thanksPanels><div role=tabpanel id=thanksPanelToday aria-labelledby=thanksTabToday><p class=thanks-lede id=thanksLede></p><ul class=thanks-list id=thanksList></ul></div><div role=tabpanel id=thanksPanelYear aria-labelledby=thanksTabYear hidden><p class=thanks-lede id=thanksYearLede></p><ol class="thanks-list thanks-ranked" id=thanksYearList></ol><p class=thanks-more>Counts come from CACC's public adoption listings, so some transfers are missing.</p></div></div><div class=thanks-foot><div class=thanks-actions><a class=thanks-see id=thanksSeeDogs href="rescues.html?start=2026-12-01&end=2026-12-01">See the dogs</a><button type=button class=nudge-later-btn id=thanksDoneBtn>Close</button></div></div></dialog><dialog id=walkSheetGuide class="legend-modal nudge-modal ws-guide" closedby=any aria-labelledby=wsGuideTitle><div class=nudge-clip><div class=legend-modal-header><h2 id=wsGuideTitle><i class="fas fa-camera" aria-hidden=true></i> Walk Sheet Upload</h2><button type=button class=close-modal-btn id=wsGuideCloseX aria-label="Close dialog">&times;</button></div><div class=nudge-modal-body><p class=nudge-lede>Volunteering? Each pavilion posts a handwritten walk sheet of its dogs and kennels. One photo updates the kennel badge for every dog on that sheet.</p><ol class=nudge-steps><li><i class="fas fa-clipboard-list" aria-hidden=true></i><span>Find the walk sheet posted in the pavilion you're in (A to E).</span></li><li><i class="fas fa-camera" aria-hidden=true></i><span>Open <b>Walk Sheet Upload</b> and tap <b>Take photo of sheet</b>: whole sheet, flat, well lit. No need to pick the pavilion; we read it from the sheet.</span></li><li><i class="fas fa-location-dot" aria-hidden=true></i><span>Tick the Terms box (first time only) and tap <b>Upload sheet</b>. Badges usually update within a few minutes.</span></li></ol><a class=nudge-cta id=wsGuideCta href=upload.html><i class="fas fa-camera" aria-hidden=true></i> Open Walk Sheet Upload </a><button type=button class=nudge-later-btn id=wsGuideLaterBtn>Not now</button><p class=nudge-foot id=wsGuideFoot></p></div></div><div class=nudge-callout id=wsGuideCallout><i class="fas fa-arrow-up nudge-callout-arrow" aria-hidden=true></i><span class=nudge-callout-pill id=wsGuideCalloutPill></span></div></dialog></div><div class=sticky-header><div class=search-controls><div class=search-container><i class="fas fa-search search-icon"></i><input type=search id=mainSearch class=search-input placeholder="Name, ID, or breed" aria-label="Search dogs by name, ID, or breed" autocomplete=off autocorrect=off autocapitalize=none spellcheck=false enterkeyhint=search><button type=button class=search-clear id=searchClear onclick=clearSearch() aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden=true></i></button></div><select id=sortSelect class=sort-select aria-label="Sort dogs" onchange=handleSortChange()><option value=longest>Longest stay</option><option value=newest>Newest arrival</option><option value=age_young>Youngest first</option><option value=age_old>Oldest first</option><option value=name_asc>Name A–Z</option><option value=breed_asc>Breed A–Z</option><option value=id_asc>ID A–Z</option></select><button type=button class="filters-btn filters-btn-bar" id=filtersBtn aria-haspopup=dialog aria-controls=filterPanel aria-label=Filters onclick=openFilterPanel()><i class="fas fa-sliders" aria-hidden=true></i> <span>Filters</span> <span class=chip-badge hidden></span></button></div><div class=chip-row><button type=button class="filters-btn filters-btn-icon" id=filtersBtnIcon aria-haspopup=dialog aria-controls=filterPanel aria-label=Filters onclick=openFilterPanel()><i class="fas fa-sliders" aria-hidden=true></i><span class=chip-badge hidden></span></button><div class=filter-chips role=toolbar aria-label="Filter dogs"><button type=button class="chip active" id=chip-all aria-pressed=true onclick="filterByChip('all')">All</button><button type=button class=chip id=chip-favorites aria-pressed=false onclick="filterByChip('favorites')">Favorites <span class=chip-badge id=fav-count hidden>0</span> <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-adopted aria-pressed=false onclick="filterByChip('adopted')">Adopted <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-new aria-pressed=false onclick="filterByChip('new')">Fresh In <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-rescued aria-pressed=false onclick="filterByChip('rescued')">Rescued <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-rto aria-pressed=false onclick="filterByChip('rto')">RTO <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-fixed aria-pressed=false aria-label="Spayed or Neutered" onclick="filterByChip('fixed')">S/N <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-available aria-pressed=false onclick="filterByChip('available')">Available <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-return_guest aria-pressed=false onclick="filterByChip('return_guest')">Returns <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-non_pit aria-pressed=false onclick="filterByChip('non_pit')">Non-Pit <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-puppy aria-pressed=false onclick="filterByChip('puppy')">Puppies <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-female aria-pressed=false onclick="filterByChip('female')">Female <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-senior aria-pressed=false onclick="filterByChip('senior')">Seniors <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-male aria-pressed=false onclick="filterByChip('male')">Male <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-small aria-pressed=false onclick="filterByChip('small')">Small <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-stray aria-pressed=false onclick="filterByChip('stray')">Strays <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-long_stay aria-pressed=false onclick="filterByChip('long_stay')">Long Stays <span class=chip-close>&times;</span></button></div></div></div><div id=pageToast class=page-toast role=status aria-live=polite></div><dialog id=filterPanel class=filter-panel closedby=any aria-labelledby=filterPanelTitle><div class=fp-head><span class=fp-grabber aria-hidden=true></span><h2 id=filterPanelTitle>Filters</h2><button type=button class=close-modal-btn aria-label="Close filters" onclick="closeFilterPanel('x')">&times;</button></div><div class=fp-body id=fpBody><p class=fp-view-hint id=fpViewHint hidden>Showing your Favorites. Choosing a filter leaves that view.</p><fieldset class="fp-sec fp-sec-status"><legend>Status</legend><div class=fp-opts><label class=fp-opt><input type=radio name=fpStatus value><span>In shelter</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=available><span>Available</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=adopted><span>Adopted</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=rescued><span>Rescued</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=rto><span>Returned to owner</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sec><legend>About the dog</legend><fieldset class=fp-sub><legend>Sex</legend><div class=fp-opts><label class=fp-opt><input type=radio name=fpGender value><span>Any</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpGender value=female><span>Female</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpGender value=male><span>Male</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sub><legend>Age</legend><div class=fp-opts><label class=fp-opt><input type=radio name=fpAge value><span>Any</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpAge value=puppy><span>Puppies</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpAge value=senior><span>Seniors</span> <span class=fp-count></span></label></div></fieldset><div class=fp-opts><label class=fp-opt><input type=checkbox data-filter=small><span>Small</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=fixed><span>Spayed/Neutered</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=non_pit><span>Non-Pit</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sec><legend>Their stay</legend><div class=fp-opts><label class=fp-opt data-active-only><input type=checkbox data-filter=new><span>Fresh In</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=long_stay><span>Long Stays</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=stray><span>Strays</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=return_guest><span>Returns</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=has_media><span>Has video or social post</span> <span class=fp-count></span></label></div><p class=fp-archive-hint data-archive-hint hidden>Fresh In, stray hold, pavilion and walker level apply to dogs in the shelter.</p><fieldset class=fp-sub data-active-only><legend>Stray hold</legend><div class=fp-opts><label class=fp-opt><input type=checkbox data-facet=hold value=on_hold><span>On hold</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=hold value=rescue_only><span>Rescue only</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sub data-active-only data-needs=pavilion><legend>Pavilion</legend><div class=fp-opts><label class=fp-opt><input type=checkbox data-facet=pavilion value=A><span>A</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=B><span>B</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=C><span>C</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=D><span>D</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=E><span>E</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sub data-active-only data-needs=level><legend>Walker level</legend><div class=fp-opts><label class="fp-opt lvl-yellow"><input type=checkbox data-facet=level value=yellow><span>Yellow</span> <span class=fp-help>intermediate</span> <span class=fp-count></span></label><label class="fp-opt lvl-orange"><input type=checkbox data-facet=level value=orange><span>Orange</span> <span class=fp-help>advanced</span> <span class=fp-count></span></label></div></fieldset></fieldset><fieldset class=fp-sec id=fpNotesSec><legend>Volunteer notes</legend><p class=fp-archive-hint data-archive-hint hidden>Volunteer notes apply to dogs in the shelter.</p><div class=fp-opts data-active-only><label class=fp-opt><input type=checkbox data-filter=has_notes><span>Has volunteer notes</span> <span class=fp-count></span></label></div><div data-active-only><p class=fp-msg id=fpNotesMsg hidden></p><div id=fpNoteGroups></div></div></fieldset><fieldset class="fp-sec ph-no-capture" id=fpVolunteerSec hidden><legend>Volunteers only</legend><div class=fp-opts><label class=fp-opt><input type=checkbox data-filter=adopt_pending><span>Adopt pending</span> <span class=fp-count></span></label></div></fieldset></div><div class=fp-foot><p class=visually-hidden id=fpLive role=status></p><button type=button class=fp-clear id=fpClear>Clear all</button><button type=button class=fp-show id=fpShow onclick="closeFilterPanel('show')">Show dogs</button></div></dialog><div id=loading-state><i class="fas fa-circle-notch fa-spin fa-3x" style=color:var(--accent)></i><p style=margin-top:20px;>Fetching latest data...</p></div><div id=main-view style=display:none;><div class=view-title-row><h2 class=section-title id=view-title aria-live=polite>Active dogs</h2><button type=button class=clear-filters-btn id=clearFiltersBtn onclick="resetAllFilters('view_title')" hidden><i class="fas fa-times" aria-hidden=true></i> Clear filters</button></div><ul class=filter-tokens id=filterTokens aria-label="Filters from the Filters panel" hidden></ul><p class=push-fav-hint id=pushFavHint hidden><span>Get a notification when one of your favorites is adopted or rescued.</span> <button type=button onclick="pushOpenDialog('hint')"><i class="far fa-bell" aria-hidden=true></i> Turn on alerts</button></p><p class=visually-hidden id=outcomeCycleHint>Steps through this dog's dates</p><p class=visually-hidden id=outcomeCycleLive role=status></p><div id=dog-grid class=dog-grid></div><div id=scroll-sentinel></div></div><div class=footer><span>Last Updated: December 24, 2026 11:06 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=page-meta><div class=freshness-bar><nav class=today-strip id=todayStrip aria-label="Today at CACC"><button class=today-label id=todayLabel type=button data-updated="December 24, 2026 11:52 PM" aria-expanded=false aria-controls=updatedText aria-describedby=updatedText title="Updated December 24, 2026 11:52 PM"><span class=status-dot aria-hidden=true></span>Today</button><span class=updated-text id=updatedText hidden>Updated December 24, 2026 11:52 PM</span><a class=today-pill data-kind=new href="./?filter=new" hidden><b>0</b> new</a><a class=today-pill data-kind=adopted href="./?filter=adopted" hidden><b>0</b> adopted</a><a class=today-pill data-kind=rto href="./?filter=rto" hidden><b>0</b> RTO</a><a class=today-pill data-kind=rescued href="rescues.html?view=today" hidden><b>0</b> rescued</a><a class=today-pill data-kind=removed href="removed.html?view=today" hidden><b>0</b> removed</a><a class="today-pill ph-no-capture" data-kind=adopt_pending href=./ hidden><b>0</b> adopt pending</a><span class=today-empty id=todayEmpty hidden>No changes recorded yet.</span></nav><button type=button class="legend-toggle push-bell" id=pushBell hidden onclick="pushOpenDialog('bell')" aria-label=Notifications aria-haspopup=dialog><i class="far fa-bell" aria-hidden=true></i> <span class=legend-label>Alerts</span><span class=push-dot id=pushBellDot hidden></span></button><button class=legend-toggle onclick=openLegendModal() aria-label="Dashboard legend & guide"><i class="fas fa-circle-info" aria-hidden=true></i> <span class=legend-label>Guide</span></button></div><dialog id=legendModal class=legend-modal aria-labelledby=legendTitle><div class=legend-modal-header><h2 id=legendTitle>Dashboard Legend & Guide</h2><button class=close-modal-btn onclick=closeLegendModal() aria-label="Close modal">&times;</button></div><div class=legend-modal-body><div class=legend-grid><div class=legend-group-title>Status & Stay Badges</div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge los-green">5 Days</span><span class="status-badge los-yellow">18 Days</span><span class="status-badge los-red">35 Days</span></div><div class=legend-desc><strong>Time at CACC / Stay Duration:</strong> Shows how many days the dog has been at the shelter. Mapped to filters: <span class=los-detail><span class=text-success>Green</span> (0-14 days), <span class=text-warning>Yellow</span> (15-29 days), and <span class=text-danger>Red</span> (30+ days; matches <strong>Long Stays</strong>). <em>Tap or click the badge once for the intake date the days count from, and again for the date and time (Chicago) the dog was first listed here. For a dog back at CACC for another stay, one tap shows this stay's intake date, and the <strong>Return</strong> tag steps through its earlier stays.</em></span></div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag listed"><i class="fas fa-calendar-plus" aria-hidden=true></i> Listed Dec 11</span></div><div class=legend-desc><strong>Fresh In / Listed:</strong> The <strong>Fresh In</strong> filter shows dogs for 7 days from their intake date. Some dogs are not listed online until days or weeks after intake; those stay in Fresh In for 7 days from the day they were first listed here. This tag marks a dog listed 3 or more days after its intake, which is why its day count can be high for a new face. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=chip style=pointer-events:none;>Available</span></div><div class=legend-desc><strong>Available Status:</strong> Dogs currently at the shelter that are ready for adoption. Aligns with the <strong>Available</strong> filter. </div></div><div class=legend-group-title>Holds & Rescue Indicators</div><div class=legend-item><div class=legend-badge-wrapper><span class="tag hold"><i class="fas fa-clock"></i> Hold for 3 days · ends Nov 15</span></div><div class=legend-desc><strong>Stray Hold:</strong> The mandatory holding period to give owners time to locate and reclaim their lost pet. The hold is 3 days for unchipped dogs and 7 days for chipped dogs. The badge shows the days left and the date the hold ends. To list only dogs on hold, or only Rescue Only dogs, use Stray hold in <strong>Filters</strong>. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag hold"><i class="fas fa-ban"></i> Unavailable</span></div><div class=legend-desc><strong>Unavailable:</strong> The dog is newly arrived and undergoing intake processing, medical checks, or observation, and is not yet ready for adoption. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag rescue-only"><i class="fas fa-hands-helping"></i> Rescue Only</span></div><div class=legend-desc><strong>Rescue Only:</strong> The dog can only be transferred to approved rescue organizations (not directly adopted by the public), usually due to special medical or behavioral needs. </div></div><div class=legend-group-title>Stray & Location Indicators</div><div class=legend-item><div class=legend-badge-wrapper><span class="tag stray"><i class="fas fa-map-marker-alt"></i> Stray</span></div><div class=legend-desc><strong>Stray Status:</strong> Found as a stray. Aligns with the <strong>Strays</strong> filter. If a location was recorded, you can click this tag to see where they were found on the map. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag stray chipped"><i class="fas fa-map-marker-alt"></i> <i class="fas fa-microchip"></i> Stray</span></div><div class=legend-desc><strong>Chipped Stray:</strong> Found as a stray with a microchip. The dashed border simply highlights that a chip was detected (which gives them a 7-day holding period instead of 3 days). </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="tag pavilion"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span><span class="tag pavilion hl-yellow"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span><span class="tag pavilion hl-orange"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span><span class="tag pavilion flagged"><i class="fas fa-warehouse" aria-hidden=true></i> <i class="fas fa-triangle-exclamation pk-flag-mark" aria-hidden=true></i> C-70</span><span class="tag pavilion pk-stale"><i class="fas fa-warehouse" aria-hidden=true></i> C-70</span></div><div class=legend-desc><strong>Pavilion Location:</strong> Where the dog was last housed, read from the most recent handwritten walk sheet (pavilion letter + kennel number). A yellow or orange tint mirrors a marker highlight on the sheet — CACC's walker levels: yellow = intermediate-level dog, orange = advanced-level dog. Sheets are uploaded by onsite volunteers; each badge shows the latest sheet with that kennel on it, and a photo of a partly filled sheet updates its own kennels while the others keep their earlier sheet for up to a week. A badge with no fill (the last example) means its sheet is more than a couple of days old — hover or tap for the sheet date. Spot a wrong one? Tap the small flag to report it — the badge stays visible with a warning mark (like the example with the triangle) until volunteers or an admin confirm the right kennel. To list one pavilion or one walker level, use <strong>Filters</strong>. </div></div><div class=legend-group-title>Special Profile Indicators</div><div class=legend-item><div class=legend-badge-wrapper><span class="tag return"><i class="fas fa-undo-alt"></i> Return</span></div><div class=legend-desc><strong>Return Guest:</strong> This dog has been at CACC before. We know this when we recorded an earlier stay, or guess it automatically from an intake ID much older than the other dogs that arrived around the same time. When earlier dates are on record, tap or click the tag to step through them, most recent first, then back to Return; a date can trail that stay's true intake by a few days. Aligns with the <strong>Returns</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><h3 class="dog-name has-aka" style="font-size:1.6rem; display:inline-block;">Dog Name</h3></div><div class=legend-desc><strong>FKA (Formerly Known As):</strong> Underlined names mean the dog has a known previous name. Tap or click the name on their card to switch between their current and past name. </div></div><div class=legend-item id=legendNotes><div class=legend-badge-wrapper><span class=notes-ear-sample aria-hidden=true><span class=notes-ear-fold><svg viewbox="0 0 16 16"><path fill=none stroke=currentColor stroke-width=1.5 stroke-linejoin=round d="M3 1.5h6.5L13 5v9.5H3z"/><path fill=currentColor fill-opacity=0.35 stroke=currentColor stroke-width=1.5 stroke-linejoin=round d="M9.5 1.5V5H13"/></svg></span></span></div><div class=legend-desc><strong>Handling Notes:</strong> A folded top corner means volunteers who walk this dog at the shelter logged how it handles: leash manners, energy, interests, commands, how it reacts to other dogs and, after an adoption showing, who it met there. Tap the folded corner, or double-tap the card, to read them. A dashed "＋" corner means no notes yet; volunteers can tap it to <a href=notes.html>log a visit</a>. To find dogs by the answers volunteers gave most often (energy, leash manners, interests, commands and more), use Volunteer notes in <strong>Filters</strong>. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=fav-btn style="border-color:var(--danger-text); color:var(--danger-text); padding:4px 8px; border-radius:6px; font-size:0.9rem; pointer-events:none;"><i class="fas fa-heart"></i> Favorite</span></div><div class=legend-desc><strong>Favorites:</strong> Click the heart icon on any dog's card to save them. View your saved list anytime by clicking the <strong>Favorites</strong> filter. </div></div><div class=legend-group-title>Demographics & Attributes</div><div class=legend-item><div class=legend-badge-wrapper><span class=card-line><span>Neutered male</span></span></div><div class=legend-desc><strong>Sex and Altered Status:</strong> "Neutered male" or "Spayed female" means CACC lists the dog as altered. Plain "Male" or "Female" means CACC hasn't said, not necessarily that the dog is unaltered. Aligns with the <strong>Male</strong>, <strong>Female</strong>, and <strong>S/N</strong> filters. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=card-line><span>1 yr 4 mo</span></span></div><div class=legend-desc><strong>Age:</strong> Approximate age, in years, months or weeks (wk). Aligns with the <strong>Puppies</strong> (under 12 months) and <strong>Seniors</strong> (5 years and older) filters. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=chip style=pointer-events:none;>Small</span></div><div class=legend-desc><strong>Small Dog Filter:</strong> Filters for breeds that typically weigh 25 lbs or less when fully grown. Aligns with the <strong>Small</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class=card-line><span class=coat><span class=coat-dots aria-hidden=true><i class="coat-dot color-black"></i><i class="coat-dot color-tan"></i></span>Black/Tan</span></span><span class=card-line><span class=coat><span class=coat-dots aria-hidden=true><i class="coat-dot color-brindle"></i></span>Brindle</span></span></div><div class=legend-desc><strong>Coat Color:</strong> The coat's main colors, as dots and in words. </div></div><div class=legend-group-title>Outcome Badges & Today's Activity</div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge status-adopted"><i class="fas fa-heart"></i> Adopted Sep 28</span></div><div class=legend-desc><strong>Adopted:</strong> The dog has been adopted and has left the shelter! Aligns with the <strong>Adopted</strong> filter.<br><em>Tap or click an Adopted, Returned or Rescued badge to step through the dog's dates: intake, when it was first listed here, how many days it stayed, and when this site recorded the change (Chicago time; the shelter's own records may be earlier). Dates we don't have are skipped.</em></div></div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge status-rto"><i class="fas fa-home"></i> Returned Sep 28</span></div><div class=legend-desc><strong>Returned to Owner (RTO):</strong> Reunited with their family! Aligns with the <strong>RTO</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><span class="status-badge status-rescue"><i class="fas fa-ambulance"></i> Rescue Partner</span></div><div class=legend-desc><strong>Rescued:</strong> Transferred to an approved rescue group. The badge shows the group's name; tap or click it for the rescue date, then the dog's other dates. Aligns with the <strong>Rescued</strong> filter. </div></div><div class=legend-item><div class=legend-badge-wrapper><div class="dog-card highlight-today" style="border: 1px solid #F9C642; background: rgba(253, 184, 30, 0.05); padding: 8px 12px; border-radius: 8px; display:flex; flex-direction:column; gap:4px; width:100%; box-sizing:border-box; max-width: 150px;"><span class=rescue-today-pill style=align-self:flex-start;><i class="fas fa-star" style=font-size:0.65rem></i> Today</span></div></div><div class=legend-desc><strong>Today's Activity:</strong> A card highlighted with a gold border and a "Today" badge means their adoption or rescue happened today. </div></div><div class="legend-group-title pwa-install-item">Install the app</div><div class="legend-item pwa-install-item" id=legendInstall><div class=legend-badge-wrapper><button type=button class=legend-install-btn onclick="closeLegendModal(); pwaOpenInstall('guide')">Install app</button></div><div class=legend-desc><strong>Home Screen:</strong> Add CACC Dogs to your Home Screen (or your computer) and it opens in its own window, like an app. The steps depend on your browser. </div></div><div class=legend-group-title>Walk sheets</div><div class=legend-item id=legendWalkSheet><div class=legend-badge-wrapper><button type=button class=legend-install-btn onclick="closeLegendModal(); openWalkSheetGuide('legend')">Walk Sheet Upload</button></div><div class=legend-desc><strong>Volunteering?</strong> One photo of a pavilion's walk sheet updates the kennel badge for every dog on it. </div></div><div class="legend-group-title push-guide-item" hidden>Notifications</div><div class="legend-item push-guide-item" id=legendPush hidden><div class=legend-badge-wrapper><button type=button class=legend-install-btn onclick="closeLegendModal(); pushOpenDialog('guide')">Notifications</button></div><div class=legend-desc><strong>Alerts:</strong> Get a notification when one of your favorites is adopted, rescued or goes home, and, if you like, one alert per site update that finds new adoptions or rescues. </div></div></div></div></dialog><dialog id=notesModal class="legend-modal notes-modal" aria-labelledby=notesTitle><div class=legend-modal-header><div class=notes-title-wrap><h2 id=notesTitle>Handling notes</h2><span class="tag id" id=notesId></span><p class=notes-subtitle id=notesSubtitle>Volunteer observations at the shelter</p></div><button type=button class=close-modal-btn id=notesCloseBtn aria-label="Close handling notes">&times;</button></div><div class=notes-tabs id=notesTabs role=tablist aria-label="Sections of these notes" hidden></div><div class=notes-empty-state id=notesEmpty hidden><h3>No notes shown for <span id=notesEmptyName>this dog</span> yet</h3><p>Walked or handled this dog at the shelter? Log your visit on the volunteer form.</p></div><div class=legend-modal-body id=notesBody tabindex=0 aria-live=polite></div><div class="meds-panel ph-no-capture" id=medsPanel role=tabpanel aria-labelledby=notesTab-meds tabindex=-1 hidden></div><div class="meds-bar ph-no-capture" id=medsBar hidden></div><p class="visually-hidden ph-no-capture" id=medsLive role=status></p><input type=file accept=image/* id=medsFile class=ph-no-capture hidden><div class="notes-ap ph-no-capture" id=apRow hidden><div class=push-row id=apSwitchRow><label for=apSwitch>Adopt pending<small>Volunteers only. Clears when the dog leaves, or after 30 days.</small></label><input type=checkbox role=switch id=apSwitch class=vm-switch></div><div class=notes-status-row><p class=notes-add-status id=apStatus role=status></p><button type=button class=notes-link-btn id=apSignIn hidden>Sign in again</button><a class=notes-link-btn id=apGuidelines href=volunteer.html hidden>Read the volunteer guidelines</a></div></div><div class=notes-add id=notesAdd><div class=notes-actions><a class="notes-add-btn notes-add-link" id=notesAddLink href=https://docs.google.com/forms/d/e/1FAIpQLSewSDIB4-pA6KDs07Z7Lz6sUsWw0O_C68Fj1u5Pt3ZGSzkOWQ/viewform target=_blank rel=noopener><i class="fas fa-plus" aria-hidden=true></i> Add your visit<span class=visually-hidden> (opens in a new tab)</span></a><a class=notes-link-btn href=notes.html#what-to-log>What to log</a></div><p class=notes-fineprint>Volunteer form, sign-in needed. Visits show after review.</p><div class=notes-status-row><p class=notes-add-status id=notesAddStatus role=status></p></div></div></dialog><dialog id=reportModal class="legend-modal report-modal" aria-labelledby=reportTitle><div class=legend-modal-header><h2 id=reportTitle><i class="fas fa-flag" aria-hidden=true></i> Wrong location?</h2><button type=button class=close-modal-btn id=reportCloseBtn aria-label="Close dialog">&times;</button></div><div class=report-modal-body><p class=report-context id=reportContext></p><div id=ts-report></div><button type=button class=report-remove-btn id=reportRemoveBtn><i class="fas fa-flag" aria-hidden=true></i> Flag this badge as wrong </button><p class=report-hint>The badge stays visible with a warning mark so others know it was reported, and it's queued for admin review. No passcode needed.</p><div class=report-divider><span>or, volunteers</span></div><form id=reportMoveForm><label class=report-field for=reportKennel><span>It moved — the correct kennel is</span><input type=text id=reportKennel autocomplete=off placeholder="e.g. C 70"></label><p class=report-saved-pass id=reportSavedPass hidden><i class="fas fa-key" aria-hidden=true></i> Using your saved volunteer passcode. <button type=button id=reportChangePass>Change</button></p><label class=report-field for=reportPasscode id=reportPassField><span>Volunteer passcode</span><input type=password id=reportPasscode autocomplete=current-password></label><button type=submit class=report-submit-btn id=reportMoveBtn disabled><i class="fas fa-paper-plane" aria-hidden=true></i> Submit correction </button><p class=report-hint>When enough people report the same kennel, the badge updates automatically.</p></form><div id=reportStatus class=report-status role=status aria-live=polite></div></div></dialog><dialog id=notifyModal class="legend-modal report-modal" aria-labelledby=notifyTitle><div class=legend-modal-header><h2 id=notifyTitle><i class="fas fa-bell" aria-hidden=true></i> Notifications</h2><button type=button class=close-modal-btn id=notifyCloseBtn aria-label="Close dialog">&times;</button></div><div class=report-modal-body><p class=report-context id=pushIntro>Get a notification on this device when dogs leave the shelter.</p><div class=push-rows id=pushRows><div class=push-row><label for=pushFavSwitch>My favorites<small>When a dog you saved is adopted, rescued or goes home.</small></label><input type=checkbox role=switch id=pushFavSwitch class=vm-switch checked></div><div class=push-row><label for=pushAllSwitch>All adoptions and rescues<small>One alert per site update that finds new ones.</small></label><input type=checkbox role=switch id=pushAllSwitch class=vm-switch></div></div><div id=ts-push></div><div class=push-actions id=pushActions><button type=button class=report-submit-btn id=pushOnBtn><i class="fas fa-bell" aria-hidden=true></i> <span id=pushOnLabel>Turn on</span></button><button type=button class=push-off-btn id=pushOffBtn hidden>Turn off notifications on this device</button></div><button type=button class=report-submit-btn id=pushInstallBtn hidden><i class="fas fa-mobile-screen" aria-hidden=true></i> Install app</button><div id=pushStatus class=report-status role=status aria-live=polite></div><p class=report-hint>Your favorites list is sent to our server so alerts can match it. See the <a href=privacy.html#notifications>privacy policy</a>.</p></div></dialog><dialog id=uploadNudgeModal class="legend-modal nudge-modal" closedby=any aria-labelledby=nudgeTitle><div class=nudge-clip><div class=legend-modal-header><h2 id=nudgeTitle><i class="fas fa-paw" aria-hidden=true></i> The trail's gone cold</h2><button type=button class=close-modal-btn id=nudgeCloseX aria-label="Close dialog">&times;</button></div><div class=nudge-modal-body><p class=nudge-lede id=nudgeLede></p><p class=nudge-age id=nudgeAge hidden>Last sheet uploaded <b id=nudgeAgeDays></b> (<span id=nudgeAgeDate></span>).</p><ol class=nudge-steps><li><i class="fas fa-clipboard-list" aria-hidden=true></i><span>Find the walk sheet posted in the pavilion you're in</span></li><li><i class="fas fa-camera" aria-hidden=true></i><span>Tap <b>Take photo of sheet</b> and snap it right from the page. We read the pavilion from the sheet</span></li><li><i class="fas fa-location-dot" aria-hidden=true></i><span>Kennel badges refresh for everyone in minutes</span></li></ol><a class=nudge-cta id=nudgeCtaLink href=upload.html autofocus><i class="fas fa-camera" aria-hidden=true></i> Upload a walk sheet </a><button type=button class=nudge-later-btn id=nudgeLaterBtn>Not now</button><p class=nudge-foot id=nudgeFoot></p></div></div><div class=nudge-callout id=nudgeCallout><i class="fas fa-arrow-up nudge-callout-arrow" aria-hidden=true></i><span class=nudge-callout-pill id=nudgeCalloutPill></span></div></dialog><dialog id=givingThanksModal class="legend-modal thanks-modal" aria-labelledby=thanksTitle aria-describedby=thanksLede><button type=button class=close-modal-btn id=thanksCloseX aria-label="Close dialog">&times;</button><div class=thanks-hero><span class=thanks-icon aria-hidden=true><i class="fas fa-hand-holding-heart"></i></span><p class=thanks-eyebrow>Giving Tuesday recap &middot; December 1</p><h2 id=thanksTitle>Thank you, rescue partners</h2></div><div class=thanks-tabs id=thanksTabs role=tablist aria-label="Rescue partners to thank" hidden><button type=button role=tab id=thanksTabToday aria-controls=thanksPanelToday aria-selected=true>Giving Tuesday</button><button type=button role=tab id=thanksTabYear aria-controls=thanksPanelYear aria-selected=false tabindex=-1>Top 5 in 2026</button></div><div class=thanks-panels id=thanksPanels><div role=tabpanel id=thanksPanelToday aria-labelledby=thanksTabToday><p class=thanks-lede id=thanksLede></p><ul class=thanks-list id=thanksList></ul></div><div role=tabpanel id=thanksPanelYear aria-labelledby=thanksTabYear hidden><p class=thanks-lede id=thanksYearLede></p><ol class="thanks-list thanks-ranked" id=thanksYearList></ol><p class=thanks-more>Counts come from CACC's public adoption listings, so some transfers are missing.</p></div></div><div class=thanks-foot><div class=thanks-actions><a class=thanks-see id=thanksSeeDogs href="rescues.html?start=2026-12-01&end=2026-12-01">See the dogs</a><button type=button class=nudge-later-btn id=thanksDoneBtn>Close</button></div></div></dialog><dialog id=walkSheetGuide class="legend-modal nudge-modal ws-guide" closedby=any aria-labelledby=wsGuideTitle><div class=nudge-clip><div class=legend-modal-header><h2 id=wsGuideTitle><i class="fas fa-camera" aria-hidden=true></i> Walk Sheet Upload</h2><button type=button class=close-modal-btn id=wsGuideCloseX aria-label="Close dialog">&times;</button></div><div class=nudge-modal-body><p class=nudge-lede>Volunteering? Each pavilion posts a handwritten walk sheet of its dogs and kennels. One photo updates the kennel badge for every dog on that sheet.</p><ol class=nudge-steps><li><i class="fas fa-clipboard-list" aria-hidden=true></i><span>Find the walk sheet posted in the pavilion you're in (A to E).</span></li><li><i class="fas fa-camera" aria-hidden=true></i><span>Open <b>Walk Sheet Upload</b> and tap <b>Take photo of sheet</b>: whole sheet, flat, well lit. No need to pick the pavilion; we read it from the sheet.</span></li><li><i class="fas fa-location-dot" aria-hidden=true></i><span>Tick the Terms box (first time only) and tap <b>Upload sheet</b>. Badges usually update within a few minutes.</span></li></ol><a class=nudge-cta id=wsGuideCta href=upload.html><i class="fas fa-camera" aria-hidden=true></i> Open Walk Sheet Upload </a><button type=button class=nudge-later-btn id=wsGuideLaterBtn>Not now</button><p class=nudge-foot id=wsGuideFoot></p></div></div><div class=nudge-callout id=wsGuideCallout><i class="fas fa-arrow-up nudge-callout-arrow" aria-hidden=true></i><span class=nudge-callout-pill id=wsGuideCalloutPill></span></div></dialog></div><div class=sticky-header><div class=search-controls><div class=search-container><i class="fas fa-search search-icon"></i><input type=search id=mainSearch class=search-input placeholder="Name, ID, or breed" aria-label="Search dogs by name, ID, or breed" autocomplete=off autocorrect=off autocapitalize=none spellcheck=false enterkeyhint=search><button type=button class=search-clear id=searchClear onclick=clearSearch() aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden=true></i></button></div><select id=sortSelect class=sort-select aria-label="Sort dogs" onchange=handleSortChange()><option value=longest>Longest stay</option><option value=newest>Newest arrival</option><option value=age_young>Youngest first</option><option value=age_old>Oldest first</option><option value=name_asc>Name A–Z</option><option value=breed_asc>Breed A–Z</option><option value=id_asc>ID A–Z</option></select><button type=button class="filters-btn filters-btn-bar" id=filtersBtn aria-haspopup=dialog aria-controls=filterPanel aria-label=Filters onclick=openFilterPanel()><i class="fas fa-sliders" aria-hidden=true></i> <span>Filters</span> <span class=chip-badge hidden></span></button></div><div class=chip-row><button type=button class="filters-btn filters-btn-icon" id=filtersBtnIcon aria-haspopup=dialog aria-controls=filterPanel aria-label=Filters onclick=openFilterPanel()><i class="fas fa-sliders" aria-hidden=true></i><span class=chip-badge hidden></span></button><div class=filter-chips role=toolbar aria-label="Filter dogs"><button type=button class="chip active" id=chip-all aria-pressed=true onclick="filterByChip('all')">All</button><button type=button class=chip id=chip-favorites aria-pressed=false onclick="filterByChip('favorites')">Favorites <span class=chip-badge id=fav-count hidden>0</span> <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-adopted aria-pressed=false onclick="filterByChip('adopted')">Adopted <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-new aria-pressed=false onclick="filterByChip('new')">Fresh In <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-rescued aria-pressed=false onclick="filterByChip('rescued')">Rescued <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-rto aria-pressed=false onclick="filterByChip('rto')">RTO <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-fixed aria-pressed=false aria-label="Spayed or Neutered" onclick="filterByChip('fixed')">S/N <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-available aria-pressed=false onclick="filterByChip('available')">Available <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-return_guest aria-pressed=false onclick="filterByChip('return_guest')">Returns <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-non_pit aria-pressed=false onclick="filterByChip('non_pit')">Non-Pit <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-puppy aria-pressed=false onclick="filterByChip('puppy')">Puppies <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-female aria-pressed=false onclick="filterByChip('female')">Female <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-senior aria-pressed=false onclick="filterByChip('senior')">Seniors <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-male aria-pressed=false onclick="filterByChip('male')">Male <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-small aria-pressed=false onclick="filterByChip('small')">Small <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-stray aria-pressed=false onclick="filterByChip('stray')">Strays <span class=chip-close>&times;</span></button><button type=button class=chip id=chip-long_stay aria-pressed=false onclick="filterByChip('long_stay')">Long Stays <span class=chip-close>&times;</span></button></div></div></div><div id=pageToast class=page-toast role=status aria-live=polite></div><dialog id=filterPanel class=filter-panel closedby=any aria-labelledby=filterPanelTitle><div class=fp-head><span class=fp-grabber aria-hidden=true></span><h2 id=filterPanelTitle>Filters</h2><button type=button class=close-modal-btn aria-label="Close filters" onclick="closeFilterPanel('x')">&times;</button></div><div class=fp-body id=fpBody><p class=fp-view-hint id=fpViewHint hidden>Showing your Favorites. Choosing a filter leaves that view.</p><fieldset class="fp-sec fp-sec-status"><legend>Status</legend><div class=fp-opts><label class=fp-opt><input type=radio name=fpStatus value><span>In shelter</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=available><span>Available</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=adopted><span>Adopted</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=rescued><span>Rescued</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpStatus value=rto><span>Returned to owner</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sec><legend>About the dog</legend><fieldset class=fp-sub><legend>Sex</legend><div class=fp-opts><label class=fp-opt><input type=radio name=fpGender value><span>Any</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpGender value=female><span>Female</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpGender value=male><span>Male</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sub><legend>Age</legend><div class=fp-opts><label class=fp-opt><input type=radio name=fpAge value><span>Any</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpAge value=puppy><span>Puppies</span> <span class=fp-count></span></label><label class=fp-opt><input type=radio name=fpAge value=senior><span>Seniors</span> <span class=fp-count></span></label></div></fieldset><div class=fp-opts><label class=fp-opt><input type=checkbox data-filter=small><span>Small</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=fixed><span>Spayed/Neutered</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=non_pit><span>Non-Pit</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sec><legend>Their stay</legend><div class=fp-opts><label class=fp-opt data-active-only><input type=checkbox data-filter=new><span>Fresh In</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=long_stay><span>Long Stays</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=stray><span>Strays</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=return_guest><span>Returns</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-filter=has_media><span>Has video or social post</span> <span class=fp-count></span></label></div><p class=fp-archive-hint data-archive-hint hidden>Fresh In, stray hold, pavilion and walker level apply to dogs in the shelter.</p><fieldset class=fp-sub data-active-only><legend>Stray hold</legend><div class=fp-opts><label class=fp-opt><input type=checkbox data-facet=hold value=on_hold><span>On hold</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=hold value=rescue_only><span>Rescue only</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sub data-active-only data-needs=pavilion><legend>Pavilion</legend><div class=fp-opts><label class=fp-opt><input type=checkbox data-facet=pavilion value=A><span>A</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=B><span>B</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=C><span>C</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=D><span>D</span> <span class=fp-count></span></label><label class=fp-opt><input type=checkbox data-facet=pavilion value=E><span>E</span> <span class=fp-count></span></label></div></fieldset><fieldset class=fp-sub data-active-only data-needs=level><legend>Walker level</legend><div class=fp-opts><label class="fp-opt lvl-yellow"><input type=checkbox data-facet=level value=yellow><span>Yellow</span> <span class=fp-help>intermediate</span> <span class=fp-count></span></label><label class="fp-opt lvl-orange"><input type=checkbox data-facet=level value=orange><span>Orange</span> <span class=fp-help>advanced</span> <span class=fp-count></span></label></div></fieldset></fieldset><fieldset class=fp-sec id=fpNotesSec><legend>Volunteer notes</legend><p class=fp-archive-hint data-archive-hint hidden>Volunteer notes apply to dogs in the shelter.</p><div class=fp-opts data-active-only><label class=fp-opt><input type=checkbox data-filter=has_notes><span>Has volunteer notes</span> <span class=fp-count></span></label></div><div data-active-only><p class=fp-msg id=fpNotesMsg hidden></p><div id=fpNoteGroups></div></div></fieldset><fieldset class="fp-sec ph-no-capture" id=fpVolunteerSec hidden><legend>Volunteers only</legend><div class=fp-opts><label class=fp-opt><input type=checkbox data-filter=adopt_pending><span>Adopt pending</span> <span class=fp-count></span></label></div></fieldset></div><div class=fp-foot><p class=visually-hidden id=fpLive role=status></p><button type=button class=fp-clear id=fpClear>Clear all</button><button type=button class=fp-show id=fpShow onclick="closeFilterPanel('show')">Show dogs</button></div></dialog><div id=loading-state><i class="fas fa-circle-notch fa-spin fa-3x" style=color:var(--accent)></i><p style=margin-top:20px;>Fetching latest data...</p></div><div id=main-view style=display:none;><div class=view-title-row><h2 class=section-title id=view-title aria-live=polite>Active dogs</h2><button type=button class=clear-filters-btn id=clearFiltersBtn onclick="resetAllFilters('view_title')" hidden><i class="fas fa-times" aria-hidden=true></i> Clear filters</button></div><ul class=filter-tokens id=filterTokens aria-label="Filters from the Filters panel" hidden></ul><p class=push-fav-hint id=pushFavHint hidden><span>Get a notification when one of your favorites is adopted or rescued.</span> <button type=button onclick="pushOpenDialog('hint')"><i class="far fa-bell" aria-hidden=true></i> Turn on alerts</button></p><p class=visually-hidden id=outcomeCycleHint>Steps through this dog's dates</p><p class=visually-hidden id=outcomeCycleLive role=status></p><div id=dog-grid class=dog-grid></div><div id=scroll-sentinel></div></div><div class=footer><span>Last Updated: December 24, 2026 11:52 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -10760,18 +10767,18 @@ opacity: 0;
                 prior_intakes: dog.prior_intakes, partner: !!partnerName,
             }, SITE_TZ);
             const outcomeLook = {
-                adopted: ['status-adopted', 'fa-heart', ''],
-                rto: ['status-rto', 'fa-home', ''],
-                rescued: ['status-rescue', 'fa-ambulance', ''],
-                removed: ['status-removed', 'fa-times-circle', ' style="border:1px solid #555; color:#aaa;"'],
+                adopted: ['status-adopted', 'fa-heart'],
+                rto: ['status-rto', 'fa-home'],
+                rescued: ['status-rescue', 'fa-ambulance'],
+                removed: ['status-removed', 'fa-times-circle'],
             }[outcomeKind];
             const outcomeLabel = partnerName
                 ? `<span class="visually-hidden outcome-rest-only">Rescued by </span><span class="outcome-label">${escapeHtml(partnerName)}</span>`
                 : `<span class="outcome-label">${escapeHtml(outcomeRestText(outcomeKind, outcomeIso, TODAY_STR))}</span>`;
             const outcomeInner = `<i class="fas ${outcomeLook[1]}" aria-hidden="true"></i> ${outcomeLabel}`;
             statusBadge = outcomeSteps.length
-                ? `<button type="button" class="status-badge ${outcomeLook[0]} outcome-cycle"${outcomeLook[2]} data-kind="${outcomeKind}" data-steps="${escapeHtml(outcomeStepsAttr(outcomeSteps))}" aria-describedby="outcomeCycleHint">${outcomeInner}</button>`
-                : `<span class="status-badge ${outcomeLook[0]}"${outcomeLook[2]}>${outcomeInner}</span>`;
+                ? `<button type="button" class="status-badge ${outcomeLook[0]} outcome-cycle" data-kind="${outcomeKind}" data-steps="${escapeHtml(outcomeStepsAttr(outcomeSteps))}" aria-describedby="outcomeCycleHint">${outcomeInner}</button>`
+                : `<span class="status-badge ${outcomeLook[0]}">${outcomeInner}</span>`;
             if (outcomeIsToday && outcomeKind === 'rto') isTodayMuted = true;
             if (outcomeIsToday && outcomeKind === 'adopted') isToday = true;
             if (outcomeIsToday && outcomeKind === 'rescued') {
@@ -10929,30 +10936,8 @@ opacity: 0;
 
         let igBtn = '';
         if (dog.instagram_url) {
-            igBtn = `<a href="${escapeHtml(dog.instagram_url.split(' | ')[0].trim())}" rel="noopener noreferrer" class="action-btn" title="View on Instagram" style="color:#E1306C"><i class="fab fa-instagram"></i></a>`;
+            igBtn = `<a href="${escapeHtml(dog.instagram_url.split(' | ')[0].trim())}" rel="noopener noreferrer" class="action-btn" title="View on Instagram"><i class="fab fa-instagram"></i></a>`;
         }
-
-        let ageHtml = '';
-        if (dog.age) {
-            // 'My age is unknown' is the legacy pre-2026-08-27 spelling still
-            // present in historic rows.
-            const displayAge = (dog.age === 'Unknown' || dog.age === 'My age is unknown') ? 'Age unknown' : dog.age;
-            ageHtml = `<div class="tag age">${escapeHtml(displayAge)}</div>`;
-        }
-
-        let colorHtml = '';
-        if (dog.color) {
-            const colors = dog.color.split('/').map(c => c.trim());
-            colors.forEach(c => {
-                colorHtml += `<span class="tag color ${getColorClass(c)}">${escapeHtml(c)}</span> `;
-            });
-        }
-
-        const genderClass = (dog.gender && dog.gender.includes('Female')) ? 'female' : 'male';
-        const genderIcon = `<i class="fas fa-${genderClass === 'female' ? 'venus' : 'mars'} gender-icon" aria-hidden="true"></i>`;
-        const alteredIcon = dog.is_altered ? '<i class="fas fa-scissors" style="font-size:0.9em"></i> ' : '';
-        const alteredClass = dog.is_altered ? ' altered' : '';
-        const alteredTitle = dog.is_altered ? ` title="${genderClass === 'female' ? 'Spayed' : 'Neutered'}"` : '';
 
         // Scraped text: escape everything, and hand toggleName its strings via
         // data attributes rather than inline-JS string literals.
@@ -10984,34 +10969,26 @@ opacity: 0;
                 ${earHtml}
                 <div class="card-header">
                     ${nameHtml}
-                    <span class="tag id">${dog.id}</span>
                 </div>
                 <div class="breed-info">
                     <span>${escapeHtml(dog.breed)}</span>
-                    ${pavilionBadge}
+                    <span class="tag id">${dog.id}</span>
                 </div>
-                <div class="card-attrs">
-                    <div class="left-attr">
-                        <span class="tag ${genderClass}${alteredClass}"${alteredTitle}>${alteredIcon}${genderIcon} ${dog.gender}</span>
-                        ${ageHtml}
-                    </div>
-                    <div class="right-attr">
-                        ${colorHtml}
-                    </div>
-                </div>
+                <div class="card-line">${cardLineHtml(dog, escapeHtml)}</div>
                 <div class="card-footer">
                     <div class="status-badges">
                         ${statusBadge}
+                        ${pavilionBadge}
                         ${holdBadge}
                         ${strayBadge}
                         ${returnBadge}
                         ${listedBadge}
                     </div>
                     <div class="action-group">
+                        <a href="${dog.link}" rel="noopener noreferrer" class="action-btn view-btn" aria-label="View ${favName} on 24PetConnect">View</a>
                         ${ytBtn}
                         ${igBtn}
                         ${fbBtn}
-                        <a href="${dog.link}" rel="noopener noreferrer" class="action-btn" aria-label="View ${favName} on 24PetConnect">View</a>
                         <button class="fav-btn" type="button"
                                 data-id="${dog.id}" data-name="${favName}"
                                 aria-pressed="${faved ? 'true' : 'false'}"
@@ -11059,20 +11036,62 @@ opacity: 0;
         return ia < ib ? -1 : (ia > ib ? 1 : 0);
     }
 
+    // --- card line ---
+    // The card's one line of plain facts: "Neutered male · 1 yr 4 mo · Brown/White".
+    // Pure (no DOM; tests/test_card_line_js.py runs it under node). Every value is
+    // scraped text: cardLineHtml passes each one through `esc`.
+    // "Neutered"/"Spayed" is said only when CACC listed it (fx); plain "Male" means
+    // unstated, not intact.
+    function sexText(gender, altered) {
+        if (gender === 'Male') return altered ? 'Neutered male' : 'Male';
+        if (gender === 'Female') return altered ? 'Spayed female' : 'Female';
+        return 'Sex unknown';
+    }
+
+    // "1 year and 4 months old" → "1 yr 4 mo". Text in any other shape is shown as written.
+    function shortAge(age) {
+        const text = String(age || '').trim();
+        if (!text) return '';
+        // 'My age is unknown' is the legacy pre-2026-08-27 spelling still in historic rows.
+        if (text === 'Unknown' || text === 'My age is unknown') return 'Age unknown';
+        const m = /^(\d+) (year|month|week)s?(?: and (\d+) months?)?(?: old)?$/.exec(text);
+        if (!m || (m[3] && m[2] !== 'year')) return text;
+        const unit = { year: 'yr', month: 'mo', week: 'wk' }[m[2]];
+        return `${m[1]} ${unit}` + (m[3] ? ` ${m[3]} mo` : '');
+    }
+
     function getColorClass(colorText) {
         const c = colorText.toLowerCase();
         if (c.includes('black')) return 'color-black';
         if (c.includes('white')) return 'color-white';
         if (c.includes('brown') || c.includes('choc') || c.includes('liver')) return 'color-brown';
-        if (c.includes('tan') || c.includes('fawn') || c.includes('buff') || c.includes('cream') || c.includes('gold') || c.includes('apricot') || c.includes('yellow')) return 'color-tan';
+        if (c.includes('cream') || c.includes('buff')) return 'color-cream';
+        if (c.includes('tan') || c.includes('fawn') || c.includes('gold') || c.includes('apricot') || c.includes('yellow')) return 'color-tan';
         if (c.includes('blue') || c.includes('gray') || c.includes('silver')) return 'color-blue';
-        if (c.includes('red')) return 'color-red';
+        if (c.includes('red') || c.includes('orange')) return 'color-red';
         if (c.includes('merle')) return 'color-merle';
         if (c.includes('sable')) return 'color-sable';
         if (c.includes('brindle') || c.includes('tiger')) return 'color-brindle';
         if (c.includes('tricolor')) return 'color-tricolor';
         return 'color-default';
     }
+
+    function cardLineHtml(dog, esc) {
+        const parts = [`<span>${esc(sexText(dog.gender, dog.is_altered))}</span>`];
+        const age = shortAge(dog.age);
+        // The short form is for the eye; a screen reader gets the shelter's own words.
+        if (age) parts.push(age === dog.age || age === 'Age unknown' ? `<span>${esc(age)}</span>`
+            : `<span><span aria-hidden="true">${esc(age)}</span><span class="visually-hidden">${esc(dog.age)}</span></span>`);
+        const color = String(dog.color || '').split('/').map(c => c.trim()).filter(Boolean).join('/');
+        if (/^unknown$/i.test(color)) parts.push('<span>Color unknown</span>');
+        else if (color) {
+            // Older rows separate the colors with spaces ("black white").
+            const dots = color.split(/[\/\s]+/).map(c => `<i class="coat-dot ${getColorClass(c)}"></i>`).join('');
+            parts.push(`<span class="coat"><span class="coat-dots" aria-hidden="true">${dots}</span>${esc(color)}</span>`);
+        }
+        return parts.join('');
+    }
+    // --- end card line ---
 
     function getMediaIcon(url) {
         if (url.includes('/videos/') || url.includes('/watch/') || url.includes('/reel/')) {
