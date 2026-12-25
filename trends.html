@@ -1592,26 +1592,47 @@ padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem;
 .sub-chart h4 { margin: 0 0 6px 0; font-size: 0.9rem; font-weight: 600; color: var(--text); }
 .sub-chart .canvas-container { height: 10rem; }
 
-/* Outcome mix: one bar, shares as text (replaces the doughnut) */
-.mix-bar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; gap: 2px; }
-.mix-seg { min-width: 2px; }
-.mix-seg.adopted, .mix-key.adopted::before { background: var(--tr-adopted); }
-.mix-seg.rescue, .mix-key.rescue::before { background: var(--tr-rescue); }
-.mix-seg.rto, .mix-key.rto::before { background: var(--tr-rto); }
-.mix-seg.removed, .mix-key.removed::before { background: var(--tr-removed); }
-.mix-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0 0; padding: 0; list-style: none;
-font-size: 0.85rem; color: var(--text); }
-.mix-key::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; }
-.mix-legend .mix-n { color: var(--text-muted); }
+/* Outcome mix: one slim bar; the rows below carry the numbers */
+.mix-bar { display: flex; height: 8px; gap: 3px; }
+.mix-seg { min-width: 3px; border-radius: 999px; }
+.mix-seg.adopted { background: var(--tr-adopted); }
+.mix-seg.rescue { background: var(--tr-rescue); }
+.mix-seg.rto { background: var(--tr-rto); }
+.mix-seg.removed { background: var(--tr-removed); }
 
-/* How dogs leave: four panels on one scale */
-.leave-wrap { position: relative; min-height: 130px; margin-top: 18px; }
-.leave-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; }
-@media (min-width: 600px) { .leave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .leave-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.leave-grid h4 { margin: 0 0 4px 0; font-size: 0.85rem; font-weight: 600; color: var(--text); }
-.leave-grid .canvas-container { height: 8.125rem; }
-@media (min-width: 600px) { .leave-grid .canvas-container { height: 11.25rem; } }
+/* How dogs leave: the chosen day's numbers, then one chart with a row per outcome */
+.leave-wrap { position: relative; margin-top: 14px; }
+.leave-panel { position: relative; background: var(--bg); border: 1px solid transparent; border-radius: 12px;
+padding: 10px 14px 12px 14px; margin-bottom: 6px; color: var(--text); }
+.leave-panel[hidden] { display: none; }
+/* Stays under the range bar while a day is chosen, so a tap on a lower row still shows its numbers */
+.leave-panel.is-pinned { position: sticky; top: var(--leave-top, 64px); z-index: 6; border-color: var(--border); box-shadow: 0 6px 16px var(--card-shadow); }
+.leave-day-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; font-size: 0.9rem; font-weight: 600; }
+.leave-panel:not(.has-day) #leaveDayTotal { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+.leave-day-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.4rem, 1fr)); gap: 8px; margin-top: 8px; }
+.leave-cell b { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.leave-cell span { display: block; font-size: 0.75rem; line-height: 1.25; color: var(--text-muted); overflow-wrap: anywhere; }
+.leave-cell span::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--key); margin-right: 5px; }
+.canvas-container.leave-canvas { height: 32rem; }
+.canvas-container.leave-canvas.is-empty { height: 8rem; }
+.leave-canvas canvas { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Row headings lie over the canvas; placeLeaveHeads() puts each at the top of its row */
+.leave-heads { position: absolute; inset: 0 0 auto 0; margin: 0; padding: 0; list-style: none; pointer-events: none; visibility: hidden; }
+.leave-heads.is-placed { visibility: visible; }
+.leave-head { position: absolute; left: 0; right: 0; top: 0; padding: 14px 0 6px 0; display: flex; flex-wrap: wrap; align-items: baseline;
+column-gap: 7px; line-height: 1.2; color: var(--text); }
+.leave-head::before { content: ''; flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--key); }
+/* Name and share on the left, the total at the right edge; at a large text size the share moves to a second line */
+.leave-name { font-size: 0.95rem; font-weight: 600; }
+.leave-total { order: 1; margin-left: auto; font-size: 1.375rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.leave-share { order: 0; font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 380px) {
+.leave-panel { padding-left: 10px; padding-right: 10px; }
+.leave-day-nums { gap: 4px; }
+.leave-cell span::before { width: 6px; height: 6px; margin-right: 3px; }
+.leave-head { column-gap: 5px; }
+}
+.leave-key::before { content: ''; display: inline-block; vertical-align: middle; width: 16px; height: 2px; border-radius: 1px; margin-right: 7px; background: var(--text); }
 
     </style></head><body><a class=skip-link href=#main-content>Skip to main content</a><style>
     @font-face {
@@ -2011,7 +2032,7 @@ font-size: 0.85rem; color: var(--text); }
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><section class=jump-section id=now aria-labelledby=h-now><h2 class=section-divider id=h-now>Right now</h2><div class=stats-grid><a class="stat-card population" id=populationCard><span class=stat-date id=popDate></span><span class=stat-value id=todayPopulation>--</span><span class=stat-label><i class="fas fa-paw" aria-hidden=true></i> In the shelter now</span><span class=stat-sub id=populationSub></span></a><a class="stat-card intake" id=intakeCard><span class=stat-date>Today</span><span class=stat-value id=todayIntake>--</span><span class=stat-label><i class="fas fa-arrow-right-to-bracket" aria-hidden=true></i> Intakes</span><span class=stat-sub id=intakeSub></span></a><a class="stat-card adopt" id=adoptCard><span class=stat-date>Today</span><span class=stat-value id=todayAdopt>--</span><span class=stat-label><i class="fas fa-home" aria-hidden=true></i> Adopted</span><span class=stat-sub id=adoptSub></span></a><a class="stat-card rescue" id=rescueCard><span class=stat-date>Today</span><span class=stat-value id=todayRescue>--</span><span class=stat-label><i class="fas fa-ambulance" aria-hidden=true></i> Rescue</span><span class=stat-sub id=rescueSub></span></a><a class="stat-card rto" id=rtoCard><span class=stat-date>Today</span><span class=stat-value id=todayRTO>--</span><span class=stat-label><i class="fas fa-user-friends" aria-hidden=true></i> Returned to owner</span><span class=stat-sub id=rtoSub></span></a><a class="stat-card removed" id=removedCard><span class=stat-date>Today</span><span class=stat-value id=todayRemoved>--</span><span class=stat-label><i class="fas fa-times-circle" aria-hidden=true></i> Removed</span><span class=stat-sub id=removedSub></span></a><div class="stat-card los"><span class=stat-date id=losDate>Now</span><span class=stat-value id=todayMedianLOS>--</span><span class=stat-label><i class="fas fa-hourglass-half" aria-hidden=true></i> Median stay (days)</span><span class=stat-sub id=losSub></span></div></div><p class=chart-note id=tilesNote style="margin: 0 0 20px 0;"> Today is still filling in, so each count also shows the daily average of the seven full days before it. Intakes can keep rising for a few days as dogs are listed late. </p><div class=trends-error id=trendsError role=alert><i class="fas fa-exclamation-triangle" aria-hidden=true></i><span>The charts could not load. Please try refreshing the page.</span></div><figure class=chart-card aria-labelledby=t-losDist><h3 id=t-losDist><i class="fas fa-chart-bar text-accent" aria-hidden=true></i>Days in Shelter <span class=chart-unit>dogs here now, by days waited</span></h3><p class=chart-summary id=losDistSummary></p><div class="canvas-container few-bars"><canvas id=losDistChart role=img aria-label="Days in Shelter"></canvas></div><a class=chart-link href=./ id=longestLink>See the dogs waiting longest</a><div class=chart-more><details class=chart-data data-chart=losDist><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=losDist><summary>About this chart</summary><p>How long the dogs in the shelter right now have been there. The date range below does not change it.</p></details></div></figure></section><nav class=jump-links aria-label="Jump to a section of this page"><a href=#population data-section=population>Population</a><a href=#intake data-section=intake>Intake</a><a href=#outcomes data-section=outcomes>Outcomes</a><a href=#stay data-section=stay>Length of stay</a></nav><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary id=rangeCustomLabel>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><section class=jump-section id=population aria-labelledby=h-population><h2 class=section-divider id=h-population>Population</h2><figure class=chart-card aria-labelledby=t-population><h3 id=t-population><i class="fas fa-users text-accent" aria-hidden=true></i>Shelter Population <span class=chart-unit>dogs each day</span></h3><p class=chart-summary id=populationSummary></p><ul class=chart-key aria-label=Key><li class=line style="--key: var(--tr-intake)">In the shelter</li><li class=thin style="--key: var(--text)">7-day average</li><li class=band id=usualKey>Usual range</li></ul><div class=canvas-container><canvas id=populationChart role=img aria-label="Shelter Population"></canvas><div class=no-data-overlay id=populationNoData>No data available for this date range</div></div><p class=chart-note id=populationZoom></p><p class=chart-note id=populationNote></p><div class=sub-chart id=availableWrap><h4>Available for adoption</h4><div class=canvas-container><canvas id=availableChart role=img aria-label="Available for adoption"></canvas></div><p class=chart-note id=availableZoom></p></div><div class=chart-more><details class=chart-data data-chart=population><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=population><summary>About this chart</summary><p>Dogs in the shelter each day, and how many of them were available for adoption. The 7-day average smooths out single days. The scale stays the same whatever dates you pick, so ranges can be compared.</p><p>Daily counts were first recorded on <span class=measured-from></span>; the line before that is rebuilt from intake and departure dates and runs a few dogs high. The last point is today so far. Both are dashed.</p></details></div></figure></section><section class=jump-section id=intake aria-labelledby=h-intake><h2 class=section-divider id=h-intake>Intake</h2><figure class=chart-card aria-labelledby=t-intakeSource><h3 id=t-intakeSource><i class="fas fa-map-marker-alt text-stray" aria-hidden=true></i>Intake Sources <span class="chart-unit flow-unit">dogs per day</span></h3><p class=chart-summary id=intakeSourceSummary></p><ul class=chart-key aria-label=Key><li style="--key: var(--intake-chipped)">Stray, microchipped</li><li style="--key: var(--tr-intake)">Stray, no microchip</li><li style="--key: var(--text-muted)">Not a stray</li></ul><div class=canvas-container><canvas id=intakeSourceChart role=img aria-label="Intake Sources"></canvas><div class=no-data-overlay id=intakeSourceNoData>No full days in this date range yet</div></div><p class=chart-note>The newest days still rise: about one dog in five is listed a day or more after it came in.</p><div class=chart-more><details class=chart-data data-chart=intakeSource><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=intakeSource><summary>About this chart</summary><p>Where dogs come from, by intake date: strays with a microchip, strays without one, and everything else (owner surrenders and other intakes).</p><p>A dog looks like a returning dog when an earlier stay is on record, or when its animal ID is far older than the IDs issued that day, so that share is an estimate. It is the same rule as the dashboard's Returns filter. The data table splits returning dogs by whether they were found as a stray or brought back.</p></details></div></figure></section><section class=jump-section id=outcomes aria-labelledby=h-outcomes><h2 class=section-divider id=h-outcomes>Outcomes</h2><figure class=chart-card aria-labelledby=t-outcomesLine><h3 id=t-outcomesLine><i class="fas fa-paw text-accent" aria-hidden=true></i>How Dogs Leave <span class="chart-unit flow-unit">dogs per day</span></h3><p class=chart-summary id=outcomesSummary></p><div id=outcomeMix hidden><div class=mix-bar id=outcomeMixBar aria-hidden=true></div><ul class=mix-legend id=outcomeMixLegend aria-label="Share of outcomes in the selected range"></ul></div><div class=leave-wrap><div class=leave-grid><div><h4 class="mix-key adopted">Adopted</h4><div class=canvas-container><canvas id=leaveAdoptedChart role=img aria-label=Adopted></canvas></div></div><div><h4 class="mix-key rescue">Rescue</h4><div class=canvas-container><canvas id=leaveRescueChart role=img aria-label=Rescue></canvas></div></div><div><h4 class="mix-key rto">Returned to owner</h4><div class=canvas-container><canvas id=leaveRtoChart role=img aria-label="Returned to owner"></canvas></div></div><div><h4 class="mix-key removed">Removed</h4><div class=canvas-container><canvas id=leaveRemovedChart role=img aria-label=Removed></canvas></div></div></div><div class=no-data-overlay id=outcomesLineNoData>No full days in this date range yet</div></div><p class=chart-note><a href=removed.html>Removed</a>: dogs that left the public list with no adoption, rescue or return on record. They may have been euthanized, died in care, or been lost. Some come back to the list. </p><div class=chart-more><details class=chart-data data-chart=outcomesLine><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=outcomesLine><summary>About this chart</summary><p>Adoptions, transfers to rescue groups, returns to owner and removals, counted on the day each happened (for removed dogs, the last day they were seen). All four charts use the same scale.</p><p>A dog that comes back to the shelter is listed again under the same ID, and its earlier outcome is replaced by the new stay, so past totals can drop slightly over time. <span id=outcomesUnlisted></span></p></details></div></figure><figure class=chart-card aria-labelledby=t-dow><h3 id=t-dow><i class="fas fa-calendar-week text-accent" aria-hidden=true></i>Day-of-Week Patterns <span class=chart-unit>average dogs per day</span></h3><p class=chart-summary id=dowSummary></p><ul class=chart-key aria-label=Key><li style="--key: var(--tr-intake)">Came in</li><li style="--key: var(--text-muted)">Left</li></ul><div class="canvas-container few-bars"><canvas id=dowChart role=img aria-label="Day-of-Week Patterns"></canvas></div><p class=chart-note id=dowNote></p><div class=chart-more><details class=chart-data data-chart=dow><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=dow><summary>About this chart</summary><p>The average number of dogs that came in and that left on each weekday. A short range would show a few odd days rather than a weekly pattern, so this one always uses every full day.</p></details></div></figure></section><section class=jump-section id=stay aria-labelledby=h-stay><h2 class=section-divider id=h-stay>Length of stay</h2><figure class=chart-card aria-labelledby=t-losHistory><h3 id=t-losHistory><i class="fas fa-heartbeat text-accent" aria-hidden=true></i>Length of Stay <span class=chart-unit>median days waited so far</span></h3><p class=chart-summary id=losHistorySummary></p><div class=canvas-container><canvas id=losHistoryChart role=img aria-label="Length of Stay"></canvas><div class=no-data-overlay id=losHistoryNoData>No data available for this date range</div></div><p class=chart-note id=losHistoryZoom></p><p class=chart-note>The median is the typical dog: half had waited longer, half less.</p><div class=chart-more><details class=chart-data data-chart=losHistory><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=losHistory><summary>About this chart</summary><p>How long the dogs in the shelter on each day had been waiting. Every dog in the shelter that day counts, whatever happened to it later. The last point is today so far, so it is dashed.</p><p>The average is in the data table. It reads higher, because a few long-stay dogs pull it up.</p></details></div></figure><figure class=chart-card aria-labelledby=t-los><h3 id=t-los><i class="fas fa-clock text-accent" aria-hidden=true></i>Time to Outcome <span class=chart-unit>median days from intake to leaving</span></h3><p class=chart-summary id=losSummary></p><ul class=chart-key aria-label=Key><li class=line style="--key: var(--tr-adopted)">Adopted</li><li class=line style="--key: var(--tr-rescue)">Rescue</li><li class=line style="--key: var(--tr-rto)">Returned to owner</li><li class=line style="--key: var(--tr-removed)">Removed</li></ul><div class=canvas-container><canvas id=losChart role=img aria-label="Time to Outcome"></canvas><div class=no-data-overlay id=losNoData>No data available for this date range</div></div><p class=chart-note>Each point covers the dogs that left in the 28 days up to that date.</p><div class=chart-more><details class=chart-data data-chart=los><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=los><summary>About this chart</summary><p>The median number of days from intake to each kind of outcome, taken over every dog that left in the 28 days up to each date (hover or tap to see how many dogs that is). For removed dogs, the outcome date is the last day they were seen.</p></details></div></figure></section><div class=footer><span>Last Updated: December 24, 2026 09:04 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><section class=jump-section id=now aria-labelledby=h-now><h2 class=section-divider id=h-now>Right now</h2><div class=stats-grid><a class="stat-card population" id=populationCard><span class=stat-date id=popDate></span><span class=stat-value id=todayPopulation>--</span><span class=stat-label><i class="fas fa-paw" aria-hidden=true></i> In the shelter now</span><span class=stat-sub id=populationSub></span></a><a class="stat-card intake" id=intakeCard><span class=stat-date>Today</span><span class=stat-value id=todayIntake>--</span><span class=stat-label><i class="fas fa-arrow-right-to-bracket" aria-hidden=true></i> Intakes</span><span class=stat-sub id=intakeSub></span></a><a class="stat-card adopt" id=adoptCard><span class=stat-date>Today</span><span class=stat-value id=todayAdopt>--</span><span class=stat-label><i class="fas fa-home" aria-hidden=true></i> Adopted</span><span class=stat-sub id=adoptSub></span></a><a class="stat-card rescue" id=rescueCard><span class=stat-date>Today</span><span class=stat-value id=todayRescue>--</span><span class=stat-label><i class="fas fa-ambulance" aria-hidden=true></i> Rescue</span><span class=stat-sub id=rescueSub></span></a><a class="stat-card rto" id=rtoCard><span class=stat-date>Today</span><span class=stat-value id=todayRTO>--</span><span class=stat-label><i class="fas fa-user-friends" aria-hidden=true></i> Returned to owner</span><span class=stat-sub id=rtoSub></span></a><a class="stat-card removed" id=removedCard><span class=stat-date>Today</span><span class=stat-value id=todayRemoved>--</span><span class=stat-label><i class="fas fa-times-circle" aria-hidden=true></i> Removed</span><span class=stat-sub id=removedSub></span></a><div class="stat-card los"><span class=stat-date id=losDate>Now</span><span class=stat-value id=todayMedianLOS>--</span><span class=stat-label><i class="fas fa-hourglass-half" aria-hidden=true></i> Median stay (days)</span><span class=stat-sub id=losSub></span></div></div><p class=chart-note id=tilesNote style="margin: 0 0 20px 0;"> Today is still filling in, so each count also shows the daily average of the seven full days before it. Intakes can keep rising for a few days as dogs are listed late. </p><div class=trends-error id=trendsError role=alert><i class="fas fa-exclamation-triangle" aria-hidden=true></i><span>The charts could not load. Please try refreshing the page.</span></div><figure class=chart-card aria-labelledby=t-losDist><h3 id=t-losDist><i class="fas fa-chart-bar text-accent" aria-hidden=true></i>Days in Shelter <span class=chart-unit>dogs here now, by days waited</span></h3><p class=chart-summary id=losDistSummary></p><div class="canvas-container few-bars"><canvas id=losDistChart role=img aria-label="Days in Shelter"></canvas></div><a class=chart-link href=./ id=longestLink>See the dogs waiting longest</a><div class=chart-more><details class=chart-data data-chart=losDist><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=losDist><summary>About this chart</summary><p>How long the dogs in the shelter right now have been there. The date range below does not change it.</p></details></div></figure></section><nav class=jump-links aria-label="Jump to a section of this page"><a href=#population data-section=population>Population</a><a href=#intake data-section=intake>Intake</a><a href=#outcomes data-section=outcomes>Outcomes</a><a href=#stay data-section=stay>Length of stay</a></nav><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary id=rangeCustomLabel>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><section class=jump-section id=population aria-labelledby=h-population><h2 class=section-divider id=h-population>Population</h2><figure class=chart-card aria-labelledby=t-population><h3 id=t-population><i class="fas fa-users text-accent" aria-hidden=true></i>Shelter Population <span class=chart-unit>dogs each day</span></h3><p class=chart-summary id=populationSummary></p><ul class=chart-key aria-label=Key><li class=line style="--key: var(--tr-intake)">In the shelter</li><li class=thin style="--key: var(--text)">7-day average</li><li class=band id=usualKey>Usual range</li></ul><div class=canvas-container><canvas id=populationChart role=img aria-label="Shelter Population"></canvas><div class=no-data-overlay id=populationNoData>No data available for this date range</div></div><p class=chart-note id=populationZoom></p><p class=chart-note id=populationNote></p><div class=sub-chart id=availableWrap><h4>Available for adoption</h4><div class=canvas-container><canvas id=availableChart role=img aria-label="Available for adoption"></canvas></div><p class=chart-note id=availableZoom></p></div><div class=chart-more><details class=chart-data data-chart=population><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=population><summary>About this chart</summary><p>Dogs in the shelter each day, and how many of them were available for adoption. The 7-day average smooths out single days. The scale stays the same whatever dates you pick, so ranges can be compared.</p><p>Daily counts were first recorded on <span class=measured-from></span>; the line before that is rebuilt from intake and departure dates and runs a few dogs high. The last point is today so far. Both are dashed.</p></details></div></figure></section><section class=jump-section id=intake aria-labelledby=h-intake><h2 class=section-divider id=h-intake>Intake</h2><figure class=chart-card aria-labelledby=t-intakeSource><h3 id=t-intakeSource><i class="fas fa-map-marker-alt text-stray" aria-hidden=true></i>Intake Sources <span class="chart-unit flow-unit">dogs per day</span></h3><p class=chart-summary id=intakeSourceSummary></p><ul class=chart-key aria-label=Key><li style="--key: var(--intake-chipped)">Stray, microchipped</li><li style="--key: var(--tr-intake)">Stray, no microchip</li><li style="--key: var(--text-muted)">Not a stray</li></ul><div class=canvas-container><canvas id=intakeSourceChart role=img aria-label="Intake Sources"></canvas><div class=no-data-overlay id=intakeSourceNoData>No full days in this date range yet</div></div><p class=chart-note>The newest days still rise: about one dog in five is listed a day or more after it came in.</p><div class=chart-more><details class=chart-data data-chart=intakeSource><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=intakeSource><summary>About this chart</summary><p>Where dogs come from, by intake date: strays with a microchip, strays without one, and everything else (owner surrenders and other intakes).</p><p>A dog looks like a returning dog when an earlier stay is on record, or when its animal ID is far older than the IDs issued that day, so that share is an estimate. It is the same rule as the dashboard's Returns filter. The data table splits returning dogs by whether they were found as a stray or brought back.</p></details></div></figure></section><section class=jump-section id=outcomes aria-labelledby=h-outcomes><h2 class=section-divider id=h-outcomes>Outcomes</h2><figure class=chart-card aria-labelledby=t-outcomesLine><h3 id=t-outcomesLine><i class="fas fa-paw text-accent" aria-hidden=true></i>How Dogs Leave <span class="chart-unit flow-unit">dogs per day</span></h3><p class=chart-summary id=outcomesSummary></p><div id=outcomeMix hidden><div class=mix-bar id=outcomeMixBar aria-hidden=true></div></div><div class=leave-wrap id=leaveWrap><div class=leave-panel id=leavePanel aria-hidden=true hidden><div class=leave-day-top><span id=leaveDayDate></span><span id=leaveDayTotal></span></div><div class=leave-day-nums id=leaveDayNums></div></div><div class="canvas-container leave-canvas" id=leaveCanvas><canvas id=leaveChart role=img aria-label="How Dogs Leave"></canvas><ul class=leave-heads id=leaveHeads aria-label="Dogs that left in the selected range, by outcome"><li class=leave-head style="--key: var(--tr-adopted)"><span class=leave-name>Adopted</span><span class=leave-total></span><span class=leave-share></span></li><li class=leave-head style="--key: var(--tr-rescue)"><span class=leave-name>Rescue</span><span class=leave-total></span><span class=leave-share></span></li><li class=leave-head style="--key: var(--tr-rto)"><span class=leave-name>Returned to owner</span><span class=leave-total></span><span class=leave-share></span></li><li class=leave-head style="--key: var(--tr-removed)"><span class=leave-name>Removed</span><span class=leave-total></span><span class=leave-share></span></li></ul><div class=no-data-overlay id=outcomesLineNoData>No full days in this date range yet</div></div></div><p class="chart-note leave-key" id=leaveKey hidden></p><p class=chart-note><a href=removed.html>Removed</a>: dogs that left the public list with no adoption, rescue or return on record. They may have been euthanized, died in care, or been lost. Some come back to the list. </p><div class=chart-more><details class=chart-data data-chart=outcomesLine><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=outcomesLine><summary>About this chart</summary><p>Adoptions, transfers to rescue groups, returns to owner and removals, counted on the day each happened (for removed dogs, the last day they were seen). One dog is the same height in every row, so the rows can be compared. The average covers the 7 days up to each day; on ranges over 45 days it is the weekly average of the last 4 weeks.</p><p>"Was" is the total for the same number of days just before the range. It is shown for ranges of 7 to 45 days only, because older totals run a little low.</p><p>That is because of returning dogs. A dog that comes back to the shelter is listed again under the same ID, and its earlier outcome is replaced by the new stay, so past totals can drop slightly over time. <span id=outcomesUnlisted></span></p></details></div></figure><figure class=chart-card aria-labelledby=t-dow><h3 id=t-dow><i class="fas fa-calendar-week text-accent" aria-hidden=true></i>Day-of-Week Patterns <span class=chart-unit>average dogs per day</span></h3><p class=chart-summary id=dowSummary></p><ul class=chart-key aria-label=Key><li style="--key: var(--tr-intake)">Came in</li><li style="--key: var(--text-muted)">Left</li></ul><div class="canvas-container few-bars"><canvas id=dowChart role=img aria-label="Day-of-Week Patterns"></canvas></div><p class=chart-note id=dowNote></p><div class=chart-more><details class=chart-data data-chart=dow><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=dow><summary>About this chart</summary><p>The average number of dogs that came in and that left on each weekday. A short range would show a few odd days rather than a weekly pattern, so this one always uses every full day.</p></details></div></figure></section><section class=jump-section id=stay aria-labelledby=h-stay><h2 class=section-divider id=h-stay>Length of stay</h2><figure class=chart-card aria-labelledby=t-losHistory><h3 id=t-losHistory><i class="fas fa-heartbeat text-accent" aria-hidden=true></i>Length of Stay <span class=chart-unit>median days waited so far</span></h3><p class=chart-summary id=losHistorySummary></p><div class=canvas-container><canvas id=losHistoryChart role=img aria-label="Length of Stay"></canvas><div class=no-data-overlay id=losHistoryNoData>No data available for this date range</div></div><p class=chart-note id=losHistoryZoom></p><p class=chart-note>The median is the typical dog: half had waited longer, half less.</p><div class=chart-more><details class=chart-data data-chart=losHistory><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=losHistory><summary>About this chart</summary><p>How long the dogs in the shelter on each day had been waiting. Every dog in the shelter that day counts, whatever happened to it later. The last point is today so far, so it is dashed.</p><p>The average is in the data table. It reads higher, because a few long-stay dogs pull it up.</p></details></div></figure><figure class=chart-card aria-labelledby=t-los><h3 id=t-los><i class="fas fa-clock text-accent" aria-hidden=true></i>Time to Outcome <span class=chart-unit>median days from intake to leaving</span></h3><p class=chart-summary id=losSummary></p><ul class=chart-key aria-label=Key><li class=line style="--key: var(--tr-adopted)">Adopted</li><li class=line style="--key: var(--tr-rescue)">Rescue</li><li class=line style="--key: var(--tr-rto)">Returned to owner</li><li class=line style="--key: var(--tr-removed)">Removed</li></ul><div class=canvas-container><canvas id=losChart role=img aria-label="Time to Outcome"></canvas><div class=no-data-overlay id=losNoData>No data available for this date range</div></div><p class=chart-note>Each point covers the dogs that left in the 28 days up to that date.</p><div class=chart-more><details class=chart-data data-chart=los><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=los><summary>About this chart</summary><p>The median number of days from intake to each kind of outcome, taken over every dog that left in the 28 days up to each date (hover or tap to see how many dogs that is). For removed dogs, the outcome date is the last day they were seen.</p></details></div></figure></section><div class=footer><span>Last Updated: December 24, 2026 09:57 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2160,6 +2181,7 @@ font-size: 0.85rem; color: var(--text); }
         //   trends_card_clicked       trends KPI tile, or the "waiting longest" link {card: population|intake|adopted|rescued|rto|removed|longest}
         //   trends_section_jumped     trends in-page section link               {section}
         //   trends_range_selected     trends range button or custom dates       {range, days}
+        //   trends_day_selected       day or week chosen in How Dogs Leave, once per page view {grain: day|week}
         //   trends_table_opened       trends chart "View data" opened           {chart}
         //   rescues_range_selected    rescues range button, custom dates or today tile {range: 7d|30d|90d|all|custom|today, days}
         //   rescues_section_jumped    rescues in-page section link              {section: over_time|groups|dogs}
@@ -3081,11 +3103,15 @@ font-size: 0.85rem; color: var(--text); }
     // A hairline and a label above the plot (give the chart layout.padding.top)
     // for each event in view, chart.$events first. A label that would run off the
     // right edge goes to the left of its line; one that would touch another label
-    // is left out, with its line.
+    // is left out, with its line. A chart of stacked rows sets chart.$eventRow =
+    // {axis, top} to keep the marks in one row, above that axis's value `top`.
     const chartEventsPlugin = {
         id: 'chartEvents',
         beforeDatasetsDraw(chart) {
             const { ctx, chartArea: area } = chart;
+            const row = chart.$eventRow && chart.scales[chart.$eventRow.axis];
+            const top = row ? row.getPixelForValue(chart.$eventRow.top) : area.top;
+            const bottom = row ? row.bottom : area.bottom;
             const t = chartTheme();
             const placed = [];
             ctx.save();
@@ -3103,12 +3129,12 @@ font-size: 0.85rem; color: var(--text); }
                 ctx.strokeStyle = t.muted;
                 ctx.globalAlpha = 0.6;
                 ctx.beginPath();
-                ctx.moveTo(px, area.top - chartPx(14));
-                ctx.lineTo(px, area.bottom);
+                ctx.moveTo(px, top - chartPx(14));
+                ctx.lineTo(px, bottom);
                 ctx.stroke();
                 ctx.globalAlpha = 1;
                 ctx.fillStyle = t.muted;
-                ctx.fillText(ev.label, from, area.top - 2);
+                ctx.fillText(ev.label, from, top - 2);
             });
             ctx.restore();
         }
@@ -3500,12 +3526,42 @@ font-size: 0.85rem; color: var(--text); }
         return { min: Math.max(0, lo * step), max: Math.max(hi, lo + 1) * step };
     }
 
-    // One scale from zero for several bar charts: at most three round steps.
-    function tcSharedAxis(values) {
-        const hi = Math.max(1, ...values.filter(v => v != null));
-        const pow = Math.pow(10, Math.floor(Math.log10(hi / 3)));
-        const step = Math.max(1, [1, 2, 5, 10].map(m => m * pow).find(s => s * 3 >= hi));
-        return { max: Math.ceil(hi / step) * step, step: step };
+    // The rows of the How Dogs Leave chart: one axis per outcome, stacked, with
+    // a dog the same height (px) in each. `maxes` are the rows' largest values,
+    // `heads` the height in px each row keeps free above its bars, `plotPx` the
+    // height of all rows together. An axis runs from 0 to `max`, which is the
+    // data plus the free space in dogs; `weight` is its share of the height;
+    // `mark` is the one labeled line, the largest 1, 2 or 5 x 10^n that fits.
+    function tcLanes(maxes, heads, plotPx) {
+        if (!maxes.length) return [];
+        const tops = maxes.map(m => m > 0 ? m : 1);
+        const sum = a => a.reduce((x, y) => x + y, 0);
+        const px = Math.max(1, plotPx - sum(heads)) / sum(tops);
+        return tops.map((top, i) => {
+            const pow = Math.pow(10, Math.floor(Math.log10(top)));
+            const max = top + heads[i] / px;
+            return { max: max, mark: maxes[i] >= 1 ? [5, 2, 1].map(m => m * pow).find(m => m <= top) : null, weight: max };
+        });
+    }
+
+    // The average drawn with a flow chart's bars, in the bars' own unit: the 7
+    // days up to a day, or for 7-day bars the weekly mean of the 28 days up to
+    // the bar's end. null when any of those days is missing.
+    function tcFlowAverage(labels, values, block, grain, lastDay) {
+        if (grain === 1) return tcRollingAt(labels, values, 7, block.end, lastDay);
+        if (lastDay && block.end > lastDay) return null;
+        const sum = tcBlockSum(labels, values, { start: tcAddDays(block.end, -27), end: block.end }, true);
+        return sum === null ? null : tcRound1(sum / 4);
+    }
+
+    // The equally long window just before start..end, or null when it would
+    // mislead: under a week, over TC_DAILY_MAX_DAYS (older totals shrink as dogs
+    // come back and their earlier outcome is replaced), or before the data.
+    function tcPrevSpan(start, end, first) {
+        const days = tcDayDiff(start, end) + 1;
+        if (days < 7 || days > TC_DAILY_MAX_DAYS) return null;
+        const from = tcAddDays(start, -days);
+        return from < first ? null : { start: from, end: tcAddDays(start, -1) };
     }
 
     // The counts that hold the middle 8 of every 10 recorded full days (10th
@@ -3626,6 +3682,20 @@ font-size: 0.85rem; color: var(--text); }
         if ((top[0].n + top[1].n) * 2 > total) return s + ' Most ' + part(top[0]) + ' or ' + part(top[1]) + '.';
         return s;
     }
+    // The panel for one chosen bar: counts as in tcHeadLeave, grain as in tcGrain.
+    function tcDayParts(counts, grain) {
+        const total = counts.reduce((a, b) => a + b, 0);
+        return {
+            total: total ? tcCount(total, 'dog', 'dogs') + ' left' : grain > 1 ? 'None in these 7 days' : 'None on this day',
+            pairs: ['adopted', 'to rescue', 'to owner', 'removed'].map((label, i) => [counts[i], label])
+        };
+    }
+    // The panel before a bar is chosen: the average bar. `sums` are the totals of
+    // `n` bars; days keep one decimal, weeks are whole dogs.
+    function tcAverageParts(sums, n, grain) {
+        const digits = grain > 1 ? 0 : 1;
+        return tcDayParts(sums, grain).pairs.map(([s, label]) => [(n ? s / n : 0).toFixed(digits), label]);
+    }
     // avg: average dogs leaving per weekday, index 0 = Sunday; n: how many of each weekday.
     function tcHeadWeekday(avg, n) {
         const names = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
@@ -3709,10 +3779,7 @@ font-size: 0.85rem; color: var(--text); }
         population: { canvas: 'populationChart', title: 'Shelter Population', texts: ['populationSummary', 'populationZoom'] },
         available: { canvas: 'availableChart', title: 'Available for adoption', texts: ['availableZoom'] },
         intakeSource: { canvas: 'intakeSourceChart', title: 'Intake Sources', texts: ['intakeSourceSummary'] },
-        leaveAdopted: { canvas: 'leaveAdoptedChart', title: 'Adopted dogs over time', texts: [] },
-        leaveRescue: { canvas: 'leaveRescueChart', title: 'Dogs that went to rescue over time', texts: [] },
-        leaveRto: { canvas: 'leaveRtoChart', title: 'Dogs returned to their owner over time', texts: [] },
-        leaveRemoved: { canvas: 'leaveRemovedChart', title: 'Removed dogs over time', texts: [] },
+        leave: { canvas: 'leaveChart', title: 'How Dogs Leave, one row of bars per outcome', texts: ['outcomesSummary'] },
         dow: { canvas: 'dowChart', title: 'Day-of-Week Patterns', texts: ['dowSummary'] },
         losHistory: { canvas: 'losHistoryChart', title: 'Length of Stay', texts: ['losHistorySummary', 'losHistoryZoom'] },
         los: { canvas: 'losChart', title: 'Time to Outcome', texts: ['losSummary'] }
@@ -3800,34 +3867,197 @@ font-size: 0.85rem; color: var(--text); }
         }
     }
 
-    // --- Outcome mix: one segmented bar with the shares as text ---
-    const OUTCOME_MIX = [['adopted', 'Adopted'], ['rescue', 'Rescue'], ['rto', 'Returned to owner'], ['removed', 'Removed']];
-    function renderOutcomeMix(counts) {
-        const wrap = document.getElementById('outcomeMix');
-        const mixBar = document.getElementById('outcomeMixBar');
-        const legend = document.getElementById('outcomeMixLegend');
+    // --- How dogs leave: the split bar, the row headings and the chart's rows ---
+    const LEAVE_ROWS = [
+        { key: 'adopted', axis: 'yAdopted', label: 'Adopted', color: C.adopted },
+        { key: 'rescue', axis: 'yRescue', label: 'Rescue', color: C.rescue },
+        { key: 'rto', axis: 'yRto', label: 'Returned to owner', color: C.rto },
+        { key: 'removed', axis: 'yRemoved', label: 'Removed', color: C.removed }
+    ];
+    const LEAVE_DATES_PX = chartPx(24);      // the date axis, fixed so the rows' height is known before layout
+    const LEAVE_EVENT_ROW = 1;               // Rescue: Giving Tuesday is a day for rescue groups
+
+    // counts: per outcome; was: the same for the window before, or null.
+    function renderOutcomeMix(counts, was) {
         const total = counts.reduce((a, b) => a + b, 0);
-        wrap.hidden = total === 0;
+        const mixBar = document.getElementById('outcomeMixBar');
+        document.getElementById('outcomeMix').hidden = total === 0;
         mixBar.replaceChildren();
-        legend.replaceChildren();
-        if (total === 0) return;
-        OUTCOME_MIX.forEach(([key, label], i) => {
+        const heads = document.getElementById('leaveHeads');
+        heads.classList.toggle('no-was', !was);
+        LEAVE_ROWS.forEach((row, i) => {
             if (counts[i] > 0) {
                 const seg = document.createElement('span');
-                seg.className = 'mix-seg ' + key;
+                seg.className = 'mix-seg ' + row.key;
                 seg.style.flex = counts[i] + ' 1 0';
                 mixBar.appendChild(seg);
             }
-            const li = document.createElement('li');
-            li.className = 'mix-key ' + key;
-            li.append(label + ' ' + tcPct(counts[i], total) + ' ');
-            const n = document.createElement('span');
-            n.className = 'mix-n';
-            n.textContent = '(' + counts[i].toLocaleString() + ')';
-            li.appendChild(n);
-            legend.appendChild(li);
+            const head = heads.children[i];
+            head.querySelector('.leave-total').textContent = counts[i].toLocaleString();
+            head.querySelector('.leave-share').textContent = (total ? tcPct(counts[i], total) : '0%') + (was ? ' · was ' + was[i].toLocaleString() : '');
         });
     }
+
+    // Sets the row axes from the headings as they are laid out now. Runs before
+    // every layout: after new data (updateCharts) and on a resize.
+    function fitLeaveRows(chart, height) {
+        const maxes = chart.$maxes || [];
+        const items = document.getElementById('leaveHeads').children;
+        const event = (chart.$blocks || []).length > 0 && CHART_EVENTS.some(ev => chart.$blocks.some(b => b.start <= ev.date && ev.date <= b.end));
+        const heads = maxes.map((_, i) => items[i].offsetHeight + (event && i === LEAVE_EVENT_ROW ? chartPx(15) : 0));
+        chart.$lanes = tcLanes(maxes, heads, height - LEAVE_DATES_PX);
+        chart.$lanes.forEach((lane, i) => Object.assign(chart.options.scales[LEAVE_ROWS[i].axis], { max: lane.max, stackWeight: lane.weight }));
+        chart.$eventRow = maxes.length ? { axis: LEAVE_ROWS[LEAVE_EVENT_ROW].axis, top: maxes[LEAVE_EVENT_ROW] || 1 } : null;
+    }
+
+    // --- Choosing a day: chart.$pin (clicked) or chart.$hover (mouse) is a bar's index ---
+    let leaveTracked = false;
+    function leaveDayAt(chart, x) {
+        const area = chart.chartArea, n = (chart.$blocks || []).length;
+        return n ? Math.max(0, Math.min(n - 1, Math.floor((x - area.left) / (area.right - area.left) * n))) : null;
+    }
+    function renderLeavePanel(chart) {
+        const n = (chart.$blocks || []).length;
+        if (!n) return;
+        // A range of one bar has nothing to average: it shows that bar.
+        const i = chart.$pin != null ? chart.$pin : chart.$hover != null ? chart.$hover : n === 1 ? 0 : null;
+        const block = i == null ? null : chart.$blocks[i];
+        const weekly = chart.$grain > 1;
+        const panel = document.getElementById('leavePanel');
+        panel.classList.toggle('has-day', !!block);
+        panel.classList.toggle('is-pinned', chart.$pin != null);
+        if (!block) {
+            setText('leaveDayDate', weekly ? 'Average week' : 'Average day');
+            setText('leaveDayTotal', 'Tap any ' + (weekly ? 'week' : 'day'));
+            renderLeaveNumbers(tcAverageParts(chart.$rows.map(r => r.reduce((a, b) => a + b, 0)), n, chart.$grain));
+            return;
+        }
+        const parts = tcDayParts(chart.$rows.map(r => r[i]), chart.$grain);
+        setText('leaveDayDate', weekly ? fmtSpanShort(block.start, block.end) : formatSiteDate(block.start, { weekday: 'short', month: 'short', day: 'numeric' }));
+        setText('leaveDayTotal', parts.total);
+        renderLeaveNumbers(parts.pairs);
+    }
+    function renderLeaveNumbers(pairs) {
+        document.getElementById('leaveDayNums').replaceChildren(...pairs.map(([n, label], i) => {
+            const cell = document.createElement('div'), num = document.createElement('b'), name = document.createElement('span');
+            cell.className = 'leave-cell';
+            cell.style.setProperty('--key', 'var(--tr-' + LEAVE_ROWS[i].key + ')');
+            num.textContent = n.toLocaleString();
+            name.textContent = label;
+            cell.append(num, name);
+            return cell;
+        }));
+    }
+    // A bar's fill: its full color at the top, easing off toward the foot of a
+    // tall bar. A bar of a dog or two stays solid, so it never turns pale.
+    function leaveFill(row) {
+        return c => {
+            const color = getComputedStyle(document.body).getPropertyValue('--tr-' + row.key).trim() || row.color;
+            const y = c.chart.scales[row.axis];
+            if (!y || !c.raw) return color;
+            const top = y.getPixelForValue(c.raw), foot = y.getPixelForValue(0);
+            if (!(foot - top > 1)) return color;
+            const fill = c.chart.ctx.createLinearGradient(0, top, 0, foot);
+            // Mixed with the card's color, not see-through: the lines behind must not show.
+            const mix = 0.35 * Math.min(1, (foot - top) / chartPx(70)), card = chartTheme().surface;
+            const part = (hex, k) => parseInt(hex.slice(1 + k * 2, 3 + k * 2), 16);
+            fill.addColorStop(0, color);
+            fill.addColorStop(1, 'rgb(' + [0, 1, 2].map(k => Math.round(part(color, k) * (1 - mix) + part(card, k) * mix)).join(', ') + ')');
+            return fill;
+        };
+    }
+    function pinLeaveDay(chart, i) {
+        chart.$pin = i;
+        chart.$hover = null;
+        if (i != null) {
+            // Under the site header, and under the range bar where that is sticky too.
+            const controls = document.querySelector('.controls-bar');
+            const sticky = getComputedStyle(controls).position === 'sticky';
+            document.getElementById('leavePanel').style.setProperty('--leave-top', (64 + (sticky ? controls.offsetHeight + 4 : 0)) + 'px');
+        }
+        renderLeavePanel(chart);
+    }
+
+    const leavePlugin = {
+        id: 'leaveRows',
+        afterLayout(chart) {
+            const heads = document.getElementById('leaveHeads');
+            const on = (chart.$lanes || []).length > 0;
+            if (on) LEAVE_ROWS.forEach((row, i) => { heads.children[i].style.top = chart.scales[row.axis].top + 'px'; });
+            heads.classList.toggle('is-placed', on);
+        },
+        // Touch events are not in the chart's `events`, so a scroll that starts
+        // here chooses nothing; a tap still arrives as a click.
+        afterEvent(chart, args) {
+            if (args.replay || !(chart.$blocks || []).length) return;   // Chart.js replays the last event after an update
+            const e = args.event;
+            const at = args.inChartArea && e.type !== 'mouseout' ? leaveDayAt(chart, e.x) : null;
+            if (e.type === 'click') {
+                pinLeaveDay(chart, at === chart.$pin ? null : at);
+                if (chart.$pin != null && !leaveTracked) {
+                    leaveTracked = true;
+                    track('trends_day_selected', { grain: chart.$blocks[at].start === chart.$blocks[at].end ? 'day' : 'week' });
+                }
+            } else {
+                if (chart.$pin != null || chart.$hover === at) return;
+                chart.$hover = at;
+                renderLeavePanel(chart);
+            }
+            args.changed = true;
+        },
+        beforeDatasetsDraw(chart) {
+            if (chart.$hover == null || chart.$pin != null) return;
+            const { ctx, chartArea: area } = chart;
+            const w = (area.right - area.left) / chart.$blocks.length;
+            ctx.save();
+            ctx.globalAlpha = 0.18;
+            ctx.fillStyle = chartTheme().muted;
+            ctx.fillRect(area.left + w * chart.$hover, area.top, w, area.bottom - area.top);
+            ctx.restore();
+        },
+        afterDatasetsDraw(chart) {
+            if (chart.$pin == null) return;
+            const { ctx, chartArea: area } = chart;
+            const w = (area.right - area.left) / chart.$blocks.length, from = area.left + w * chart.$pin;
+            ctx.save();
+            ctx.globalAlpha = 0.55;
+            ctx.fillStyle = chartTheme().surface;
+            ctx.fillRect(area.left, area.top, from - area.left, area.bottom - area.top);
+            ctx.fillRect(from + w, area.top, area.right - from - w, area.bottom - area.top);
+            ctx.restore();
+        }
+    };
+    const leaveOptions = () => chartBaseOptions(o => {
+        delete o.scales.y;   // the rows bring their own
+        o.layout = { padding: 0, autoPadding: false };   // the bars start where the headings do
+        // Each date starts at its bar's left edge; one that would run off the chart is left out.
+        const barStart = s => -Math.min(s.width / Math.max(1, (s.chart.$blocks || []).length), CHART_BAR.maxBarThickness * 1.15) / 2;
+        Object.assign(o.scales.x.ticks, { align: 'start', labelOffset: c => barStart(c.scale) });
+        o.scales.x.afterAutoSkip = s => {
+            s.ctx.save();
+            s.ctx.font = chartFont(12);
+            s.ticks = s.ticks.filter(t => (t.value + 0.5) / s.chart.$blocks.length * s.width + barStart(s) + s.ctx.measureText(t.label).width <= s.chart.width);
+            s.ctx.restore();
+        };
+        o.events = ['mousemove', 'mouseout', 'click'];
+        o.hover = { mode: null };   // no Chart.js hover colors: leavePlugin draws the choice
+        o.plugins.tooltip.enabled = false;
+        o.scales.x.afterFit = s => { s.height = LEAVE_DATES_PX; };
+        LEAVE_ROWS.forEach((row, i) => {
+            o.scales[row.axis] = {
+                type: 'linear', position: 'right', stack: 'leave', stackWeight: 1, weight: i, min: 0, max: 1,
+                border: { display: false, dash: ctx => ctx.tick && ctx.tick.value === 0 ? [] : [2, 4] },
+                // applyChartTheme() recolors x, y and y1 only, so these read the theme as they draw.
+                grid: { drawTicks: false, color: ctx => ctx.tick && ctx.tick.value === 0 ? chartTheme().muted + '99' : chartTheme().muted + '66' },
+                ticks: { autoSkip: false, padding: 6, color: () => chartTheme().muted, callback: v => v === 0 ? '' : v.toLocaleString() },
+                afterBuildTicks: s => {
+                    const lane = (s.chart.$lanes || [])[i];
+                    s.ticks = [{ value: 0 }].concat(lane && lane.mark ? [{ value: lane.mark }] : []);
+                },
+                afterFit: s => { s.paddingTop = s.paddingBottom = 0; }   // no room for half a label: the rows fill the height
+            };
+        });
+    });
 
     // --- Population chart: the usual range as a band behind the lines ---
     const usualRangePlugin = {
@@ -3895,9 +4125,15 @@ font-size: 0.85rem; color: var(--text); }
         make('intakeSource', 'bar', flowOptions(o => {
             o.plugins.tooltip.callbacks.footer = items => 'Total: ' + items.reduce((s, it) => s + (it.parsed.y || 0), 0);
         }));
-        ['leaveAdopted', 'leaveRescue', 'leaveRto', 'leaveRemoved'].forEach(key => make(key, 'bar', flowOptions(o => {
-            o.layout.padding.top = CHART_LABEL_ROOM;
-        }), key === 'leaveRescue' ? [chartEventsPlugin] : []));
+        const leave = leaveOptions();
+        leave.onResize = (chart, size) => fitLeaveRows(chart, size.height);
+        make('leave', 'bar', leave, [leavePlugin, chartEventsPlugin]);
+        // A tap anywhere outside the panel and the chart lets go of the chosen day.
+        document.addEventListener('click', e => {
+            if (charts.leave.$pin == null || document.getElementById('leaveWrap').contains(e.target)) return;
+            pinLeaveDay(charts.leave, null);
+            charts.leave.draw();
+        });
 
         make('losHistory', 'line', lineOptions('days', zoomed(lh.median, 2, 2)), [endLabelsPlugin]);
         make('los', 'line', lineOptions('days', o => {
@@ -4063,28 +4299,53 @@ font-size: 0.85rem; color: var(--text); }
             setText('intakeSourceSummary', tcHeadIntake(stray + total(src.labels, src.surrender), stray, hasReturns ? total(rg.labels, rg.count) : 0));
         }
 
-        // --- How dogs leave (flow): four panels on one scale ---
+        // --- How dogs leave (flow): one chart, a row per outcome ---
         const od = RAW_DATA.outcomes_daily;
         const rm = RAW_DATA.removed || { labels: [], count: [] };
         const hasOut = !!(od && od.labels.length);
-        toggleNoData('outcomesLineNoData', hasOut && blocks.length > 0);
+        const hasLeave = hasOut && blocks.length > 0;
+        toggleNoData('outcomesLineNoData', hasLeave);
+        document.getElementById('leavePanel').hidden = !hasLeave;
+        document.getElementById('leaveCanvas').classList.toggle('is-empty', !hasLeave);
+        document.getElementById('leaveCanvas').classList.toggle('few-bars', blocks.length <= 7);
         if (hasOut) {
-            const ds = key => od.datasets[key] || od.labels.map(() => 0);
-            const panels = [
-                ['leaveAdopted', 'Adopted', od.labels, ds('Adopted'), C.adopted],
-                ['leaveRescue', 'Rescue', od.labels, ds('Transferred'), C.rescue],
-                ['leaveRto', 'Returned to owner', od.labels, ds('RTO'), C.rto],
-                ['leaveRemoved', 'Removed', rm.labels, rm.count, C.removed]
-            ].map(([key, label, labels, values, color]) => ({ key: key, label: label, color: color, data: blockSeries(labels, values), sum: total(labels, values) }));
-            const axis = tcSharedAxis(panels.flatMap(p => p.data));
-            panels.forEach(p => {
-                setFlow(p.key, [bar(p.label, p.data, p.color)]);
-                charts[p.key].options.scales.y.max = axis.max;
-                charts[p.key].options.scales.y.ticks.stepSize = axis.step;
+            const chart = charts.leave, grain = tcGrain(range.days);
+            const series = ['Adopted', 'Transferred', 'RTO'].map(key => [od.labels, od.datasets[key] || od.labels.map(() => 0)])
+                .concat([[rm.labels, rm.count]]);
+            const rows = LEAVE_ROWS.map((row, i) => {
+                const [labels, values] = series[i];
+                return { ...row, labels: labels, values: values, data: blockSeries(labels, values), sum: total(labels, values),
+                    avg: blocks.map(b => tcFlowAverage(labels, values, b, grain, lastComplete)) };
             });
-            TABLES.outcomesLine = { caption: 'How Dogs Leave', rowHead: flowHead, rows: flowRows, columns: panels.map(p => ({ label: p.label, cells: p.data })) };
-            renderOutcomeMix(panels.map(p => p.sum));
-            setText('outcomesSummary', tcHeadLeave(panels.map(p => p.sum)));
+            const prev = hasLeave ? tcPrevSpan(range.start, range.flowEnd, FIRST_DAY) : null;
+            renderOutcomeMix(rows.map(r => r.sum), prev && rows.map(r => tcSumRange(r.labels, r.values, prev.start, prev.end)));
+
+            const avgLine = (r, extra) => ({ type: 'line', label: r.label + ', average', data: r.avg, yAxisID: r.axis, spanGaps: false, fill: false,
+                cubicInterpolationMode: 'monotone', pointRadius: 0, pointHitRadius: 0, borderCapStyle: 'round', borderJoinStyle: 'round', ...extra });
+            // The average ends in a dot, ringed in the card's color.
+            const lastDot = c => c.dataIndex > 0 && c.dataIndex === c.dataset.data.length - 1 ? 3.5 : 0;
+            setFlow('leave', rows.flatMap(r => [
+                { ...bar(r.label, r.data, leaveFill(r)), yAxisID: r.axis, grouped: false, order: 2, borderRadius: { topLeft: 3, topRight: 3, bottomLeft: 0, bottomRight: 0 } },
+                avgLine(r, { borderColor: C.ink, borderWidth: 1.75, order: 0, clip: false, pointRadius: lastDot, pointHoverRadius: lastDot,
+                    pointBackgroundColor: () => chartTheme().text, pointBorderColor: () => chartTheme().surface, pointBorderWidth: 1.5 })
+            ]));
+            chart.$rows = rows.map(r => r.data);
+            // An average can pass the tallest bar: its window reaches back before the range.
+            chart.$maxes = hasLeave ? rows.map(r => Math.max(0, ...r.data, ...r.avg.filter(v => v != null))) : [];
+            chart.$grain = grain;
+            pinLeaveDay(chart, null);
+            fitLeaveRows(chart, document.getElementById('leaveCanvas').clientHeight);
+
+            // One bar has no line to explain.
+            const hasLine = blocks.length > 1 && rows.some(r => r.avg.filter(v => v != null).length > 1);
+            document.getElementById('leaveKey').hidden = !hasLine;
+            setText('leaveKey', (weekly ? '4-week' : '7-day') + ' average.'
+                + (prev ? ' "Was" is the ' + range.days + ' days before, ' + fmtSpanShort(prev.start, prev.end) + '.' : '')
+                + (hasLeave && flowStart !== range.start ? ' Bars cover ' + fmtSpanShort(flowStart, range.flowEnd) + ' (' + blocks.length * 7 + ' days).' : ''));
+            const all = blocks.map((_, i) => rows.reduce((s, r) => s + r.data[i], 0));
+            TABLES.outcomesLine = { caption: 'How Dogs Leave', rowHead: flowHead, rows: flowRows,
+                columns: rows.map(r => ({ label: r.label, cells: r.data })).concat([{ label: 'All', cells: all }]) };
+            setText('outcomesSummary', tcHeadLeave(rows.map(r => r.sum)));
             const unlisted = total(RAW_DATA.weekly.labels, RAW_DATA.weekly.outcomes_unlisted || []);
             setText('outcomesUnlisted', !unlisted ? '' : plural(unlisted, 'dog that left in this range was', 'dogs that left in this range were')
                 + ' first seen with the outcome already posted, so no intake was recorded for ' + (unlisted === 1 ? 'it.' : 'them.'));
