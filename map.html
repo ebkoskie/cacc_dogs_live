@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang=en><head><link rel=preconnect href=https://basemaps.cartocdn.com><link rel=preconnect href=https://cdn.jsdelivr.net><link rel=preconnect href=https://cdnjs.cloudflare.com><link rel=preconnect href=https://cdnjs.cloudflare.com crossorigin><meta http-equiv=content-type content="text/html; charset=UTF-8"><script src=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js></script><script src=https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js></script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css><meta name=viewport content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><style>
-                #map_873aac7ee872cd3ede6498b0e9043086 {
+                #map_6c63aa952b3370d01d78d57f4fbf4c17 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -893,6 +893,13 @@
         text-transform: uppercase;
     }
     
+    /* On a narrow phone a long title ("Walk Sheet Upload") wraps; on one line it
+       pushed the menu button off the screen. */
+    @media (max-width: 400px) {
+        .brand-section { min-width: 0; }
+        .brand-title { white-space: normal; }
+    }
+
     body.light-mode .brand-chicago {
         color: #000000;
     }
@@ -904,13 +911,25 @@
     /* Desktop Navigation */
     .nav-links { display: flex; gap: 8px; align-items: center; }
     .nav-link {
+        position: relative;
         color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem;
         padding: 6px 12px; border-radius: 6px; transition: all 0.2s; white-space: nowrap;
     }
     .nav-link:hover { color: var(--text); background: var(--nav-item-hover); }
-    .nav-link.active { color: var(--accent); background: var(--nav-item-hover); font-weight: 600; }
+    .nav-link.active { color: var(--text); font-weight: 600; }
+    /* The bar on the header's bottom edge: flag blue under the current page, gray on
+       hover. The link is centered in the header, so half the height difference below it
+       is the edge, whatever the link's height. */
+    .nav-link::after {
+        content: ""; position: absolute; left: 12px; right: 12px; height: 3px;
+        bottom: calc((100% - var(--header-height)) / 2);
+        border-radius: 3px 3px 0 0; background: var(--text-muted); transform: scaleX(0);
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-link.active::after { background: var(--accent); transform: scaleX(1); }
+    .nav-link:focus-visible, .mobile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .actions { display: flex; align-items: center; gap: 10px; }
+    .actions { display: flex; flex: none; align-items: center; gap: 10px; }
     .theme-toggle, .mobile-menu-btn { 
         background: transparent; border: 1px solid var(--border); color: var(--text-muted); 
         width: 44px; height: 44px; border-radius: 50%; /* 44px: minimum touch target */
@@ -919,6 +938,7 @@
     }
     .theme-toggle:hover, .mobile-menu-btn:hover { color: var(--text); border-color: var(--text-muted); }
     .mobile-menu-btn { display: none; border-radius: 6px; }
+    .mobile-menu-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--nav-item-hover); }
 
     /* The "bone burger" (MENU_BONE_ICON, below). px only, so it
        is the same size on every page. The bone wags once per page view until the
@@ -961,20 +981,107 @@
     .mobile-link.pwa-install-drawer .pwa-install-icon { flex: none; display: block; }
     .pwa-standalone .mobile-link.pwa-install-drawer { display: none; }
 
-    /* Mobile Drawer */
+    /* Mobile drawer: a floating card of page tiles, volunteer rows and a few small links.
+       px and border-box throughout, because map.html has no base.html styles. The header's
+       backdrop-filter makes the header (not the screen) the frame for fixed children, hence
+       the explicit viewport heights. The card scrolls when the window is shorter than it. */
+    .mobile-nav-drawer, .mobile-nav-drawer * { box-sizing: border-box; }
     .mobile-nav-drawer {
-        display: none; position: fixed; top: var(--header-height); left: 0; right: 0; z-index: 9998;
-        background: var(--bg); border-bottom: 1px solid var(--border);
-        padding: 15px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        display: none; position: fixed; top: calc(var(--header-height) + 8px); left: 8px; right: 8px; z-index: 2;
+        max-width: 640px; margin-left: auto; padding: 12px;
+        max-height: calc(100vh - var(--header-height) - 16px);
+        max-height: calc(100dvh - var(--header-height) - 16px);
+        overflow-y: auto; overscroll-behavior: contain;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.45); line-height: 20px;
     }
-    .mobile-nav-drawer.open { display: flex; flex-direction: column; gap: 10px; }
-    
+    .mobile-nav-drawer.open { display: block; }
+    /* The dimmed page behind it; a tap closes the menu. */
+    .menu-scrim {
+        display: none; position: fixed; top: var(--header-height); left: 0; right: 0; z-index: 1;
+        height: 100vh; height: 100dvh; background: rgba(0,0,0,0.5); touch-action: none;
+    }
+    .mobile-nav-drawer.open + .menu-scrim { display: block; }
+    /* Above map.html's fixed footer (9999, later in the page) while open. */
+    .site-header:has(.mobile-nav-drawer.open) { z-index: 10000; }
+
     .mobile-link {
-        padding: 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600;
+        padding: 0 8px; min-height: 44px; border-radius: 10px; color: var(--text); text-decoration: none;
+        font-size: 15px; line-height: 20px; font-weight: 600;
         border: 1px solid transparent; display: flex; align-items: center; gap: 10px;
     }
-    .mobile-link:hover { background: var(--row); }
-    .mobile-link.active { background: var(--nav-item-hover); border-color: var(--border); color: var(--accent); }
+    .mobile-link i { width: 20px; flex: none; text-align: center; }
+    .mobile-link:hover { background: var(--row-hover); }
+    .mobile-link.active { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+
+    /* Page tiles: each page's own color (--tile, a theme variable) as a tint, like the
+       dashboard's TODAY tiles; the page you are on is solid flag blue. */
+    .menu-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .mobile-link.menu-tile {
+        --tile: var(--accent); --tint: 20%;
+        grid-column: span 2; min-width: 0; min-height: 80px; padding: 10px 6px; border-radius: 14px;
+        flex-direction: column; justify-content: center; gap: 6px;
+        background: color-mix(in srgb, var(--tile) var(--tint), transparent);
+    }
+    body.light-mode .mobile-link.menu-tile { --tint: 13%; }
+    .mobile-link.menu-tile-lg { grid-column: span 3; min-height: 108px; padding: 12px; align-items: flex-start; justify-content: space-between; }
+    .menu-tile[href="trends.html"] { --tile: var(--success-text); }
+    .menu-tile[href="map.html"] { --tile: var(--warning-text); }
+    .menu-tile[href="rescues.html"] { --tile: var(--danger-text); }
+    .menu-tile[href="breeds.html"] { --tile: var(--stray-text); }
+    .menu-tile i { width: auto; font-size: 24px; line-height: 28px; color: var(--tile); }
+    .menu-tile-lg i { font-size: 30px; line-height: 34px; }
+    .menu-name, .menu-head {
+        font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .menu-name { display: block; font-size: 19px; line-height: 20px; }
+    .menu-tile-lg .menu-name { font-size: 26px; line-height: 26px; }
+    .menu-sub { display: block; margin-top: 3px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text); white-space: nowrap; }
+    .mobile-link.menu-tile:hover { background: color-mix(in srgb, var(--tile) calc(var(--tint) + 5%), transparent); }
+    .mobile-link.menu-tile.active { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+    .menu-tile.active i, .menu-tile.active .menu-sub { color: var(--on-accent); }
+
+    .menu-head { margin: 16px 0 4px; padding: 0 8px; font-size: 18px; line-height: 22px; color: var(--text); }
+    .menu-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 2px 8px; }
+    .menu-rows .mobile-link > i:first-child {
+        width: 32px; height: 32px; border-radius: 9px; font-size: 15px; line-height: 32px;
+        color: var(--info-text); background: var(--info-bg);
+    }
+    .menu-rows .menu-chevron { width: auto; margin-left: auto; font-size: 12px; color: var(--text-muted); }
+
+    /* The Chicago flag: blue stripes and four red stars. */
+    .menu-flag { display: flex; align-items: center; gap: 10px; margin: 12px 8px 6px; }
+    .menu-flag::before, .menu-flag::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--cds-flag-blue); }
+    .menu-flag svg { display: block; flex: none; }
+
+    .menu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 4px; }
+    /* No display on these links: it would override the rules above that hide Install and Reload. */
+    .menu-foot .mobile-link { width: auto; gap: 8px; font-size: 14px; color: var(--text-muted); }
+    .menu-foot .mobile-link:hover { color: var(--text); }
+    .menu-foot .mobile-link.active { color: var(--info-text); }
+
+    @media (max-width: 374px) {
+        .menu-sub { display: none; }
+        .menu-tile-lg .menu-name { font-size: 23px; }
+    }
+    /* All five in a row once the large tiles fit their second line. */
+    @media (min-width: 640px) {
+        .menu-tiles { grid-template-columns: 2fr 2fr 1fr 1fr 1fr; }
+        .mobile-link.menu-tile, .mobile-link.menu-tile-lg { grid-column: auto; min-height: 108px; }
+    }
+    @keyframes menuDrop { from { opacity: 0; transform: translateY(-10px); } }
+    @keyframes menuFade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+        .nav-link::after { transition: transform 0.2s ease-out; }
+        .mobile-nav-drawer.open { animation: menuDrop 0.16s ease-out; }
+        .mobile-nav-drawer.open + .menu-scrim { animation: menuFade 0.16s ease-out; }
+        .mobile-nav-drawer.open .menu-tile { animation: menuDrop 0.16s ease-out backwards; }
+        .mobile-nav-drawer.open .menu-tile:nth-child(2) { animation-delay: 0.02s; }
+        .mobile-nav-drawer.open .menu-tile:nth-child(n+3) { animation-delay: 0.04s; }
+        .menu-tile { transition: transform 0.12s, background-color 0.2s; }
+        .menu-tile:active { transform: scale(0.97); }
+    }
 
     /* 1050px: the desktop row must fit the brand, six nav links (one of them
        "Walk Sheet Upload", kept on one line by .nav-link's nowrap) and the
@@ -988,7 +1095,7 @@
         .mobile-menu-btn { display: flex; }
         .pwa-standalone .theme-toggle.pwa-reload { display: none; }
     }
-</style><header class=site-header><div class=header-content><div class=brand-section><h1><a href=./ class=brand-link><i class="fas fa-paw brand-blue-paw"></i><svg class=chistar-svg viewbox="0 0 120 120" xmlns=http://www.w3.org/2000/svg><path fill=#E4002B d="M60 0 L71 41 L112 30 L82 60 L112 90 L71 79 L60 120 L49 79 L8 90 L38 60 L8 30 L49 41 Z"/></svg><span class=brand-chicago>CHI</span><span class=brand-divider>|</span><span class=brand-title> CACC Map </span></a></h1></div><nav class=nav-links><a href=./ class="nav-link ">Dashboard</a><a href=map.html class="nav-link active">Map</a><a href=trends.html class="nav-link ">Trends</a><a href=rescues.html class="nav-link ">Rescues</a><a href=breeds.html class="nav-link ">Breeds</a><a href=upload.html class="nav-link ">Walk Sheet Upload</a></nav><div class=actions><button type=button class="theme-toggle pwa-reload" onclick="pwaReload('manual')" title=Reload aria-label="Reload this page"><i class="fas fa-rotate-right" aria-hidden=true></i></button><button type=button class=theme-toggle onclick=toggleTheme() title="Toggle Dark/Light Mode" aria-label="Toggle dark or light mode"><i class="fas fa-moon" aria-hidden=true></i></button><button type=button class=mobile-menu-btn id=mobileMenuBtn onclick=toggleMobileMenu() aria-label=Menu aria-expanded=false aria-controls=mobileDrawer></button></div></div><div class=mobile-nav-drawer id=mobileDrawer><a href=./ class="mobile-link "><i class="fas fa-th-large" style=width:20px></i> Dashboard</a><a href=trends.html class="mobile-link "><i class="fas fa-chart-line" style=width:20px></i> Trends</a><a href=map.html class="mobile-link active"><i class="fas fa-map-marked-alt" style=width:20px></i> Map</a><a href=rescues.html class="mobile-link "><i class="fas fa-ambulance" style=width:20px></i> Rescues</a><a href=breeds.html class="mobile-link "><i class="fas fa-paw" style=width:20px></i> Breeds</a><a href=upload.html class="mobile-link "><i class="fas fa-camera" style=width:20px aria-hidden=true></i> Walk Sheet Upload</a><a href=notes.html class="mobile-link "><i class="fas fa-clipboard-list" style=width:20px aria-hidden=true></i> Log a visit</a><a href=feedback.html class="mobile-link "><i class="fas fa-comment-dots" style=width:20px aria-hidden=true></i> Feedback</a><button type=button class="mobile-link pwa-install-drawer" onclick="toggleMobileMenu(false); pwaOpenInstall('drawer')"><svg class=pwa-install-icon viewbox="0 0 16 16" width=20 height=16 aria-hidden=true focusable=false><rect x=4 y=1.5 width=8 height=13 rx=1.5 fill=none stroke=currentColor stroke-width=1.3 /><path fill=none stroke=currentColor stroke-width=1.3 stroke-linecap=round stroke-linejoin=round d="M8 4.5v5M6 7.75 8 9.75l2-2"/></svg> Install app</button><button type=button class="mobile-link pwa-reload-link" onclick="pwaReload('manual')"><i class="fas fa-rotate-right" style=width:20px aria-hidden=true></i> Reload</button></div></header><script>
+</style><header class=site-header><div class=header-content><div class=brand-section><h1><a href=./ class=brand-link><i class="fas fa-paw brand-blue-paw"></i><svg class=chistar-svg viewbox="0 0 120 120" xmlns=http://www.w3.org/2000/svg><path fill=#E4002B d="M60 0 L71 41 L112 30 L82 60 L112 90 L71 79 L60 120 L49 79 L8 90 L38 60 L8 30 L49 41 Z"/></svg><span class=brand-chicago>CHI</span><span class=brand-divider>|</span><span class=brand-title> CACC Map </span></a></h1></div><nav class=nav-links><a href=./ class="nav-link ">Dashboard</a><a href=map.html class="nav-link active" aria-current=page>Map</a><a href=trends.html class="nav-link ">Trends</a><a href=rescues.html class="nav-link ">Rescues</a><a href=breeds.html class="nav-link ">Breeds</a><a href=upload.html class="nav-link ">Walk Sheet Upload</a></nav><div class=actions><button type=button class="theme-toggle pwa-reload" onclick="pwaReload('manual')" title=Reload aria-label="Reload this page"><i class="fas fa-rotate-right" aria-hidden=true></i></button><button type=button class=theme-toggle onclick=toggleTheme() title="Toggle Dark/Light Mode" aria-label="Toggle dark or light mode"><i class="fas fa-moon" aria-hidden=true></i></button><button type=button class=mobile-menu-btn id=mobileMenuBtn onclick=toggleMobileMenu() aria-label=Menu aria-expanded=false aria-controls=mobileDrawer></button></div></div><div class=mobile-nav-drawer id=mobileDrawer><nav aria-label=Menu><section class=menu-tiles><a href=./ class="mobile-link menu-tile menu-tile-lg "><i class="fas fa-th-large" aria-hidden=true></i><span><span class=menu-name>Dashboard</span> <span class=menu-sub>Dogs at the shelter now</span></span></a><a href=trends.html class="mobile-link menu-tile menu-tile-lg "><i class="fas fa-chart-line" aria-hidden=true></i><span><span class=menu-name>Trends</span> <span class=menu-sub>Arrivals and outcomes</span></span></a><a href=map.html class="mobile-link menu-tile active" aria-current=page><i class="fas fa-map-marked-alt" aria-hidden=true></i><span class=menu-name>Map</span></a><a href=rescues.html class="mobile-link menu-tile "><i class="fas fa-ambulance" aria-hidden=true></i><span class=menu-name>Rescues</span></a><a href=breeds.html class="mobile-link menu-tile "><i class="fas fa-paw" aria-hidden=true></i><span class=menu-name>Breeds</span></a></section><p class=menu-head>For volunteers</p><section class=menu-rows><a href=upload.html class="mobile-link "><i class="fas fa-camera" aria-hidden=true></i> Walk Sheet Upload <i class="fas fa-chevron-right menu-chevron" aria-hidden=true></i></a><a href=notes.html class="mobile-link "><i class="fas fa-clipboard-list" aria-hidden=true></i> Log a visit <i class="fas fa-chevron-right menu-chevron" aria-hidden=true></i></a></section><p class=menu-flag aria-hidden=true><svg viewbox="0 0 570 120" width=67 height=14 focusable=false><g fill=#E4002B><path id=menuFlagStar d="M60 0 L71 41 L112 30 L82 60 L112 90 L71 79 L60 120 L49 79 L8 90 L38 60 L8 30 L49 41 Z"/><use href=#menuFlagStar x=150 /><use href=#menuFlagStar x=300 /><use href=#menuFlagStar x=450 /></g></svg></p><section class=menu-foot><a href=feedback.html class="mobile-link "><i class="fas fa-comment-dots" aria-hidden=true></i> Feedback</a><button type=button class="mobile-link pwa-install-drawer" onclick="toggleMobileMenu(false); pwaOpenInstall('drawer')"><svg class=pwa-install-icon viewbox="0 0 16 16" width=20 height=16 aria-hidden=true focusable=false><rect x=4 y=1.5 width=8 height=13 rx=1.5 fill=none stroke=currentColor stroke-width=1.3 /><path fill=none stroke=currentColor stroke-width=1.3 stroke-linecap=round stroke-linejoin=round d="M8 4.5v5M6 7.75 8 9.75l2-2"/></svg> Install app</button><button type=button class="mobile-link pwa-reload-link" onclick="pwaReload('manual')"><i class="fas fa-rotate-right" aria-hidden=true></i> Reload</button></section></nav></div><div class=menu-scrim onclick=toggleMobileMenu()></div></header><script>
     // Keeps <meta name="theme-color"> (partials/pwa.html) in step with the
     // theme, so Android's status bar follows the visitor's choice. Reads --bg
     // from body, where body.light-mode sets the light value.
@@ -1071,6 +1178,13 @@
         }
         return open;
     }
+    // The menu must not stay open without its button (the window grew past the
+    // breakpoint), nor come back open when Back restores the page it was left on.
+    (function () {
+        const narrow = window.matchMedia('(max-width: 1050px)'); // the CSS breakpoint above
+        if (narrow.addEventListener) narrow.addEventListener('change', function (e) { if (!e.matches) toggleMobileMenu(false); });
+        window.addEventListener('pageshow', function (e) { if (e.persisted) toggleMobileMenu(false); });
+    })();
     // The Menu announcement's eligibility: the button is showing (1050px and
     // below: phones and small tablets) and the visitor has never opened the menu.
     function menuAnnounceEligible() {
@@ -1966,11 +2080,11 @@
         searchInput.setAttribute('aria-activedescendant', 'mapOption' + activeOption);
         options()[activeOption].scrollIntoView({ block: 'nearest' });
     });
-</script><div class=folium-map id=map_873aac7ee872cd3ede6498b0e9043086></div></body><script>
+</script><div class=folium-map id=map_6c63aa952b3370d01d78d57f4fbf4c17></div></body><script>
     
     
-            var map_873aac7ee872cd3ede6498b0e9043086 = L.map(
-                "map_873aac7ee872cd3ede6498b0e9043086",
+            var map_6c63aa952b3370d01d78d57f4fbf4c17 = L.map(
+                "map_6c63aa952b3370d01d78d57f4fbf4c17",
                 {
                     center: [41.8781, -87.6298],
                     crs: L.CRS.EPSG3857,
@@ -1989,13 +2103,13 @@
 
         
     
-            map_873aac7ee872cd3ede6498b0e9043086.fitBounds(
+            map_6c63aa952b3370d01d78d57f4fbf4c17.fitBounds(
                 [[41.66688, -87.80031], [42.02225, -87.53902]],
                 {"animate": false, "paddingBottomRight": [12, 36], "paddingTopLeft": [12, 76]}
             );
         
     
-            var tile_layer_6272f90f3ba979de38e8baa74e3065a0 = L.tileLayer(
+            var tile_layer_01b929c5cbd3b8c54c1083c40686ba5c = L.tileLayer(
                 "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_2tly_1_6bcbb8be1de932b675db1a88",
                 {
   "minZoom": 0,
@@ -2012,6 +2126,6 @@
             );
         
     
-            tile_layer_6272f90f3ba979de38e8baa74e3065a0.addTo(map_873aac7ee872cd3ede6498b0e9043086);
+            tile_layer_01b929c5cbd3b8c54c1083c40686ba5c.addTo(map_6c63aa952b3370d01d78d57f4fbf4c17);
         
 </script></html>
