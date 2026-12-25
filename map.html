@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><link rel=preconnect href=https://basemaps.cartocdn.com><link rel=preconnect href=https://cdn.jsdelivr.net><link rel=preconnect href=https://cdnjs.cloudflare.com><link rel=preconnect href=https://cdnjs.cloudflare.com crossorigin><link rel=preconnect href=https://code.jquery.com><link rel=preconnect href=https://netdna.bootstrapcdn.com><meta http-equiv=content-type content="text/html; charset=UTF-8"><script src=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js></script><script src=https://code.jquery.com/jquery-3.7.1.min.js></script><script src=https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js></script><script src=https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js></script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css><link rel=stylesheet href=https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css><link rel=stylesheet href=https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css><meta name=viewport content="width=device-width,
+<!DOCTYPE html><html lang=en><head><link rel=preconnect href=https://basemaps.cartocdn.com><link rel=preconnect href=https://cdn.jsdelivr.net><link rel=preconnect href=https://cdnjs.cloudflare.com><link rel=preconnect href=https://cdnjs.cloudflare.com crossorigin><meta http-equiv=content-type content="text/html; charset=UTF-8"><script src=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js></script><script src=https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js></script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css><meta name=viewport content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><style>
-                #map_7a9317782e885704b13729ba2ccf9b9c {
+                #map_9e9ef871e0afa13c56a4c7bd6e6438fa {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -24,7 +24,7 @@
             </style><script>
                 L_NO_TOUCH = false;
                 L_DISABLE_3D = false;
-            </script><script src=https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js></script><script src=https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js></script><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css><link rel=preload href=https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-text@5.0.13/files/big-shoulders-text-latin-800-normal.woff2 as=font type=font/woff2 crossorigin><link rel=icon type=image/svg+xml href=favicon.svg><link rel=preconnect href=https://us.i.posthog.com><script>
+            </script><title>CACC Map</title><link rel=preload href=https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-text@5.0.13/files/big-shoulders-text-latin-800-normal.woff2 as=font type=font/woff2 crossorigin><link rel=icon type=image/svg+xml href=favicon.svg><link rel=preconnect href=https://us.i.posthog.com><script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     // Production hosts only. Saved copies opened from file:// and local previews were
     // polluting the project with phantom entry pages ("/C:/Users/.../index.html") and
@@ -98,10 +98,9 @@
     .pwa-reload[disabled], .pwa-reload-link[disabled], .pwa-updated-pill[disabled] { opacity: 0.6; cursor: progress; }
 
     /* "Install app" steps (pwaOpenInstall). Lives here because the map's drawer
-       carries the link too, and the map loads Bootstrap's reset and an older
-       Font Awesome (and its html font-size is 10px, so sizes here are px and
-       em, never rem): box-sizing, margins and font are set explicitly and the
-       glyphs are inline SVG. A small dialog on wide screens; on phones a bottom
+       carries the link too, and the map has no base.html styles: box-sizing,
+       margins and font are set explicitly, sizes are px and em (never rem),
+       and the glyphs are inline SVG. A small dialog on wide screens; on phones a bottom
        sheet with a clear backdrop, so the browser's own buttons stay in view. */
     .pwa-sheet {
         box-sizing: border-box; margin: auto; padding: 0; width: min(400px, calc(100vw - 32px));
@@ -708,7 +707,7 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pwaOnLoad);
     else pwaOnLoad();
-</script></head><body><div class=folium-map id=map_7a9317782e885704b13729ba2ccf9b9c></div><style>
+</script></head><body><style>
     @font-face {
         font-family: 'Big Shoulders Text';
         font-style: normal;
@@ -769,6 +768,11 @@
         --med-antibiotic: #58a6ff; --med-behavior: #bc8cff; --med-parasite: #39c5bb;
         --med-pain: #d29922; --med-other: #8b949e;
 
+        /* Map marks (map_overlay.html): the fill per kind of mark, and the count or paw on it, at
+           least 4.5:1 (tests/test_contrast.py). Satellite view uses this set in either theme. */
+        --map-dog: #2a93c9; --map-stray: #d08f00; --map-deceased: #c9d1d9; --map-aggressive: #d55181;
+        --map-ink: #0d1117;
+
         /* Menu button's "bone burger" (MENU_BONE_ICON): a white bone between
            two flag-blue bars; light mode outlines it so it shows on white. */
         --menu-bone: #ffffff;
@@ -806,6 +810,9 @@
 
         --med-antibiotic: #0969da; --med-behavior: #8250df; --med-parasite: #0f7b6c;
         --med-pain: #9a6700; --med-other: #6e7781;
+
+        --map-dog: #0075BB; --map-stray: #8f5f00; --map-deceased: #24292f; --map-aggressive: #c2337a;
+        --map-ink: #ffffff;
 
         --menu-bone-edge: var(--text-muted);
     }
@@ -913,8 +920,8 @@
     .theme-toggle:hover, .mobile-menu-btn:hover { color: var(--text); border-color: var(--text-muted); }
     .mobile-menu-btn { display: none; border-radius: 6px; }
 
-    /* The "bone burger" (MENU_BONE_ICON, below). px only: map.html sets
-       html { font-size: 10px }. The bone wags once per page view until the
+    /* The "bone burger" (MENU_BONE_ICON, below). px only, so it
+       is the same size on every page. The bone wags once per page view until the
        visitor first opens the menu (caccMenuFound), and the Menu
        announcement's "Show me" (menuSpotlight) rings the button. */
     .menu-bone-svg { width: 20px; height: 20px; display: block; overflow: visible; }
@@ -948,8 +955,8 @@
     .pwa-standalone .theme-toggle.pwa-reload, .pwa-standalone .mobile-link.pwa-reload-link { display: flex; }
     .mobile-link.pwa-reload-link { background: none; font-family: inherit; font-size: inherit; line-height: inherit; width: 100%; text-align: left; cursor: pointer; }
     /* "Install app" (partials/pwa.html pwaOpenInstall): the inverse, shown in
-       a browser tab and hidden in an installed window. Inline SVG icon, since
-       the map loads an older Font Awesome. */
+       a browser tab and hidden in an installed window. Inline SVG icon, so it
+       never waits for a font. */
     .mobile-link.pwa-install-drawer { background: none; font-family: inherit; font-size: inherit; line-height: inherit; width: 100%; text-align: left; cursor: pointer; margin: 0; }
     .mobile-link.pwa-install-drawer .pwa-install-icon { flex: none; display: block; }
     .pwa-standalone .mobile-link.pwa-install-drawer { display: none; }
@@ -1006,8 +1013,8 @@
     syncThemeColor();
 
     // The menu button's icon, and the Menu announcement's (announce.html
-    // reads it behind a typeof guard, so this is the only copy). Inline SVG:
-    // the map loads an older Font Awesome. The bone is drawn twice, an
+    // reads it behind a typeof guard, so this is the only copy). Inline SVG,
+    // so it never waits for a font. The bone is drawn twice, an
     // outline layer (--menu-bone-edge, light mode only) under the fill, so
     // the outline traces the whole shape rather than each knob.
     const MENU_BONE_ICON = (function () {
@@ -1099,736 +1106,871 @@
         if (btn) btn.focus();
     });
 </script><style>
-    /* FIX: Push Leaflet controls (Zoom + Layers) down below the fixed header */
-    .leaflet-top {
-        top: 70px !important; /* 64px Header + 6px buffer */
+    /* This page has no base.html styles. */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.5; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+    /* The map comes after this overlay in the page: keep its panes and controls underneath. */
+    .folium-map { z-index: 0; background: var(--bg); }
+    .leaflet-container { font-family: inherit; }
+    .leaflet-container a { color: var(--accent); }
+    .leaflet-top { top: 70px; } /* clear of the fixed header */
+    .leaflet-bottom { bottom: 28px; } /* and of the footer */
+    .leaflet-container .leaflet-control-attribution { font-size: 12px; background: var(--header-bg); color: var(--text-muted); }
+    .leaflet-touch .leaflet-bar, .leaflet-bar { border: 1px solid var(--border); box-shadow: 0 4px 12px var(--card-shadow); }
+    .leaflet-bar a, .leaflet-bar a:hover, .leaflet-bar a.leaflet-disabled { background: var(--bg); color: var(--text); border-color: var(--border); }
+    .leaflet-bar a.leaflet-disabled { color: var(--text-muted); }
+
+    /* --- Marks: an inline SVG shape with a dark and a white outline, so it stands out on any tile
+       or photo. The fills are --map-* in partials/navbar.html. --- */
+    .map-mark { background: none; border: 0; color: var(--map-ink); display: flex; align-items: center; justify-content: center; }
+    .map-mark:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 8px; }
+    .map-shape { position: relative; display: block; flex: none; }
+    .map-shape svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .map-shape b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; }
+    .map-shape.aggressive b { padding-top: 32%; font-size: 12px; }
+    .fill-dog { fill: var(--map-dog); } .fill-stray { fill: var(--map-stray); }
+    .fill-deceased { fill: var(--map-deceased); } .fill-aggressive { fill: var(--map-aggressive); }
+    .map-cacc span {
+        padding: 1px 6px; border-radius: 6px; background: var(--bg); color: var(--text);
+        border: 1px solid var(--text-muted); font-size: 12px; font-weight: 700;
     }
 
-    /* Lift Leaflet's bottom attribution above the fixed footer so they don't stack */
-    .leaflet-bottom {
-        bottom: 26px !important;
+    /* --- Search --- */
+    .map-search-container { position: fixed; top: 80px; left: 60px; z-index: 1000; width: 300px; max-width: 70vw; }
+    .map-search-field { position: relative; }
+    .map-search-box {
+        width: 100%; height: 46px; padding: 0 46px 0 15px; margin: 0;
+        background: var(--header-bg); backdrop-filter: blur(5px); color: var(--text);
+        border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px var(--card-shadow);
+        font-family: inherit; font-size: 16px; transition: border-color 0.2s, background 0.2s;
     }
-
-    .map-search-container {
-        position: fixed;
-        top: 80px; /* Below the 64px header + spacing */
-        left: 60px; /* Shift right to avoid overlapping the moved zoom controls */
-        z-index: 1000;
-        width: 300px;
-        max-width: 70vw; /* Prevent overflow on small screens */
+    .map-search-box::placeholder { color: var(--text-muted); opacity: 1; }
+    .map-search-box:focus { border-color: var(--accent); background: var(--bg); outline: 2px solid var(--accent); outline-offset: -1px; }
+    .map-search-clear {
+        position: absolute; top: 1px; right: 1px; width: 44px; height: 44px; padding: 0;
+        border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer; font-size: 16px; line-height: 1;
     }
-
-    /* Action toolbar: round buttons on the right edge (mirrors navbar .theme-toggle) */
-    .map-toolbar {
-        position: fixed;
-        top: 80px;
-        right: 10px;
-        z-index: 1000;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+    .map-search-clear:hover { color: var(--text); }
+    .map-search-results {
+        position: absolute; top: 100%; left: 0; right: 0; margin-top: 5px; overflow-y: auto; max-height: min(280px, 45vh);
+        background: var(--row); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px var(--card-shadow);
     }
+    .search-result-count { padding: 8px 15px; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    .search-result-item { padding: 8px 15px; min-height: 44px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.35; }
+    .search-result-item:last-child { border-bottom: 0; }
+    .search-result-item span { display: block; font-size: 12px; color: var(--text-muted); }
+    .search-result-item:hover, .search-result-item.active { background: var(--row-hover); }
+    .search-result-empty { padding: 10px 15px; font-size: 14px; }
+    .search-result-empty a { color: var(--accent); display: inline-block; padding: 8px 0; }
 
+    /* --- Round buttons --- */
+    .map-toolbar { position: fixed; top: 80px; right: 10px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
     .map-btn {
-        background: var(--header-bg);
-        backdrop-filter: blur(5px);
-        border: 1px solid var(--border);
-        color: var(--text-muted);
-        width: 40px; height: 40px;
-        border-radius: 50%;
-        cursor: pointer;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1rem;
-        transition: all 0.2s;
-        box-shadow: 0 4px 12px var(--card-shadow);
-        padding: 0;
+        width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; font-size: 16px;
+        background: var(--header-bg); backdrop-filter: blur(5px); color: var(--text-muted);
+        border: 1px solid var(--border); box-shadow: 0 4px 12px var(--card-shadow); transition: color 0.2s, border-color 0.2s;
     }
     .map-btn:hover { color: var(--text); border-color: var(--text-muted); }
     .map-btn:disabled { opacity: 0.5; cursor: default; }
     .map-btn.active { color: var(--accent); border-color: var(--accent); }
+    .map-btn:focus-visible, .map-legend:focus-visible, .layers-close:focus-visible, .seg-control button:focus-visible,
+    .map-search-clear:focus-visible, .map-notice button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* Layers popover (theme-styled) */
+    /* --- Layers: a popover beside its button, a bottom sheet when compact --- */
     .map-layers-panel {
-        display: none;
-        position: absolute;
-        top: 0; right: 48px;
-        width: 200px;
-        background: var(--header-bg);
-        backdrop-filter: blur(5px);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        box-shadow: 0 4px 12px var(--card-shadow);
-        padding: 10px 12px;
-        color: var(--text);
-        font-family: inherit;
-        font-size: 0.9rem;
+        position: fixed; top: 80px; right: 64px; z-index: 1001; width: 320px;
+        max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px);
+        overflow-y: auto; overscroll-behavior: contain;
+        background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
+        box-shadow: 0 8px 24px var(--card-shadow); padding: 0 14px 14px; font-size: 14px; line-height: 1.4;
     }
-    .map-layers-panel.open { display: block; }
-    .map-layers-panel .layer-group-title {
-        font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;
-        color: var(--text-muted); margin: 4px 0 6px;
-    }
-    .map-layers-panel hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
-    .layer-row {
-        display: flex; align-items: center; gap: 8px;
-        min-height: 32px; cursor: pointer; user-select: none;
-    }
-    .layer-row input { cursor: pointer; }
-    .layer-caption { font-size: 0.72rem; color: var(--text-muted); margin: 2px 0 0 24px; }
-
-    /* Timeframe segmented control for the 311 layer */
-    .layer-subrow { margin: 6px 0 2px 24px; }
-    .seg-control {
-        display: inline-flex;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        overflow: hidden;
-    }
+    .map-layers-panel:focus { outline: none; }
+    .layers-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -14px; padding: 2px 4px 2px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .layers-head h2 { margin: 0; font-size: 16px; }
+    .layers-close { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-muted); font-size: 16px; cursor: pointer; }
+    .layers-close:hover { color: var(--text); }
+    .layers-help { display: flex; align-items: center; min-height: 44px; color: var(--accent); }
+    .layer-set { margin: 0; padding: 8px 0 0; border: 0; border-top: 1px solid var(--border); min-width: 0; }
+    .layer-set legend, .layer-title { float: left; width: 100%; padding: 0; margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .layer-set legend + * { clear: both; }
+    .layer-row { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+    .layer-row input { width: 18px; height: 18px; margin: 0; flex: none; cursor: pointer; accent-color: var(--accent); }
+    .layer-row.off, .layer-row.off input { cursor: default; }
+    .layer-row .map-shape { width: 20px; height: 20px; }
+    .layer-name { flex: 1; min-width: 0; }
+    .layer-count { color: var(--text-muted); font-size: 13px; text-align: right; }
+    .layer-row.off .layer-name { color: var(--text-muted); }
+    .heat-ramp { display: inline-block; width: 20px; height: 12px; border-radius: 3px; border: 1px solid var(--text-muted); background: var(--heat-ramp); }
+    .layer-caption { margin: 8px 0; font-size: 13px; color: var(--text-muted); }
+    .layer-caption.error { color: var(--danger-text); }
+    .seg-control { display: flex; margin: 2px 0 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .seg-control button {
-        background: transparent;
-        border: none;
-        border-right: 1px solid var(--border);
-        color: var(--text-muted);
-        padding: 5px 7px;
-        font-size: 0.7rem;
-        font-family: inherit;
-        cursor: pointer;
-        transition: background 0.15s, color 0.15s;
+        flex: 1; min-height: 44px; padding: 0; border: 0; border-right: 1px solid var(--border); background: none; color: var(--text);
+        font-family: inherit; font-size: 14px; cursor: pointer;
     }
-    .seg-control button:last-child { border-right: none; }
-    .seg-control button:hover { background: var(--row-hover); color: var(--text); }
-    .seg-control button.active { background: var(--accent); color: var(--on-accent); }
+    .seg-control button:last-child { border-right: 0; }
+    .seg-control button:hover { background: var(--row-hover); }
+    .seg-control button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+    .seg-control button:focus-visible { outline-offset: -3px; }
 
-    .map-search-box {
-        width: 100%;
-        background: var(--header-bg); /* Use shared theme variable */
-        backdrop-filter: blur(5px);
-        border: 1px solid var(--border);
-        color: var(--text);
-        padding: 12px 40px 12px 15px; /* room for the clear button */
-        border-radius: 8px;
-        font-size: 0.95rem;
-        outline: none;
-        box-shadow: 0 4px 12px var(--card-shadow);
-        transition: border-color 0.2s, background 0.2s;
-        font-family: inherit;
+    /* --- Bottom left, above the footer and the tile credits: messages, then the legend --- */
+    .map-bottom {
+        position: fixed; left: 10px; bottom: 60px; z-index: 1000; max-width: min(calc(100vw - 20px), 660px);
+        display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none;
     }
-
-    .map-search-box:focus {
-        border-color: var(--accent);
-        background: var(--bg);
+    .map-bottom > * { pointer-events: auto; }
+    .map-toast, .map-notice, .map-legend {
+        margin: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+        box-shadow: 0 4px 12px var(--card-shadow); font-family: inherit; font-size: 14px; line-height: 1.4; text-align: left;
     }
+    .map-toast { padding: 10px 14px; }
+    .map-toast:empty { display: none; }
+    .map-notice { display: flex; align-items: center; padding: 2px 2px 2px 14px; border-left: 4px solid var(--accent); }
+    .map-notice p { margin: 8px 0; }
+    .map-notice a { color: var(--accent); white-space: nowrap; }
+    .map-notice button { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-muted); font-size: 16px; cursor: pointer; }
+    .map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 44px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+    .map-legend:hover { border-color: var(--text-muted); }
+    .map-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+    .map-legend .map-shape { width: 16px; height: 16px; }
+    .map-legend .heat-ramp { width: 56px; }
+    .map-legend .legend-range { color: var(--text-muted); }
 
-    /* Clear (x) button inside the search field */
-    .map-search-clear {
-        display: none;
-        position: absolute;
-        top: 50%; right: 8px;
-        transform: translateY(-50%);
-        width: 26px; height: 26px;
-        border: none; border-radius: 50%;
-        background: transparent;
-        color: var(--text-muted);
-        cursor: pointer;
-        font-size: 1rem; line-height: 1;
-    }
-    .map-search-clear:hover { color: var(--text); background: var(--row-hover); }
+    [hidden] { display: none !important; }
 
-    .map-search-results {
-        display: none;
-        position: absolute;
-        top: 100%; left: 0; right: 0;
-        margin-top: 5px;
-        background: var(--row);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        max-height: min(250px, 45vh); /* never overflow short phones */
-        overflow-y: auto;
-        box-shadow: 0 4px 12px var(--card-shadow);
-    }
+    /* --- Pop-ups --- */
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg); color: var(--text); box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+    .leaflet-popup-content-wrapper { border: 1px solid var(--border); border-radius: 10px; }
+    .leaflet-popup-content { margin: 12px 14px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+    .leaflet-popup-content:focus { outline: none; }
+    .leaflet-popup-content p { margin: 6px 0 0; }
+    .leaflet-popup-scrolled { border: 0; }
+    .leaflet-container a.leaflet-popup-close-button { width: 32px; height: 32px; font-size: 20px; line-height: 32px; color: var(--text-muted); z-index: 1; }
+    .leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+    .pop h2 { margin: 0; padding-right: 26px; font-size: 16px; line-height: 1.3; }
+    .pop h2 small { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+    .pop .muted { color: var(--text-muted); font-size: 13px; }
+    .pop .fine { color: var(--text-muted); font-size: 12px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .pop-status { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--info-border); background: var(--info-bg); color: var(--info-text); }
+    .pop-status.Adopted { border-color: var(--adopted-border); background: var(--adopted-bg); color: var(--adopted-text); }
+    .pop-status.RTO, .pop-status.Pending { border-color: var(--rto-border); background: var(--rto-bg); color: var(--rto-text); }
+    .pop-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+    .pop-links a { display: inline-flex; align-items: center; min-height: 32px; }
+    .sr-thumb { display: block; margin-top: 6px; max-width: 180px; border-radius: 4px; }
 
-    .search-result-count {
-        padding: 8px 15px;
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: var(--text-muted);
-        border-bottom: 1px solid var(--border);
-    }
-
-    .search-result-item {
-        padding: 10px 15px;
-        min-height: 44px; /* touch target */
-        display: flex; align-items: center;
-        cursor: pointer;
-        border-bottom: 1px solid var(--border);
-        color: var(--text);
-        font-size: 0.9rem;
-    }
-
-    .search-result-item:last-child { border-bottom: none; }
-    .search-result-item:hover,
-    .search-result-item.active { background: var(--row-hover); }
-
-    /* Map Footer */
+    /* --- Footer --- */
     .map-footer {
-        position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
-        background: var(--header-bg);
-        color: var(--text-muted);
-        text-align: center;
-        padding: 5px;
-        font-family: sans-serif;
-        font-size: 0.7rem;
-        border-top: 1px solid var(--border);
-        backdrop-filter: blur(3px);
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; padding: 4px 8px; text-align: center; font-size: 12px; line-height: 18px;
+        background: var(--header-bg); color: var(--text-muted); border-top: 1px solid var(--border); backdrop-filter: blur(3px);
     }
     .map-footer a { color: var(--text-muted); text-decoration: underline; }
     .map-footer a:hover { color: var(--text); }
+    .map-footer .short { display: none; }
 
-    /* --- Mobile (≤600px) --- */
-    @media (max-width: 600px) {
-        /* Full-width search bar pinned directly under the header */
-        .map-search-container {
-            left: 10px;
-            right: 10px;
-            top: 72px;
-            width: auto;
-            max-width: none;
-        }
-        /* Push Leaflet zoom controls below the top search bar */
-        .leaflet-top {
-            top: 128px !important;
-        }
-        /* Move the action toolbar down so it clears the top search bar */
-        .map-toolbar {
-            top: 128px;
-        }
-        .map-btn { width: 44px; height: 44px; }
-        .map-layers-panel { width: 210px; }
+    @media (max-width: 599.98px) {
+        /* Full-width search under the header; everything else moves below it. */
+        .map-search-container { left: 10px; right: 10px; top: 72px; width: auto; max-width: none; }
+        .leaflet-top { top: 124px; }
+        /* No room for both: pinching still zooms while a pop-up is open. */
+        .popup-open .leaflet-control-zoom { visibility: hidden; }
+        .map-toolbar { top: 134px; }
     }
-
-    /* Brief inline toast for geolocation errors */
-    .map-toast {
-        position: fixed;
-        bottom: 40px; left: 50%;
-        transform: translateX(-50%);
-        z-index: 10000;
-        background: var(--row);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 10px 16px;
-        font-family: inherit;
-        font-size: 0.85rem;
-        box-shadow: 0 4px 12px var(--card-shadow);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s;
-    }
-    .map-toast.show { opacity: 1; }
-
-    /* 311 popup photo thumbnail */
-    .sr-thumb { display:block; margin-top:6px; max-width:180px; border-radius:4px; }
-</style><div class=map-search-container><input type=text id=mapSearch class=map-search-box placeholder="🔍 Find by Name or ID..." autocomplete=off disabled><button id=mapSearchClear class=map-search-clear type=button aria-label="Clear search" title=Clear>✕</button><div id=mapSearchResults class=map-search-results></div></div><div class=map-toolbar><button id=btnLocate class=map-btn type=button title="Find dogs near me" aria-label="Find dogs near me" disabled><i class="fas fa-location-arrow"></i></button><button id=btnRecenter class=map-btn type=button title="Recenter map" aria-label="Recenter map" disabled><i class="fas fa-compass"></i></button><div style=position:relative;><button id=btnLayers class=map-btn type=button title=Layers aria-label="Toggle layers" aria-expanded=false disabled><i class="fas fa-layer-group"></i></button><div id=layersPanel class=map-layers-panel><div class=layer-group-title>Layers</div><label class=layer-row><input type=checkbox id=togglePins checked> Dog pins</label><label class=layer-row id=rowHeat><input type=checkbox id=toggleHeat checked> Heatmap</label><label class=layer-row id=row311><input type=checkbox id=toggle311> 311 Stray Complaints</label><div class=layer-subrow id=timeframe311 style=display:none;><div class=seg-control id=seg311 role=group aria-label=Timeframe><button type=button data-days=1 class=active>24h</button><button type=button data-days=2>48h</button><button type=button data-days=7>7d</button><button type=button data-days=14>14d</button><button type=button data-days=30>30d</button></div></div><div class=layer-caption id=caption311></div><hr><div class=layer-group-title>Base map</div><label class=layer-row><input type=radio name=basemap id=baseDark value=dark checked> Dark</label><label class=layer-row><input type=radio name=basemap id=baseSat value=satellite> Satellite</label></div></div></div><div id=mapToast class=map-toast></div><div class=map-footer> © 2026 CACC Dog Bot · Independent volunteer project, not affiliated with CACC · Data "as is" — verify with CACC · <a href=terms.html>Terms</a> · <a href=privacy.html>Privacy</a></div><script>
-    // Optimization: Debounce Utility (Local scope since we don't extend base.html)
-    function debounce(func, wait) {
-        let timeout;
-        return function(...args) {
-            const context = this;
-            clearTimeout(timeout);
-            timeout = setTimeout(() => func.apply(context, args), wait);
-        };
-    }
-
-    // Optimization: "Just-in-Time" Connection Warmer
-    // Adapted for Map: Triggers preconnect to 24PetConnect on pin hover/tap
-    (function() {
-        let pcWarmed = false;
-
-        function warmConnection() {
-            if (pcWarmed) return;
-            const link = document.createElement('link');
-            link.rel = 'preconnect';
-            link.href = 'https://24petconnect.com';
-            // No crossorigin needed for simple navigation
-            document.head.appendChild(link);
-            pcWarmed = true;
+    @media (max-width: 599.98px), (max-height: 499.98px) {
+        .map-layers-panel {
+            top: auto; right: 0; left: 0; bottom: 0; z-index: 10000; width: auto; max-width: 560px; margin: 0 auto;
+            max-height: 55vh; max-height: 55dvh; border-radius: 14px 14px 0 0; border-bottom: 0;
         }
-
-        const handleInteraction = (e) => {
-            // Check if we are hovering/touching a link inside a Leaflet popup
-            const link = e.target.closest('a[href*="24petconnect.com"]');
-            if (!pcWarmed && link) {
-                warmConnection();
-            }
-        };
-
-        document.addEventListener('mouseover', handleInteraction, { passive: true });
-        document.addEventListener('touchstart', handleInteraction, { passive: true });
-    })();
-
-    // Global State
-    let mapObj = null;
-    let dogCluster = null;
-    let markerIndex = {}; 
-    let mapDogData = [];
-
-    // 1. Load Compressed Data
-    fetch('map_data.json')
-        .then(response => response.json())
-        .then(payload => {
-            // HYDRATION: Convert Array-of-Arrays back to Objects for the map logic
-            // Schema: [id, name, breed_idx, gender_idx, lat, lon, found_at, intake_date]
-            mapDogData = payload.data.map(row => ({
-                id: row[0],
-                name: row[1],
-                breed: payload.b[row[2]] || "Unknown",
-                gender: payload.g[row[3]] || "Unknown",
-                coords: [row[4], row[5]],
-                found_at: row[6],
-                intake_date: row[7] || "",
-                url: `https://24petconnect.com/chgoall/Details/CHGO/${row[0]}`
-            }));
-            
-            console.log(`✅ Data: Loaded ${mapDogData.length} records.`);
-            // No initMapLayer call here; we rely on the interval below to detect when Folium is ready
-        })
-        .catch(err => console.error("Failed to load map data:", err));
-
-    // 2. Wait for Folium Map
-    const initInterval = setInterval(() => {
-        for(let key in window) {
-            if (window[key] instanceof L.Map) {
-                mapObj = window[key];
-                break;
-            }
-        }
-        // Only render if map exists AND data is loaded
-        if (mapObj && mapDogData.length > 0) {
-            clearInterval(initInterval);
-            renderPins();
-        }
-    }, 100);
-    // Safety: stop polling after 15s to prevent infinite loop if map fails to load
-    setTimeout(() => clearInterval(initInterval), 15000);
-
-    // 3. Render Pins
-    function renderPins() {
-        console.time("RenderPins");
-        dogCluster = L.markerClusterGroup({ maxClusterRadius: 50, spiderfyOnMaxZoom: true, showCoverageOnHover: false });
-
-        mapDogData.forEach(dog => {
-            const streetViewUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${dog.coords[0]},${dog.coords[1]}`;
-            const popupHtml = `
-                <div style="width:200px; font-family: sans-serif;">
-                    <b style="font-size:1.1em">
-                        <a href="${esc(dog.url)}" rel="noopener noreferrer" style="text-decoration:none; color:#0969da;">${esc(dog.name)}</a>
-                    </b>
-                    <span style="color:#666; font-size:0.9em">(${esc(dog.id)})</span><br>
-                    <div style="margin-top:4px; font-size:0.9em; color:#333;">
-                        ${esc(dog.breed)}<br>
-                        ${esc(dog.gender)}<br>
-                        ${dog.intake_date ? `Intake: ${esc(dog.intake_date)}<br>` : ''}
-                        <i style="color:#555; display:block; margin-top:4px; font-size:0.85em">${esc(dog.found_at)}</i>
-                        <a href="${streetViewUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:6px; font-size:0.85em; color:#0969da; text-decoration:none;">📍 Street View</a>
-                    </div>
-                </div>`;
-
-            const icon = L.AwesomeMarkers.icon({ icon: 'paw', prefix: 'fa', markerColor: 'blue', iconColor: 'white' });
-            const marker = L.marker(dog.coords, { icon: icon }).bindPopup(popupHtml);
-
-            dogCluster.addLayer(marker);
-            markerIndex[dog.id] = marker;
-        });
-
-        mapObj.addLayer(dogCluster);
-        console.timeEnd("RenderPins");
-        enableUI();
+        .leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+        .leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; }
+        .pop h2 { padding-right: 34px; }
+        .pop-links a { min-height: 44px; }
+        .leaflet-bottom { bottom: 42px; }
+        .map-bottom { bottom: 72px; }
+        .map-footer { padding: 8px; }
+        .map-footer .long { display: none; }
+        .map-footer .short { display: inline; }
+        .map-footer a { position: relative; display: inline-block; padding: 0 6px; }
+        .map-footer a::after { content: ""; position: absolute; inset: -14px 0 -9px; } /* 44px to tap */
     }
-
-    function enableUI() {
-        document.getElementById('mapSearch').disabled = false;
-        ['btnLocate', 'btnRecenter', 'btnLayers'].forEach(id => {
-            document.getElementById(id).disabled = false;
-        });
-
-        discoverBaseLayers();
-        setupToolbar();
-        setupLayers();
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const dogId = urlParams.get('id');
-        if (dogId) focusDog(dogId);
+    @media (max-height: 499.98px) {
+        .popup-open .map-search-container, .popup-open .map-legend { visibility: hidden; }
     }
+    @media (prefers-reduced-motion: reduce) { .map-btn, .map-search-box { transition: none; } }
+</style><div class="map-search-container ph-no-capture" role=search><label for=mapSearch class=sr-only>Find a dog by name, ID or address</label><div class=map-search-field><input type=text id=mapSearch class=map-search-box placeholder="🔍 Name, ID or address" autocomplete=off spellcheck=false enterkeyhint=search role=combobox aria-expanded=false aria-controls=mapSearchList aria-autocomplete=list aria-haspopup=listbox disabled><button id=mapSearchClear class=map-search-clear type=button aria-label="Clear search" hidden>✕</button></div><div id=mapSearchResults class=map-search-results hidden><div id=mapSearchCount class=search-result-count role=status></div><div id=mapSearchList role=listbox aria-label="Matching dogs"></div><div id=mapSearchEmpty class=search-result-empty hidden><div role=status id=mapSearchEmptyText></div><a href=./ id=mapSearchDashboard>Search the dashboard</a></div></div></div><div class=map-toolbar><button id=btnLocate class=map-btn type=button title="Find dogs near me" aria-label="Find dogs near me" disabled><i class="fas fa-location-arrow" aria-hidden=true></i></button><button id=btnRecenter class=map-btn type=button title="Show all dogs" aria-label="Show all dogs" disabled><i class="fas fa-compass" aria-hidden=true></i></button><button id=btnLayers class=map-btn type=button title=Layers aria-label=Layers aria-expanded=false aria-controls=layersPanel disabled><i class="fas fa-layer-group" aria-hidden=true></i></button></div><div id=layersPanel class=map-layers-panel role=region aria-labelledby=layersTitle tabindex=-1 hidden><div class=layers-head><h2 id=layersTitle>Layers</h2><button type=button id=layersClose class=layers-close aria-label="Close layers">✕</button></div><a class=layers-help data-help=panel href=https://www.chicago.gov/city/en/depts/cacc/provdrs/care/svcs/lost_pet_recovery.html target=_blank rel="noopener noreferrer">Lost your dog? See the city's steps</a><fieldset class=layer-set><legend>Dogs</legend><label class=layer-row><input type=checkbox id=toggleDogs checked><span data-shape=dog></span><span class=layer-name>Dog pins</span></label><label class=layer-row><input type=checkbox id=toggleHeat><span class=heat-ramp></span><span class=layer-name>Heatmap</span></label><p class="layer-caption error" id=heatError hidden></p></fieldset><fieldset class=layer-set><legend>311 reports from the public</legend><label class=layer-row id=row-stray><input type=checkbox id=toggle-stray><span data-shape=stray></span><span class=layer-name>Stray animal reports</span> <span class=layer-count id=count-stray></span></label><label class=layer-row id=row-deceased><input type=checkbox id=toggle-deceased><span data-shape=deceased></span><span class=layer-name>Deceased-dog reports</span> <span class=layer-count id=count-deceased></span></label><label class=layer-row id=row-aggressive><input type=checkbox id=toggle-aggressive><span data-shape=aggressive></span><span class=layer-name>Aggressive-animal reports</span> <span class=layer-count id=count-aggressive></span></label><div class=layer-title id=rangeTitle>Reports from the last</div><div class=seg-control id=rangeControl role=group aria-labelledby=rangeTitle><button type=button data-days=1 aria-pressed=false>24h</button><button type=button data-days=2 aria-pressed=false>48h</button><button type=button data-days=7 aria-pressed=true>7d</button><button type=button data-days=14 aria-pressed=false>14d</button><button type=button data-days=30 aria-pressed=false>30d</button></div><p class="layer-caption error" id=reportsError hidden></p><p class=layer-caption id=reportsCaption></p></fieldset><div class=layer-set><label class=layer-row><input type=checkbox role=switch id=toggleSat><span class=layer-name>Satellite view</span></label></div></div><div class=map-bottom><div id=mapToast class=map-toast role=status></div><div id=mapNotice class=map-notice hidden><p id=mapNoticeText role=status></p><button type=button id=mapNoticeClose aria-label="Close message">✕</button></div><button type=button id=mapLegend class=map-legend hidden></button></div><div class=map-footer><span class=long>© 2026 CACC Dog Bot · Independent volunteer project, not affiliated with CACC · Data "as is" — verify with CACC</span><span class=short>Not affiliated with CACC</span> · <a href=terms.html>Terms</a> · <a href=privacy.html>Privacy</a></div><script>
+    const $id = id => document.getElementById(id);
 
-    // --- Map layer references (discovered from the Folium-generated map) ---
-    let heatLayer = null;       // Folium HeatMap (L.HeatLayer)
-    let baseTileLayer = null;   // The CartoDB dark base tiles
-    let satLayer = null;        // Lazily-created Esri satellite tiles
-    let pinsOnMap = true;
-
-    function discoverBaseLayers() {
-        mapObj.eachLayer(layer => {
-            if (typeof L.HeatLayer !== 'undefined' && layer instanceof L.HeatLayer) {
-                heatLayer = layer;
-            } else if (layer instanceof L.TileLayer && !baseTileLayer) {
-                baseTileLayer = layer;
-            }
-        });
-        // If no heat layer exists, hide its toggle
-        if (!heatLayer) document.getElementById('rowHeat').style.display = 'none';
-    }
-
-    // --- Toast helper (geolocation errors, etc.) ---
-    let toastTimer = null;
+    // --- Messages: a toast that goes by itself, and a notice that stays until closed ---
     function showToast(msg) {
-        const t = document.getElementById('mapToast');
+        const t = $id('mapToast');
         t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => { t.textContent = ''; }, 5000);
     }
-
-    // --- Toolbar: locate, recenter, layers ---
-    let locateMarker = null;
-    function setupToolbar() {
-        const btnLocate = document.getElementById('btnLocate');
-        const btnRecenter = document.getElementById('btnRecenter');
-        const btnLayers = document.getElementById('btnLayers');
-        const layersPanel = document.getElementById('layersPanel');
-
-        btnLocate.addEventListener('click', () => {
-            if (!navigator.geolocation) { showToast('Location is not supported on this device.'); return; }
-            btnLocate.classList.add('active');
-            navigator.geolocation.getCurrentPosition(
-                pos => {
-                    btnLocate.classList.remove('active');
-                    const ll = [pos.coords.latitude, pos.coords.longitude];
-                    if (locateMarker) mapObj.removeLayer(locateMarker);
-                    locateMarker = L.circleMarker(ll, {
-                        radius: 8, color: '#41B6E6', fillColor: '#41B6E6', fillOpacity: 0.6, weight: 2
-                    }).bindPopup('You are here').addTo(mapObj);
-                    mapObj.flyTo(ll, 14);
-                },
-                err => {
-                    btnLocate.classList.remove('active');
-                    showToast(err.code === err.PERMISSION_DENIED
-                        ? 'Location permission denied.'
-                        : 'Could not determine your location.');
-                },
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-            );
-        });
-
-        btnRecenter.addEventListener('click', () => {
-            mapObj.flyTo([41.8781, -87.6298], 11);
-            if (locateMarker) { mapObj.removeLayer(locateMarker); locateMarker = null; }
-            clearSearch();
-        });
-
-        // Toggle the layers popover; close on outside click
-        btnLayers.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const open = layersPanel.classList.toggle('open');
-            btnLayers.classList.toggle('active', open);
-            btnLayers.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        document.addEventListener('click', (e) => {
-            if (!layersPanel.contains(e.target) && e.target !== btnLayers) {
-                layersPanel.classList.remove('open');
-                btnLayers.classList.remove('active');
-                btnLayers.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-
-    // --- Layer toggles + base map switch + 311 layer ---
-    function setupLayers() {
-        const togglePins = document.getElementById('togglePins');
-        const toggleHeat = document.getElementById('toggleHeat');
-        const toggle311 = document.getElementById('toggle311');
-        const baseDark = document.getElementById('baseDark');
-        const baseSat = document.getElementById('baseSat');
-
-        togglePins.addEventListener('change', () => {
-            if (togglePins.checked) { if (!pinsOnMap) { mapObj.addLayer(dogCluster); pinsOnMap = true; } }
-            else { if (pinsOnMap) { mapObj.removeLayer(dogCluster); pinsOnMap = false; } }
-        });
-
-        toggleHeat.addEventListener('change', () => {
-            if (!heatLayer) return;
-            if (toggleHeat.checked) mapObj.addLayer(heatLayer);
-            else mapObj.removeLayer(heatLayer);
-        });
-
-        baseDark.addEventListener('change', () => {
-            if (satLayer && mapObj.hasLayer(satLayer)) mapObj.removeLayer(satLayer);
-        });
-        baseSat.addEventListener('change', () => {
-            if (!satLayer) {
-                satLayer = L.tileLayer(
-                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-                    // zIndex 2 keeps it above the dark base tiles but still below markers/heat
-                    { attribution: 'Tiles &copy; Esri', maxZoom: 19, zIndex: 2 }
-                );
-            }
-            if (!mapObj.hasLayer(satLayer)) satLayer.addTo(mapObj);
-        });
-
-        toggle311.addEventListener('change', () => {
-            if (toggle311.checked) {
-                enable311();
-            } else {
-                if (stray311Layer) mapObj.removeLayer(stray311Layer);
-                document.getElementById('timeframe311').style.display = 'none';
-            }
-        });
-
-        // Timeframe segmented control (filters the baked snapshot client-side)
-        const seg311 = document.getElementById('seg311');
-        seg311.addEventListener('click', (e) => {
-            const btn = e.target.closest('button[data-days]');
-            if (!btn) return;
-            stray311Days = parseInt(btn.dataset.days, 10);
-            seg311.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-            if (stray311Loaded && stray311AllRows.length) render311();
-        });
-    }
-
-    // 4. Action Logic
-    function focusDog(dogId) {
-        const dogInfo = mapDogData.find(d => String(d.id) === String(dogId));
-        if (!dogInfo) { showToast(`Could not locate Dog ${dogId}.`); return; }
-
-        document.getElementById('mapSearch').value = `${dogInfo.name} (${dogInfo.id})`;
-        updateClearVisibility();
-        const marker = markerIndex[dogId];
-        
-        if (marker) {
-            dogCluster.zoomToShowLayer(marker, function() { marker.openPopup(); });
-        } else {
-            mapObj.flyTo(dogInfo.coords, 18);
+    function showNotice(msg, link) {
+        $id('mapNotice').hidden = false;
+        const p = $id('mapNoticeText');
+        p.textContent = msg + ' ';
+        if (link) {
+            const a = document.createElement('a');
+            a.href = link.href;
+            a.textContent = link.text;
+            p.appendChild(a);
         }
     }
+    $id('mapNoticeClose').addEventListener('click', () => { $id('mapNotice').hidden = true; });
 
-    // 5a. 311 Stray Complaints layer (loaded from the build-time baked snapshot).
-    // NOTE: we can't call Open311 live from the browser — its https cert is invalid
-    // (ERR_CERT_COMMON_NAME_INVALID) and http would be blocked as mixed content. The
-    // snapshot (stray311.json) is refreshed server-side on each build instead. It holds
-    // up to 30 days; the user narrows the window client-side via the segmented control.
-    let stray311Layer = null;
-    let stray311Loaded = false;
-    let stray311AllRows = [];     // full baked superset (up to 30 days)
-    let stray311Updated = '';     // ISO timestamp of the snapshot build
-    let stray311Days = 1;         // current timeframe selection (default 24h)
+    if (typeof L === 'undefined') {
+        showNotice('The map could not load. Check your connection, then reload the page.');
+        throw new Error('Leaflet did not load');
+    }
 
-    // Touch/stylus pointers can't hit a 7px circle reliably — these markers were a
-    // measured rageclick source. Fingers get a bigger dot and a thicker ring.
-    const COARSE_POINTER = window.matchMedia('(pointer: coarse)').matches;
+    // --- map core --- (pure: tests/test_map_overlay_js.py runs this block under node)
+    const HELP_URL = 'https://www.chicago.gov/city/en/depts/cacc/provdrs/care/svcs/lost_pet_recovery.html';
+    // file: the key in stray311.json. `r` in map_data.json uses the names here.
+    const REPORTS = {
+        stray: { file: 'data', title: 'Stray animal report', plural: 'stray animal reports', legend: 'Stray reports', detail: 'Confined' },
+        deceased: { file: 'deceased', title: 'Deceased-dog report', plural: 'deceased-dog reports', legend: 'Deceased dogs', detail: 'Where' },
+        aggressive: { file: 'aggressive', title: 'Aggressive-animal report', plural: 'aggressive-animal reports', legend: 'Aggressive animals', detail: 'Behavior' }
+    };
+    const KINDS = Object.keys(REPORTS);
+    const SHAPES = {
+        dog: 'circle cx="20" cy="20" r="16"', stray: 'circle cx="20" cy="20" r="16"',
+        deceased: 'rect x="4" y="4" width="32" height="32" rx="4"', aggressive: 'path d="M20 4 37 35H3Z" stroke-linejoin="round"'
+    };
+    const STATUS_TEXT = { RTO: 'Returned to owner', Other: '' };
 
-    // Escape free text before injecting it into popup HTML: 311 fields are
-    // user-submitted and every dog field (name, found_at, breed, gender, url)
-    // is scraped from 24petconnect, i.e. attacker-controlled from this page's
-    // point of view (tests/test_template_escaping.py). This page does not
-    // extend base.html, so it keeps its own copy of escapeHtml.
+    // Escape free text before it reaches HTML: 311 fields are typed in by the public and every dog
+    // field is scraped, i.e. attacker-controlled from this page's point of view
+    // (tests/test_template_escaping.py). This page does not extend base.html, so it keeps its own
+    // copy of escapeHtml.
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
             ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-
-    function makeStray311Markers(rows) {
-        const group = L.layerGroup();
-        rows.forEach(r => {
-            // Schema: [id, lat, long, requested_datetime, address, media_url, status, animal_desc, confined, updated_datetime]
-            const lat = r[1], lon = r[2];
-            if (lat == null || lon == null) return;
-            const sv = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}`;
-            const opened = formatLocal(r[3]);
-            const status = r[6] ? r[6].charAt(0).toUpperCase() + r[6].slice(1) : '';
-            const statusLine = status ? `<span style="color:#555;">Status: <b>${esc(status)}</b></span><br>` : '';
-            // updated_datetime is the close date when the request is closed
-            const isClosed = (r[6] || '').toLowerCase() === 'closed';
-            const closedLine = (isClosed && r[9]) ? `<span style="color:#555;">Closed: ${esc(formatLocal(r[9]))}</span><br>` : '';
-            const animalLine = r[7] ? `<div style="margin-top:4px;">🐾 ${esc(r[7])}</div>` : '';
-            const confinedLine = r[8] ? `<div style="color:#555; font-size:0.85em;">Confined: ${esc(r[8])}</div>` : '';
-            const thumb = r[5] ? `<a href="${encodeURI(r[5])}" target="_blank" rel="noopener noreferrer"><img class="sr-thumb" src="${encodeURI(r[5])}" alt="311 report photo" loading="lazy"></a>` : '';
-            const popup = `
-                <div style="width:210px; font-family: sans-serif;">
-                    <b style="font-size:1em">Stray Animal Complaint</b><br>
-                    <div style="margin-top:4px; font-size:0.9em; color:#333;">
-                        <span style="color:#555;">Opened: ${esc(opened)}</span><br>
-                        ${statusLine}
-                        ${closedLine}
-                        ${esc(r[4] || '')}
-                        ${animalLine}
-                        ${confinedLine}
-                        <a href="${sv}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:6px; font-size:0.85em; color:#0969da; text-decoration:none;">📍 Street View</a>
-                        ${thumb}
-                    </div>
-                </div>`;
-            L.circleMarker([lat, lon], {
-                radius: COARSE_POINTER ? 11 : 8, color: '#FDB81E', fillColor: '#F9C642',
-                fillOpacity: 0.7, weight: COARSE_POINTER ? 3 : 2
-            }).bindPopup(popup).addTo(group);
-        });
-        return group;
+    function httpUrl(s) {
+        return /^https?:\/\//i.test(String(s || '')) ? String(s) : '';
     }
-
-    function formatLocal(iso) {
-        if (!iso) return '';
+    function shapeSvg(kind) {
+        const s = SHAPES[kind];
+        return `<svg viewBox="0 0 40 40" aria-hidden="true"><${s} fill="none" stroke="#0d1117" stroke-width="6"/><${s} class="fill-${kind}" stroke="#ffffff" stroke-width="2.5"/></svg>`;
+    }
+    function streetViewUrl(lat, lon) {
+        return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${Number(lat)},${Number(lon)}`;
+    }
+    function dashboardUrl(q) {
+        return 'index.html?q=' + encodeURIComponent(q);
+    }
+    // stray311.json row: [id, lat, long, requested, address, media_url, status, description, detail, updated]
+    function reportFrom(row) {
+        return { id: row[0], lat: row[1], lon: row[2], opened: row[3], address: row[4], media: row[5],
+                 closed: String(row[6] || '').toLowerCase() === 'closed', description: row[7], detail: row[8], updated: row[9] };
+    }
+    // Timeframes count back from when the build fetched the reports, as the counts in
+    // map_data.json do. Undated reports show in every timeframe rather than vanish.
+    function rowsInRange(rows, days, updated) {
+        const cutoff = Date.parse(updated) - days * 864e5;
+        return rows.filter(r => !(Date.parse(r[3]) < cutoff));
+    }
+    function formatWhen(iso, withTime) {
         const d = new Date(iso);
-        return isNaN(d) ? iso : d.toLocaleString();
+        if (!iso || isNaN(d)) return '';
+        const opts = { month: 'short', day: 'numeric', year: 'numeric' };
+        if (withTime) { opts.hour = 'numeric'; opts.minute = '2-digit'; }
+        return d.toLocaleString(undefined, opts);
     }
-
-    // Filter the baked superset to the selected timeframe and (re)draw the layer
-    function render311() {
-        const toggle311 = document.getElementById('toggle311');
-        const wasOn = stray311Layer && mapObj.hasLayer(stray311Layer);
-        if (stray311Layer) mapObj.removeLayer(stray311Layer);
-
-        const cutoff = Date.now() - stray311Days * 864e5;
-        const rows = stray311AllRows.filter(r => {
-            const t = r[3] ? new Date(r[3]).getTime() : NaN;
-            return isNaN(t) ? true : t >= cutoff; // keep undated rows rather than drop data
-        });
-
-        stray311Layer = makeStray311Markers(rows);
-        if (toggle311.checked || wasOn) mapObj.addLayer(stray311Layer);
-
-        const n = rows.length;
-        document.getElementById('caption311').textContent =
-            `${n} report${n === 1 ? '' : 's'} · updated ${formatLocal(stray311Updated)}`;
+    function ageText(iso, now) {
+        const hours = Math.floor((now - Date.parse(iso)) / 36e5);
+        if (isNaN(hours)) return 'Date unknown';
+        if (hours < 1) return 'Less than an hour ago';
+        if (hours < 48) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+        return `${Math.floor(hours / 24)} days ago`;
     }
+    function rangeText(days) {
+        return days === 1 ? 'Last 24 hours' : days === 2 ? 'Last 48 hours' : `Last ${days} days`;
+    }
+    function dogPopupHtml(dog) {
+        const status = Object.prototype.hasOwnProperty.call(STATUS_TEXT, dog.status) ? STATUS_TEXT[dog.status] : dog.status;
+        return `<div class="pop">
+            <h2><a href="${esc(dog.url)}" target="_blank" rel="noopener noreferrer">${esc(dog.name)}</a> <small>${esc(dog.id)}</small></h2>
+            ${status ? `<p><span class="pop-status ${esc(dog.status)}">${esc(status)}</span></p>` : ''}
+            <p>${esc(dog.breed)}<br>${esc(dog.gender)}${dog.intake_date ? `<br>Intake: ${esc(dog.intake_date)}` : ''}</p>
+            <p class="muted">Found at ${esc(dog.found_at)}</p>
+            <p class="pop-links"><a href="${esc(streetViewUrl(dog.coords[0], dog.coords[1]))}" target="_blank" rel="noopener noreferrer">Street View</a> <a href="${esc(dashboardUrl(dog.id))}">Open on dashboard</a></p>
+        </div>`;
+    }
+    function reportPopupHtml(kind, rep, now) {
+        const type = REPORTS[kind];
+        const photo = httpUrl(rep.media);
+        const when = formatWhen(rep.opened, true);
+        const closedOn = formatWhen(rep.updated);
+        return `<div class="pop ph-no-capture">
+            <h2>${esc(type.title)}</h2>
+            <p class="muted">${esc(ageText(rep.opened, now))}${when ? ` · ${esc(when)}` : ''}</p>
+            ${rep.description === null ? '<p class="muted">Description withheld</p>' : rep.description ? `<p>${esc(rep.description)}</p>` : ''}
+            ${rep.detail ? `<p>${type.detail}: ${esc(rep.detail)}</p>` : ''}
+            <p>${esc(rep.address)}</p>
+            ${photo ? `<a href="${esc(photo)}" target="_blank" rel="noopener noreferrer"><img class="sr-thumb" src="${esc(photo)}" alt="Photo sent with the report" loading="lazy"></a>` : ''}
+            <p class="pop-links"><a href="${esc(streetViewUrl(rep.lat, rep.lon))}" target="_blank" rel="noopener noreferrer">Street View</a> <a href="${HELP_URL}" data-help="popup" target="_blank" rel="noopener noreferrer">Lost your dog?</a></p>
+            ${rep.closed ? `<p class="muted">City closed this request${closedOn ? ` on ${esc(closedOn)}` : ''}. That doesn't mean the animal was found.</p>` : ''}
+            ${kind === 'deceased' ? '<p class="muted">The city records no description. Call 311 to ask about a specific dog.</p>' : ''}
+            <p class="fine">Reported to 311, not verified. The address is where the report was made about, not proof of who owns the animal. <a href="feedback.html">Report a problem</a></p>
+        </div>`;
+    }
+    function findDogs(dogs, query) {
+        const q = String(query).trim().replace(/\s+/g, ' ').toLowerCase();
+        if (q.length < 2) return null;
+        return dogs.filter(d => [d.name + ' (' + d.id + ')', d.found_at].some(v => String(v).toLowerCase().includes(q)));
+    }
+    // --- end map core ---
 
-    function enable311() {
-        // Already loaded once — just re-filter/redraw and show the timeframe control
-        if (stray311Loaded) {
-            if (stray311AllRows.length) {
-                document.getElementById('timeframe311').style.display = 'block';
-                render311();
-            } else {
-                hide311Row();
-            }
-            return;
+    // --- The map and its tiles ---
+    // folium's script follows this one: hook the map and its tile layer as they are created.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    let mapObj = null;
+    const mapReady = new Promise(resolve => L.Map.addInitHook(function () {
+        mapObj = this;
+        if (reducedMotion) this.options.zoomAnimation = this.options.fadeAnimation = this.options.markerZoomAnimation = false;
+        resolve();
+    }));
+
+    // The site's theme decides the tiles, before the first one is requested.
+    const TILE_URLS = {"dark_all": "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_2tly_1_6bcbb8be1de932b675db1a88", "light_all": "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=cb1_2tly_1_6bcbb8be1de932b675db1a88"};
+    const lightMode = () => document.body.classList.contains('light-mode');
+    const themeTileUrl = () => lightMode() ? TILE_URLS.light_all : TILE_URLS.dark_all;
+    let baseTiles = null;
+    let satTiles = null;
+    let satOn = false;
+    L.TileLayer.addInitHook(function () {
+        if (this._url !== TILE_URLS.dark_all) return;
+        baseTiles = this;
+        this._url = themeTileUrl();
+    });
+    let shownLight = lightMode();
+    new MutationObserver(() => {
+        if (lightMode() === shownLight) return; // some other class, such as popup-open
+        shownLight = lightMode();
+        const url = themeTileUrl();
+        if (baseTiles && baseTiles._url !== url) {
+            // Without setUrl's own redraw: at a half zoom Leaflet 1.9.3 then asks for tiles at
+            // "10.5", which do not exist. Adding the layer again rounds the zoom.
+            baseTiles.setUrl(url, true);
+            if (mapObj.hasLayer(baseTiles)) mapObj.removeLayer(baseTiles).addLayer(baseTiles);
         }
-        stray311Loaded = true;
+        applyMarkColors();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-        fetch('stray311.json')
-            .then(r => r.ok ? r.json() : Promise.reject('no snapshot'))
-            .then(snap => {
-                stray311AllRows = (snap && snap.data) || [];
-                stray311Updated = (snap && snap.updated) || '';
-                if (!stray311AllRows.length) { hide311Row(); return; }
-                document.getElementById('timeframe311').style.display = 'block';
-                render311();
-            })
-            .catch(() => hide311Row());
+    // The marks follow the theme through CSS. Satellite photos are dark whatever the theme, so the
+    // dark set (still on :root) is pinned on <body> while they show.
+    const MARK_COLORS = ['--map-dog', '--map-stray', '--map-deceased', '--map-aggressive', '--map-ink'];
+    function applyMarkColors() {
+        const root = getComputedStyle(document.documentElement);
+        MARK_COLORS.forEach(name => {
+            if (satOn) document.body.style.setProperty(name, root.getPropertyValue(name).trim());
+            else document.body.style.removeProperty(name);
+        });
+        const g = heatGradient();
+        document.body.style.setProperty('--heat-ramp', `linear-gradient(90deg, ${[0.2, 0.6, 1].map(at => g[at]).join(', ')})`);
+        if (heatLayer) heatLayer.setOptions({ gradient: g });
+    }
+    function setSatellite(on) {
+        satOn = on;
+        if (on && !satTiles) {
+            satTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                { attribution: 'Tiles &copy; Esri', maxZoom: 20, maxNativeZoom: 19 });
+        }
+        mapObj.addLayer(on ? satTiles : baseTiles);
+        if (on) mapObj.removeLayer(baseTiles); else if (satTiles) mapObj.removeLayer(satTiles);
+        applyMarkColors();
     }
 
-    function hide311Row() {
-        document.getElementById('toggle311').checked = false;
-        document.getElementById('row311').style.display = 'none';
-        document.getElementById('caption311').style.display = 'none';
-        document.getElementById('timeframe311').style.display = 'none';
+    // --- Marks ---
+    // Names itself for screen readers each time Leaflet draws it (Leaflet names image icons only).
+    const MarkIcon = L.DivIcon.extend({
+        createIcon(old) {
+            const el = L.DivIcon.prototype.createIcon.call(this, old);
+            el.setAttribute('aria-label', this.options.label());
+            return el;
+        }
+    });
+    function markIcon(kind, size, inner, label, extra = '') {
+        const box = coarsePointer ? Math.max(size, 44) : size;
+        return new MarkIcon({
+            className: 'map-mark ph-no-capture' + extra, iconSize: [box, box], popupAnchor: [0, -size / 2], label,
+            html: `<span class="map-shape ${kind}" style="width:${size}px;height:${size}px">${shapeSvg(kind)}${inner ? `<b>${inner}</b>` : ''}</span>`
+        });
+    }
+    const GROUP_SIZES = { dog: [36, 42, 48], stray: [26, 30, 34], deceased: [28, 32, 36], aggressive: [38, 42, 46] };
+    function clusterGroup(kind, radius) {
+        const what = kind === 'dog' ? 'dogs' : REPORTS[kind].plural;
+        const pane = kind === 'dog' ? 'markerPane' : 'reports';
+        return L.markerClusterGroup({
+            maxClusterRadius: radius, spiderfyOnMaxZoom: true, showCoverageOnHover: false, animate: !reducedMotion, clusterPane: pane,
+            iconCreateFunction(cluster) {
+                const n = cluster.getChildCount();
+                return markIcon(kind, GROUP_SIZES[kind][n < 10 ? 0 : n < 100 ? 1 : 2], n, () => `${n} ${what}, zoom in`, ' map-group');
+            }
+        }).on('click keypress', e => {
+            if (e.type === 'click' || e.originalEvent.key === 'Enter') togglePopup(e.layer);
+        });
     }
 
-    // 5b. Search Bar Logic (clear button, keyboard nav, result count)
-    const searchInput = document.getElementById('mapSearch');
-    const resultsDiv = document.getElementById('mapSearchResults');
-    const clearBtn = document.getElementById('mapSearchClear');
-    let activeIndex = -1; // highlighted result for keyboard nav
-
-    function updateClearVisibility() {
-        clearBtn.style.display = searchInput.value.length ? 'block' : 'none';
+    // One pop-up at a time, built when it opens. mark.popup = {kind, html()}.
+    let openMark = null;
+    let usedKeyboard = false;
+    document.addEventListener('keydown', () => { usedKeyboard = true; }, true);
+    document.addEventListener('pointerdown', () => { usedKeyboard = false; }, true);
+    function togglePopup(mark) {
+        const again = openMark === mark;
+        mapObj.closePopup();
+        if (!again) openPopup(mark);
     }
+    function openPopup(mark) {
+        // Keep clear of the header and search, the buttons, the footer and the legend. A short
+        // screen has no room for them all: there the search and legend step aside (body.popup-open).
+        const { x, y } = mapObj.getSize();
+        const narrow = x < 600;
+        const short = y < 500;
+        const top = short ? 72 : 134;
+        const legend = $id('mapLegend');
+        const bottom = 48 + (short || legend.hidden ? 0 : legend.offsetHeight + 24);
+        const popup = L.popup({
+            className: 'map-popup', closeOnEscapeKey: false, minWidth: Math.min(200, x - 120), maxWidth: Math.min(270, x - 108),
+            maxHeight: Math.max(120, y - top - bottom - 48), autoPanPaddingTopLeft: [narrow ? 12 : 64, top], autoPanPaddingBottomRight: [62, bottom]
+        }, mark).setLatLng(mark.getLatLng()).setContent(mark.popup.html());
+        popup.on('remove', () => {
+            if (openMark !== mark) return;
+            const at = document.activeElement; // <body> when the pop-up left the page with the focus in it
+            openMark = null;
+            if (usedKeyboard && (at === document.body || popup.getElement().contains(at))) (mark.getElement() || mapObj.getContainer()).focus({ preventScroll: true });
+        });
+        openMark = mark;
+        popup.openOn(mapObj);
+        if (usedKeyboard) {
+            const body = popup.getElement().querySelector('.leaflet-popup-content');
+            body.tabIndex = -1;
+            body.focus({ preventScroll: true });
+        }
+        track('map_popup_opened', { kind: mark.popup.kind });
+    }
+    function closePopupOf(kinds) {
+        if (openMark && kinds.includes(openMark.popup.kind)) mapObj.closePopup();
+    }
+
+    // --- Dogs (map_data.json) ---
+    let dogs = [];
+    let dogGroup = null;
+    const dogMarks = new Map();
+    // map_data.json `r`: {updated, stray: {"1": n, ...} or null when unavailable, ...}. Undefined
+    // while loading or from an older file: the layers then work without counts.
+    let reportCounts;
+
+    const dogData = fetch('map_data.json').then(res => {
+        if (!res.ok) throw new Error('map_data.json: ' + res.status);
+        return res.json();
+    }).then(payload => {
+        // Row: [id, name, breed_idx, gender_idx, lat, lon, found_at, intake_date, status_idx]
+        dogs = payload.data.map(row => ({
+            id: String(row[0]), name: String(row[1] || 'Unnamed'), breed: payload.b[row[2]] || 'Unknown', gender: payload.g[row[3]] || 'Unknown',
+            coords: [row[4], row[5]], found_at: row[6], intake_date: row[7] || '', status: (payload.s || [])[row[8]] || '',
+            url: `https://24petconnect.com/chgoall/Details/CHGO/${encodeURIComponent(row[0])}`
+        }));
+        reportCounts = payload.r || undefined;
+    });
+
+    mapReady.then(startMap);
+    Promise.all([mapReady, dogData]).then(showDogs).catch(err => {
+        console.error('Dog pins:', err);
+        $id('toggleDogs').checked = false;
+        ['toggleDogs', 'toggleHeat', 'btnRecenter'].forEach(id => { $id(id).disabled = true; });
+        showNotice('The dog pins could not load. Check your connection, then reload the page.');
+    });
+
+    function startMap() {
+        mapObj.on('popupopen popupclose', e => document.body.classList.toggle('popup-open', e.type === 'popupopen'));
+        mapObj.createPane('heat').style.cssText = 'z-index:350;pointer-events:none';
+        mapObj.createPane('reports').style.zIndex = 590; // under the dogs' marker pane (600)
+        const facility = L.marker([41.8415, -87.6859], {
+            icon: new MarkIcon({ className: 'map-mark map-cacc', iconSize: [coarsePointer ? 52 : 48, coarsePointer ? 44 : 24], popupAnchor: [0, -12], html: '<span>CACC</span>', label: () => 'CACC Headquarters' }),
+            zIndexOffset: -1000
+        }).addTo(mapObj);
+        facility.bindPopup('<div class="pop"><h2>CACC Headquarters</h2><p>2741 S Western Ave</p></div>');
+        ['btnLocate', 'btnLayers'].forEach(id => { $id(id).disabled = false; });
+        applyMarkColors();
+        renderLayers();
+        // Space presses a mark as it does any button; Leaflet and markercluster handle only Enter.
+        mapObj.getContainer().addEventListener('keydown', e => {
+            if (e.key !== ' ' || !e.target.classList.contains('leaflet-marker-icon')) return;
+            e.preventDefault();
+            const group = e.target.classList.contains('map-group');
+            e.target.click();
+            if (group) mapObj.getContainer().focus({ preventScroll: true }); // the group is about to go
+        });
+    }
+
+    function showDogs() {
+        dogGroup = clusterGroup('dog', 50);
+        dogs.forEach(dog => {
+            const mark = L.marker(dog.coords, {
+                icon: markIcon('dog', 32, '<i class="fas fa-paw" aria-hidden="true"></i>', () => dog.name + ', found at ' + dog.found_at)
+            });
+            mark.popup = { kind: 'dog', html: () => dogPopupHtml(dog) };
+            dogMarks.set(dog.id, mark);
+        });
+        dogGroup.addLayers([...dogMarks.values()]);
+        setDogs($id('toggleDogs').checked);
+        ['mapSearch', 'btnRecenter'].forEach(id => { $id(id).disabled = false; });
+        renderLayers();
+
+        const id = new URLSearchParams(window.location.search).get('id');
+        if (!id) return;
+        if (dogMarks.has(id)) { focusDog(id); return; }
+        showNotice("This dog isn't on the current map.", { href: dashboardUrl(id), text: 'Find it on the dashboard' });
+        track('map_link_missed', {});
+    }
+
+    function setDogs(on) {
+        $id('toggleDogs').checked = on;
+        if (!dogGroup) return;
+        if (on) mapObj.addLayer(dogGroup);
+        else { closePopupOf(['dog']); mapObj.removeLayer(dogGroup); }
+        renderLegend();
+    }
+    function focusDog(id) {
+        const dog = dogs.find(d => d.id === id);
+        const mark = dogMarks.get(id);
+        if (!mark) return;
+        setDogs(true); // a pin that is off cannot be shown
+        $id('mapSearch').value = dog.name + ' (' + dog.id + ')';
+        hideResults();
+        dogGroup.zoomToShowLayer(mark, () => { if (openMark !== mark) openPopup(mark); });
+    }
+
+    // --- Heatmap (leaflet.heat, downloaded on first use) ---
+    let heatLayer = null;
+    let heatScript = null;
+    // Shades of one blue, few to many dogs: brighter on dark tiles and photos, darker on light ones.
+    function heatGradient() {
+        return lightMode() && !satOn
+            ? { 0.2: '#b9dff2', 0.6: '#2b8ec7', 1: '#00406b' }
+            : { 0.2: '#0f4c6b', 0.6: '#2a93c9', 1: '#c4e8f7' };
+    }
+    function loadHeatScript() {
+        if (!heatScript) heatScript = new Promise((resolve, reject) => {
+            const el = document.createElement('script');
+            el.src = 'https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js';
+            el.onload = resolve;
+            el.onerror = () => { heatScript = null; el.remove(); reject(new Error('leaflet.heat')); };
+            document.head.appendChild(el);
+        });
+        return heatScript;
+    }
+    function makeHeatLayer() {
+        // leaflet.heat always draws in the overlay pane, where its canvas swallows taps: move it to
+        // the pane made for it, below the marks.
+        const base = L.HeatLayer.prototype;
+        const Heat = L.HeatLayer.extend({
+            onAdd(map) { base.onAdd.call(this, map); map.getPane('heat').appendChild(this._canvas); },
+            onRemove(map) { map.getPane('overlayPane').appendChild(this._canvas); base.onRemove.call(this, map); },
+            // Both can be called with the layer off the map: by a theme change, and by a frame still due.
+            redraw() { return this._map ? base.redraw.call(this) : this; },
+            _redraw() { if (this._map) base._redraw.call(this); else this._frame = null; }
+        });
+        return new Heat(dogs.map(d => d.coords), { radius: 26, blur: 20, max: 6, maxZoom: 11, minOpacity: 0.15, gradient: heatGradient() });
+    }
+    // Said twice: a toast is under the Layers sheet on a phone, and the panel may be closed.
+    function showLayerError(id, msg) {
+        $id(id).textContent = msg;
+        $id(id).hidden = false;
+        showToast(msg);
+    }
+    function setHeat(on) {
+        $id('heatError').hidden = true;
+        if (!on) { if (heatLayer) mapObj.removeLayer(heatLayer); renderLegend(); return; }
+        Promise.all([loadHeatScript(), dogData]).then(() => {
+            if (!$id('toggleHeat').checked) return; // switched off while it was loading
+            if (!heatLayer) heatLayer = makeHeatLayer();
+            mapObj.addLayer(heatLayer);
+            renderLegend();
+        }).catch(() => {
+            $id('toggleHeat').checked = false;
+            showLayerError('heatError', 'The heatmap could not load. Check your connection and try again.');
+        });
+    }
+
+    // --- 311 reports (stray311.json, downloaded when the first layer is switched on) ---
+    // The browser cannot ask the city itself: its https certificate is invalid and http would be
+    // blocked. Each build saves the last 30 days instead.
+    let reportDays = 7;
+    let snapshot = null;
+    let snapshotLoad = null;
+    const reportLayers = {};
+    KINDS.forEach(kind => { reportLayers[kind] = { on: false, group: null, days: 0, marks: new Map() }; });
+
+    function loadSnapshot() {
+        if (!snapshotLoad) snapshotLoad = fetch('stray311.json').then(res => {
+            if (!res.ok) throw new Error('stray311.json: ' + res.status);
+            return res.json();
+        }).then(json => {
+            snapshot = { updated: json.updated };
+            KINDS.forEach(kind => { snapshot[kind] = Array.isArray(json[REPORTS[kind].file]) ? json[REPORTS[kind].file] : null; });
+        }).catch(err => { snapshotLoad = null; throw err; }); // the next switch tries again
+        return snapshotLoad;
+    }
+    // Reports of a kind in the timeframe: a number, null (unavailable) or undefined (not known yet).
+    function reportCount(kind) {
+        if (snapshot) return snapshot[kind] && rowsInRange(snapshot[kind], reportDays, snapshot.updated).length;
+        if (!reportCounts) return undefined;
+        return reportCounts[kind] ? reportCounts[kind][reportDays] : null;
+    }
+    function reportMark(kind, row) {
+        const marks = reportLayers[kind].marks;
+        let mark = marks.get(row);
+        if (!mark) {
+            const size = { stray: 18, deceased: 20, aggressive: 26 }[kind];
+            const label = () => `${REPORTS[kind].title}, ${ageText(row[3], Date.now())}, ` + row[4];
+            mark = L.marker([row[1], row[2]], { pane: 'reports', icon: markIcon(kind, size, '', label) });
+            mark.popup = { kind, html: () => reportPopupHtml(kind, reportFrom(row), Date.now()) };
+            marks.set(row, mark);
+        }
+        return mark;
+    }
+    function drawReports(kind) {
+        const layer = reportLayers[kind];
+        if (layer.group) mapObj.removeLayer(layer.group);
+        if (!layer.on || !snapshot || !snapshot[kind]) return;
+        if (!layer.group || layer.days !== reportDays) {
+            // City-wide, single marks merge into a blob; close up, they can stand apart.
+            layer.group = clusterGroup(kind, zoom => zoom < 13 ? 70 : zoom < 15 ? 50 : 36);
+            layer.group.addLayers(rowsInRange(snapshot[kind], reportDays, snapshot.updated).map(row => reportMark(kind, row)));
+            layer.days = reportDays;
+        }
+        mapObj.addLayer(layer.group);
+    }
+    function setReports(kind, on) {
+        reportLayers[kind].on = on;
+        $id('reportsError').hidden = true;
+        if (!on) closePopupOf([kind]);
+        if (!on || snapshot) { drawReports(kind); renderLayers(); return; }
+        renderLayers();
+        loadSnapshot().then(() => {
+            drawReports(kind);
+            renderLayers();
+        }).catch(() => {
+            reportLayers[kind].on = false;
+            showLayerError('reportsError', 'The 311 reports could not load. Check your connection, then switch a layer on again.');
+            renderLayers();
+        });
+    }
+
+    // --- Layers panel and legend ---
+    function renderLayers() {
+        KINDS.forEach(kind => {
+            const layer = reportLayers[kind];
+            const n = reportCount(kind);
+            if (n === null) layer.on = false;
+            const box = $id('toggle-' + kind);
+            box.checked = layer.on;
+            box.disabled = n === null;
+            $id('row-' + kind).classList.toggle('off', n === null);
+            $id('count-' + kind).textContent = n === null ? 'Not available right now'
+                : layer.on && !snapshot ? 'Loading…' : n === 0 ? 'None in this period' : n === undefined ? '' : n.toLocaleString();
+        });
+        const updated = formatWhen((snapshot || reportCounts || {}).updated, true);
+        $id('reportsCaption').textContent = "Not verified. Most are closed, and the animal may be gone. We can't match reports to shelter dogs. "
+            + `Source: Chicago 311${updated ? `, updated ${updated}` : ''}.`;
+        renderLegend();
+    }
+    function renderLegend() {
+        const heatOn = !!(heatLayer && mapObj.hasLayer(heatLayer));
+        const kinds = KINDS.filter(kind => reportLayers[kind].on && snapshot);
+        const legend = $id('mapLegend');
+        legend.hidden = !heatOn && !kinds.length;
+        if (legend.hidden) return;
+        const item = (kind, text) => `<span><span class="map-shape">${shapeSvg(kind)}</span>${text}</span>`;
+        legend.innerHTML = '<span class="sr-only">Open layers. Showing:</span>'
+            + ($id('toggleDogs').checked ? item('dog', 'Dogs') : '')
+            + kinds.map(kind => item(kind, REPORTS[kind].legend)).join('')
+            + (kinds.length ? `<span class="legend-range">${rangeText(reportDays)}</span>` : '')
+            + (heatOn ? '<span>Fewer <span class="heat-ramp"></span> more dogs</span>' : '');
+    }
+    document.querySelectorAll('[data-shape]').forEach(el => {
+        el.className = 'map-shape';
+        el.innerHTML = shapeSvg(el.dataset.shape);
+    });
+
+    const panel = $id('layersPanel');
+    const btnLayers = $id('btnLayers');
+    function setPanel(open) {
+        panel.hidden = !open;
+        btnLayers.classList.toggle('active', open);
+        btnLayers.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btnLayers.addEventListener('click', () => setPanel(panel.hidden));
+    $id('layersClose').addEventListener('click', () => { setPanel(false); btnLayers.focus(); });
+    $id('mapLegend').addEventListener('click', () => { setPanel(true); panel.focus(); });
+    document.addEventListener('click', e => {
+        // composedPath, not contains(): a tap can redraw the legend it landed on.
+        const path = e.composedPath();
+        if (!panel.hidden && ![panel, btnLayers, $id('mapLegend')].some(el => path.includes(el))) setPanel(false);
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open], .mobile-nav-drawer.open')) return;
+        if (!panel.hidden && !(openMark && document.activeElement.closest('.leaflet-container'))) {
+            setPanel(false);
+            btnLayers.focus();
+        } else if (mapObj) mapObj.closePopup();
+    });
+
+    function onToggle(id, layer, apply) {
+        $id(id).addEventListener('change', e => {
+            apply(e.target.checked);
+            track('map_layer_toggled', { layer, on: e.target.checked });
+        });
+    }
+    onToggle('toggleDogs', 'dogs', setDogs);
+    onToggle('toggleHeat', 'heatmap', setHeat);
+    onToggle('toggleSat', 'satellite', setSatellite);
+    KINDS.forEach(kind => onToggle('toggle-' + kind, kind, on => setReports(kind, on)));
+    $id('rangeControl').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-days]');
+        if (!btn || Number(btn.dataset.days) === reportDays) return;
+        reportDays = Number(btn.dataset.days);
+        btn.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        closePopupOf(KINDS);
+        renderLayers();
+        // One layer per task: all three in one go hold up a slow phone for a quarter of a second.
+        KINDS.forEach(kind => { if (reportLayers[kind].on) setTimeout(() => drawReports(kind)); });
+        track('map_range_changed', { days: reportDays });
+    });
+    document.addEventListener('click', e => {
+        const link = e.target.closest('a[data-help]');
+        if (link) track('map_help_clicked', { source: link.dataset.help });
+    });
+
+    // --- Locate and recenter ---
+    let hereMark = null;
+    function clearHere() {
+        if (hereMark) mapObj.removeLayer(hereMark);
+        hereMark = null;
+    }
+    $id('btnLocate').addEventListener('click', () => {
+        if (!navigator.geolocation) { showToast('Location is not supported on this device.'); return; }
+        const btn = $id('btnLocate');
+        btn.classList.add('active');
+        navigator.geolocation.getCurrentPosition(pos => {
+            btn.classList.remove('active');
+            clearHere();
+            const at = [pos.coords.latitude, pos.coords.longitude];
+            hereMark = L.marker(at, {
+                icon: new MarkIcon({
+                    className: 'map-mark', iconSize: [32, 40], iconAnchor: [16, 40], popupAnchor: [0, -38], label: () => 'You are here',
+                    html: '<svg viewBox="0 0 32 40" width="32" height="40" aria-hidden="true"><path d="M16 38C16 38 29 24 29 15a13 13 0 1 0-26 0c0 9 13 23 13 23Z" fill="#E4002B" stroke="#ffffff" stroke-width="2.5"/><circle cx="16" cy="15" r="5" fill="#ffffff"/></svg>'
+                }),
+                zIndexOffset: 1000
+            }).bindPopup('<div class="pop"><h2>You are here</h2></div>').addTo(mapObj);
+            if (reducedMotion) mapObj.setView(at, 14, { animate: false }); else mapObj.flyTo(at, 14);
+        }, err => {
+            btn.classList.remove('active');
+            showToast(err.code === err.PERMISSION_DENIED ? 'Location permission denied.' : 'Could not determine your location.');
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    });
+    $id('btnRecenter').addEventListener('click', () => {
+        const padding = { paddingTopLeft: [12, mapObj.getSize().x < 600 ? 134 : 76], paddingBottomRight: [12, 48] };
+        const bounds = L.latLngBounds(dogs.map(d => d.coords));
+        if (reducedMotion) mapObj.fitBounds(bounds, { ...padding, animate: false }); else mapObj.flyToBounds(bounds, padding);
+        clearSearch();
+    });
+
+    // --- Search: a combobox over the pinned dogs ---
+    const searchInput = $id('mapSearch');
+    let activeOption = -1;
+    const options = () => [...$id('mapSearchList').children];
 
     function hideResults() {
-        resultsDiv.style.display = 'none';
-        resultsDiv.innerHTML = '';
-        activeIndex = -1;
+        clearTimeout(searchInput.timer);
+        $id('mapSearchResults').hidden = true;
+        $id('mapSearchList').textContent = '';
+        $id('mapSearchClear').hidden = !searchInput.value;
+        searchInput.setAttribute('aria-expanded', 'false');
+        searchInput.removeAttribute('aria-activedescendant');
+        activeOption = -1;
     }
-
     function clearSearch() {
         searchInput.value = '';
-        updateClearVisibility();
         hideResults();
-        if (locateMarker) { mapObj.removeLayer(locateMarker); locateMarker = null; }
+        clearHere();
     }
-
-    clearBtn.addEventListener('click', () => { clearSearch(); searchInput.focus(); });
-
-    // Debounced filtering on input
-    const handleMapSearch = debounce(function() {
-        updateClearVisibility();
-        const filter = searchInput.value.trim().toUpperCase();
-        resultsDiv.innerHTML = '';
-        activeIndex = -1;
-
-        if (filter.length < 2) { hideResults(); return; }
-
-        const matches = mapDogData.filter(dog =>
-            dog.name.toUpperCase().includes(filter) || String(dog.id).includes(filter)
-        );
-
-        if (!matches.length) { hideResults(); return; }
-
-        resultsDiv.style.display = 'block';
-        const shown = matches.slice(0, 8);
-
-        const count = document.createElement('div');
-        count.className = 'search-result-count';
-        count.textContent = matches.length > shown.length
-            ? `Showing ${shown.length} of ${matches.length}`
-            : `${matches.length} match${matches.length === 1 ? '' : 'es'}`;
-        resultsDiv.appendChild(count);
-
-        shown.forEach(dog => {
-            const div = document.createElement('div');
-            div.className = 'search-result-item';
-            div.innerText = `${dog.name} (${dog.id})`;
-            div.dataset.id = dog.id;
-            div.onclick = () => { focusDog(dog.id); hideResults(); };
-            resultsDiv.appendChild(div);
+    function runSearch() {
+        hideResults();
+        const matches = findDogs(dogs, searchInput.value);
+        if (!matches) return;
+        const list = $id('mapSearchList');
+        matches.slice(0, 8).forEach((dog, i) => {
+            const el = document.createElement('div');
+            el.className = 'search-result-item';
+            el.id = 'mapOption' + i;
+            el.setAttribute('role', 'option');
+            el.setAttribute('aria-selected', 'false');
+            el.dataset.id = dog.id;
+            el.textContent = dog.name + ' (' + dog.id + ')';
+            const where = document.createElement('span');
+            where.textContent = dog.found_at;
+            el.appendChild(where);
+            list.appendChild(el);
         });
-    }, 300);
-
-    searchInput.addEventListener('input', handleMapSearch);
-
-    // Keyboard navigation (arrows / enter / escape) — not debounced
-    searchInput.addEventListener('keydown', (e) => {
-        const items = Array.from(resultsDiv.querySelectorAll('.search-result-item'));
-        if (e.key === 'Escape') { hideResults(); return; }
-        if (!items.length) {
-            if (e.key === 'Enter') {
-                // No dropdown open; jump to first match if any
-                const filter = searchInput.value.trim().toUpperCase();
-                const m = mapDogData.find(d => d.name.toUpperCase().includes(filter) || String(d.id).includes(filter));
-                if (m) { focusDog(m.id); hideResults(); }
-            }
-            return;
-        }
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            activeIndex = (activeIndex + 1) % items.length;
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            activeIndex = (activeIndex - 1 + items.length) % items.length;
-        } else if (e.key === 'Enter') {
-            e.preventDefault();
-            const target = activeIndex >= 0 ? items[activeIndex] : items[0];
-            if (target) { focusDog(target.dataset.id); hideResults(); }
-            return;
-        } else {
-            return;
-        }
-        items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
-        if (activeIndex >= 0) items[activeIndex].scrollIntoView({ block: 'nearest' });
+        $id('mapSearchCount').hidden = !matches.length;
+        $id('mapSearchCount').textContent = matches.length > 8 ? `Showing 8 of ${matches.length}` : matches.length === 1 ? '1 match' : `${matches.length} matches`;
+        $id('mapSearchEmpty').hidden = !!matches.length;
+        $id('mapSearchEmptyText').textContent = matches.length ? '' : 'No name, ID or address matches.';
+        $id('mapSearchDashboard').href = dashboardUrl(searchInput.value.trim());
+        $id('mapSearchResults').hidden = false;
+        searchInput.setAttribute('aria-expanded', matches.length ? 'true' : 'false');
+    }
+    searchInput.addEventListener('input', () => {
+        $id('mapSearchClear').hidden = !searchInput.value;
+        clearTimeout(searchInput.timer);
+        searchInput.timer = setTimeout(runSearch, 200);
     });
-</script></body><script>
+    $id('mapSearchClear').addEventListener('click', () => { clearSearch(); searchInput.focus(); });
+    $id('mapSearchList').addEventListener('click', e => {
+        const el = e.target.closest('.search-result-item');
+        if (el) focusDog(el.dataset.id);
+    });
+    document.addEventListener('click', e => {
+        if (!$id('mapSearchResults').hidden && !e.target.closest('.map-search-container')) hideResults();
+    });
+    searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            if (!$id('mapSearchResults').hidden) { e.preventDefault(); hideResults(); }
+            return;
+        }
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if ($id('mapSearchResults').hidden) runSearch(); // typed faster than the list opens
+            const el = options()[Math.max(activeOption, 0)];
+            if (el) focusDog(el.dataset.id);
+            return;
+        }
+        const n = options().length;
+        if (!n || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+        e.preventDefault();
+        activeOption = e.key === 'ArrowDown' ? (activeOption + 1) % n : (activeOption <= 0 ? n : activeOption) - 1;
+        options().forEach((el, i) => {
+            el.classList.toggle('active', i === activeOption);
+            el.setAttribute('aria-selected', i === activeOption ? 'true' : 'false');
+        });
+        searchInput.setAttribute('aria-activedescendant', 'mapOption' + activeOption);
+        options()[activeOption].scrollIntoView({ block: 'nearest' });
+    });
+</script><div class=folium-map id=map_9e9ef871e0afa13c56a4c7bd6e6438fa></div></body><script>
     
     
-            var map_7a9317782e885704b13729ba2ccf9b9c = L.map(
-                "map_7a9317782e885704b13729ba2ccf9b9c",
+            var map_9e9ef871e0afa13c56a4c7bd6e6438fa = L.map(
+                "map_9e9ef871e0afa13c56a4c7bd6e6438fa",
                 {
                     center: [41.8781, -87.6298],
                     crs: L.CRS.EPSG3857,
@@ -1836,6 +1978,8 @@
   "zoom": 11,
   "zoomControl": true,
   "preferCanvas": false,
+  "zoomSnap": 0.5,
+  "zoomDelta": 1,
 }
 
                 }
@@ -1845,7 +1989,13 @@
 
         
     
-            var tile_layer_5cb85dbd0827b44236ba54a3a86832ac = L.tileLayer(
+            map_9e9ef871e0afa13c56a4c7bd6e6438fa.fitBounds(
+                [[41.66688, -87.80031], [42.02225, -87.53902]],
+                {"animate": false, "paddingBottomRight": [12, 36], "paddingTopLeft": [12, 76]}
+            );
+        
+    
+            var tile_layer_bfa73b4073fce8f09ecdf51f96b87dfc = L.tileLayer(
                 "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_2tly_1_6bcbb8be1de932b675db1a88",
                 {
   "minZoom": 0,
@@ -1862,67 +2012,6 @@
             );
         
     
-            tile_layer_5cb85dbd0827b44236ba54a3a86832ac.addTo(map_7a9317782e885704b13729ba2ccf9b9c);
-        
-    
-            var heat_map_c60e8552f35896f5972c36d80ceba4b1 = L.heatLayer(
-                [[41.89223, -87.68685], [41.84372, -87.68675], [41.90712, -87.6748], [41.6905, -87.65222], [41.79772, -87.64535], [41.79848, -87.73322], [41.82635, -87.6853], [41.78579, -87.6109], [41.75701, -87.58816], [41.75545, -87.56614], [41.71427, -87.62636], [41.8189, -87.64487], [41.85681, -87.70925], [41.78621, -87.66085], [41.75104, -87.57486], [41.75647, -87.61542], [41.73029, -87.65694], [41.84053, -87.71767], [41.86787, -87.72535], [41.72669, -87.64603], [41.71937, -87.53902], [41.92126, -87.73902], [42.00562, -87.66376], [41.72586, -87.59956], [41.85699, -87.70096], [41.70863, -87.63952], [41.83205, -87.67928], [41.90402, -87.76947], [41.73795, -87.64462], [41.78639, -87.64871], [41.77224, -87.66664], [41.77179, -87.68722], [41.88427, -87.67078], [41.70169, -87.63074], [41.84372, -87.68675], [41.73772, -87.6415], [41.70306, -87.60594], [41.68458, -87.6362], [41.73697, -87.54633], [41.88227, -87.77197], [41.76379, -87.70291], [41.75582, -87.65182], [41.76821, -87.65067], [41.78261, -87.65955], [41.72981, -87.56121], [41.77607, -87.65336], [41.83488, -87.72928], [41.83912, -87.6317], [41.71359, -87.56563], [41.82898, -87.64241], [41.70125, -87.65087], [41.84372, -87.68675], [41.72863, -87.60685], [41.79095, -87.62248], [41.76686, -87.64482], [41.7352, -87.56991], [41.69247, -87.67425], [41.6799, -87.62534], [41.85123, -87.70167], [41.68726, -87.60253], [41.88728, -87.73891], [41.75047, -87.63476], [41.77897, -87.70816], [41.96836, -87.7382], [41.96836, -87.7382], [41.77922, -87.68194], [41.74246, -87.56877], [41.74246, -87.56877], [41.89095, -87.70775], [41.73023, -87.60709], [41.85681, -87.70925], [41.90494, -87.68984], [41.76011, -87.61548], [41.84372, -87.68675], [41.72673, -87.64346], [41.79268, -87.77706], [41.85916, -87.70624], [41.78532, -87.58827], [41.77219, -87.65563], [41.75987, -87.63067], [41.83912, -87.6317], [41.77547, -87.68248], [41.77782, -87.76671], [41.8755, -87.70733], [41.77028, -87.65946], [41.78379, -87.61458], [41.84439, -87.70515], [41.68697, -87.68094], [41.77152, -87.67139], [41.75345, -87.56395], [41.84372, -87.68675], [41.77547, -87.68365], [41.89413, -87.74594], [41.75786, -87.72454], [41.74552, -87.61148], [41.74552, -87.61148], [41.77224, -87.65199], [41.73926, -87.63241], [41.67737, -87.63357], [41.67737, -87.63357], [41.7864, -87.80031], [41.78318, -87.6651], [41.88764, -87.61585], [41.88244, -87.75531], [41.93123, -87.77584], [41.84372, -87.68675], [41.76471, -87.66428], [41.7126, -87.61781], [41.7126, -87.61781], [41.78206, -87.60853], [41.70336, -87.62234], [41.67971, -87.62406], [41.73723, -87.64254], [41.73723, -87.64254], [41.70522, -87.62358], [41.6726, -87.62007], [41.8917, -87.6363], [41.76539, -87.56252], [41.79219, -87.65736], [41.75695, -87.56443], [41.73795, -87.64462], [41.92389, -87.63727], [41.80067, -87.70394], [41.78261, -87.65955], [41.84372, -87.68675], [41.77052, -87.62899], [41.89624, -87.77245], [41.69418, -87.60529], [41.77447, -87.63702], [41.85681, -87.70925], [41.80861, -87.60777], [41.84235, -87.70543], [41.75233, -87.6442], [41.90416, -87.75841], [41.73805, -87.62307], [41.79915, -87.58919], [42.02225, -87.66723], [41.70812, -87.56857], [41.67755, -87.62756], [41.71904, -87.57785], [41.7935, -87.66711], [41.79567, -87.67001], [41.78843, -87.66603], [41.76347, -87.62839], [41.82091, -87.69471], [41.82091, -87.69471], [41.84372, -87.68675], [41.70569, -87.60612], [41.80549, -87.6215], [41.91392, -87.72535], [41.76955, -87.67389], [41.74417, -87.6841], [41.70908, -87.60921], [41.80132, -87.67346], [41.78621, -87.66085], [41.80071, -87.66852], [41.75172, -87.55785], [41.74923, -87.58174], [41.75172, -87.55785], [41.75172, -87.55785], [41.75172, -87.55785], [41.75172, -87.55785], [41.75172, -87.55785], [41.75172, -87.55785], [41.69565, -87.6428], [41.86318, -87.65676], [41.77745, -87.67036], [41.77745, -87.67036], [41.74032, -87.59064], [41.74032, -87.59064], [41.89378, -87.71664], [41.76364, -87.71392], [41.81583, -87.69216], [41.75972, -87.55861], [41.89142, -87.64205], [41.89924, -87.71674], [41.7457, -87.60271], [41.74411, -87.5479], [41.80832, -87.69682], [41.74995, -87.55419], [41.81342, -87.70936], [41.72305, -87.65206], [41.72305, -87.65206], [41.8516, -87.73467], [41.81436, -87.63848], [41.76736, -87.60575], [41.91038, -87.69344], [41.93712, -87.74693], [41.92593, -87.76511], [41.8859, -87.75055], [41.8859, -87.75055], [41.66688, -87.63102], [41.82454, -87.69232], [41.74814, -87.55311], [41.74814, -87.55311], [41.74814, -87.55311], [41.74814, -87.55311], [41.74814, -87.55311], [41.76736, -87.60575], [41.79902, -87.67522], [41.80462, -87.66862], [41.75522, -87.56659], [41.81708, -87.69826], [41.77994, -87.71333], [41.81392, -87.66645], [41.88793, -87.76779], [41.83851, -87.61696], [41.80925, -87.68389], [41.76983, -87.71783], [41.77524, -87.71324], [41.72134, -87.66286], [41.76249, -87.56509], [41.75986, -87.62208], [41.7792, -87.69356], [41.69998, -87.60833], [41.75213, -87.65734], [41.83057, -87.67793], [41.69157, -87.64241], [41.84732, -87.68551], [41.69802, -87.61499], [41.76342, -87.63681], [41.83656, -87.6391], [41.78371, -87.61383], [41.86568, -87.75329]],
-                {
-  "minOpacity": 0.5,
-  "maxZoom": 18,
-  "radius": 15,
-  "blur": 10,
-}
-            );
-        
-    
-            heat_map_c60e8552f35896f5972c36d80ceba4b1.addTo(map_7a9317782e885704b13729ba2ccf9b9c);
-        
-    
-            var marker_cluster_9dfd04a8695312d567e509147ef29581 = L.markerClusterGroup(
-                {
-}
-            );
-        
-    
-            var marker_463e82a1fc7bff44419ed2f3fe3a5a41 = L.marker(
-                [41.8415, -87.6859],
-                {
-}
-            ).addTo(marker_cluster_9dfd04a8695312d567e509147ef29581);
-        
-    
-            var icon_2ec3760920478854df2e80047ffe25ab = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "red",
-  "iconColor": "white",
-  "icon": "building",
-  "prefix": "fa",
-  "extraClasses": "fa-rotate-0",
-}
-            );
-        
-    
-        var popup_cf451d991fcd3e285bbf90b5bbbeee48 = L.popup({
-  "maxWidth": "100%",
-});
-
-        
-            
-                var html_78b89c172795954e376f707d96c078b3 = $(`<div id="html_78b89c172795954e376f707d96c078b3" style="width: 100.0%; height: 100.0%;"><b>CACC Headquarters</b><br>2741 S Western Ave</div>`)[0];
-                popup_cf451d991fcd3e285bbf90b5bbbeee48.setContent(html_78b89c172795954e376f707d96c078b3);
-            
-        
-
-        marker_463e82a1fc7bff44419ed2f3fe3a5a41.bindPopup(popup_cf451d991fcd3e285bbf90b5bbbeee48)
-        ;
-
-        
-    
-    
-                marker_463e82a1fc7bff44419ed2f3fe3a5a41.setIcon(icon_2ec3760920478854df2e80047ffe25ab);
-            
-    
-            marker_cluster_9dfd04a8695312d567e509147ef29581.addTo(map_7a9317782e885704b13729ba2ccf9b9c);
+            tile_layer_bfa73b4073fce8f09ecdf51f96b87dfc.addTo(map_9e9ef871e0afa13c56a4c7bd6e6438fa);
         
 </script></html>
