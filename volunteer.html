@@ -1258,8 +1258,8 @@
            yellow = intermediate-level dog, orange = advanced-level dog. */
         .tag.pavilion.hl-yellow { color: var(--warning-text); background: var(--warning-bg); border-color: var(--warning-border); }
         .tag.pavilion.hl-orange { color: var(--hl-orange-text); background: var(--hl-orange-bg); border-color: var(--hl-orange-border); }
-        .tag.pavilion .pk-report { color: var(--text-muted); cursor: pointer; font-size: 0.85em; opacity: 0.7; margin-left: 2px; background: none; border: none; padding: 0; line-height: 1; }
-        .tag.pavilion .pk-report:hover { color: var(--danger-text); opacity: 1; }
+        .tag.pavilion .pk-report { color: var(--text-muted); cursor: pointer; font-size: 0.85em; margin-left: 3px; background: none; border: none; border-left: 1px solid color-mix(in srgb, currentColor 45%, transparent); padding: 2px 0 2px 7px; line-height: 1; }
+        .tag.pavilion .pk-report:hover { color: var(--danger-text); }
         /* A bigger invisible hit area for the ~10px flag, bounded to the badge
            row: it reaches into the gaps above and below and the card's right
            padding, but not over the badge's own text, the name row or the
@@ -1270,7 +1270,7 @@
            text and border at full strength (fading them fell to about 2.4:1 in
            light mode); sheets persist until a newer upload replaces them. After
            the hl- rules, so it wins. A reported ("disputed") badge looks as
-           before plus a small warning mark: only consensus or an admin changes
+           before plus a small warning mark: only an administrator changes
            the value. */
         .tag.pavilion.pk-stale { background: none; }
         .tag.pavilion .pk-flag-mark { font-size: 0.8em; color: var(--warning-text); }
@@ -1527,7 +1527,13 @@ body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
 .ka-swatch.orange { background: #F0883E; border: none; }
 .ka-also { color: var(--danger-text); font-size: 0.95rem; }
 .ka-also i { margin-right: 7px; font-size: 0.85em; }
-.ka-reported { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+/* The sign someone says is wrong, and what is known about the report. */
+.ka-plate.wrong { color: var(--danger-text); background: var(--bg); border-color: var(--danger-text); }
+.vol-card .ka-facts { list-style: none; width: fit-content; max-width: 100%; margin: 0 auto; padding: 0; display: grid; gap: 7px; text-align: left; font-size: 0.95rem; line-height: 1.4; }
+.vol-card .ka-facts li { display: flex; gap: 10px; margin: 0; color: var(--text-muted); }
+.vol-card .ka-facts li:first-child { color: var(--text); font-weight: 600; }
+.ka-facts i { flex: 0 0 18px; line-height: inherit; margin-top: 0.12em; text-align: center; font-size: 0.9em; }
+.ka-facts li:first-child i { color: var(--danger-text); }
 
 .ka-muted { color: var(--text-muted); font-size: 0.9rem; }
 .ka-error { color: var(--danger-text); }
@@ -1600,8 +1606,6 @@ body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
 #kaCards .ka-arrow { font-size: 1.7rem; }
 #kaCards .ka-votes { margin-bottom: 4px; }
 #kaCards .ka-color { color: var(--text-muted); font-size: 0.95rem; }
-#kaCards .ka-reported { justify-content: center; }
-#kaCards .ka-reported .ka-plate { padding: 12px 14px 10px; border-width: 3px; border-radius: 12px; font-size: 2.1rem; }
 #kaCards .ka-btn.yes, #kaCards .ka-btn.no { min-height: 58px; border-radius: 14px; }
 #kaCards .ka-btn.yes i, #kaCards .ka-btn.no i { margin-right: 2px; font-size: 1.1em; }
 #kaCards .ka-form { text-align: left; }
@@ -2315,7 +2319,7 @@ html {
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><p class=vol-who><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span></button></div><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They also need to be on the sign-in list. Adding them here doesn't do that.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div></div></div><div class=footer><span>Last Updated: December 26, 2026 08:34 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><p class=vol-who><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span></button></div><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They also need to be on the sign-in list. Adding them here doesn't do that.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div></div></div><div class=footer><span>Last Updated: December 26, 2026 09:29 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2460,6 +2464,7 @@ html {
         //   handling_tab_selected     notes-dialog tab chosen by the visitor (2+ visits or a showing; replaces handling_visits_expanded, last sent 2026-12) {dog_id, tab: glance|visits|showings|notes|meds, visits}
         //   handling_summary_flagged  a visitor flagged an automated Summary line {dog_id, reason}
         //   location_report_submitted kennel-badge report or correction         {kind}
+        //   location_correction_opened "I know the right kennel" opened by hand  {}
         //   today_strip_clicked       "Today at CACC" pill                      {kind, count}
         //   freshness_time_toggled    "Today" label tapped to show/hide time    {shown}
         //   trends_card_clicked       trends KPI tile, or the "waiting longest" link {card: population|intake|adopted|rescued|rto|removed|longest}
@@ -3661,6 +3666,21 @@ html {
         return { pk: `${m[1]}-${n}` };
     }
 
+    // What is known about the reports on a kennel, a line each: [icon, text]. An older Worker sends
+    // only how many there are.
+    function kaReportLines(f) {
+        const lines = [['fa-flag', `Reported wrong by ${f.n} ${f.n === 1 ? 'person' : 'people'}`]];
+        if (f.last) {
+            const part = (o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Chicago' }, o)).format(f.last).replace(/\s/g, ' ');
+            lines.push(['fa-clock', `${f.n > 1 ? 'Last on ' : ''}${part({ month: 'long', day: 'numeric' })} at ${part({ hour: 'numeric', minute: '2-digit' })}`]);
+        }
+        // It may have expired, or been handled for another dog there: the report cannot tell.
+        if (f.suggested === false) lines.push(['fa-signs-post', 'No kennel suggested']);
+        else if (f.suggested) lines.push(['fa-signs-post', 'A kennel was suggested earlier']);
+        else if (f.suggested === null) lines.push(['fa-signs-post', 'Suggestion not recorded back then']);
+        return lines;
+    }
+
     // The Worker's answer with what was done on this page laid over it. `now` is when that answer came:
     // what was done here counts until an answer that is itself 5 minutes newer.
     // local: { dogs: Map id -> { fix (set here) or null, gone (undone here), ts, at }, flags: Map pk -> { at } }
@@ -3680,8 +3700,13 @@ html {
             votes = votes.filter((v) => v.dog !== dog);
         });
         const flags = new Map();
-        review.flags.forEach((f) => { if (!live(local.flags.get(f.pk))) flags.set(f.pk, f.n); });
-        return { needed: review.needed, votes, crowd, flags, fixes, known: !review.none };
+        const reports = new Map();   // what is known about those, in words
+        review.flags.forEach((f) => {
+            if (live(local.flags.get(f.pk))) return;
+            flags.set(f.pk, f.n);
+            reports.set(f.pk, kaReportLines(f));
+        });
+        return { needed: review.needed, votes, crowd, flags, reports, fixes, known: !review.none };
     }
 
     // Where a dog is now: its correction in force, else the volunteers' change, else the site's data.
@@ -3716,7 +3741,7 @@ html {
             groups[type].push({ key: `dog:${dog.id}`, type, dog, place, options, flags: (place.pk && m.flags.get(place.pk)) || 0 });
         });
         m.flags.forEach((n, pk) => {
-            if (!joined.has(pk)) groups.report.push({ key: `pk:${pk}`, type: 'report', pk, flags: n, dogs: at.get(pk) || [] });
+            if (!joined.has(pk)) groups.report.push({ key: `pk:${pk}`, type: 'report', pk, flags: n, about: m.reports.get(pk), dogs: at.get(pk) || [] });
         });
         const byName = (a, b) => (a.dog.name || a.dog.id).localeCompare(b.dog.name || b.dog.id);
         groups.suggestion.sort((a, b) => b.options[0].n - a.options[0].n || byName(a, b));
@@ -3836,13 +3861,19 @@ html {
         p.append(kaPlate(from, 'now'), ' ', kaNode('span', 'ka-arrow', '→'), ' ', target);
         return p;
     }
-    // "● ● ○" beside "2 of 3 volunteers agree": the words carry the meaning.
+    // How many people suggest a kennel. Anyone can, so the number only helps to decide.
+    function kaSuggestedBy(n) {
+        const p = kaNode('p', 'ka-votes');
+        p.append(kaIcon(n > 1 ? 'fa-users' : 'fa-user'), ` Suggested by ${n} ${n === 1 ? 'person' : 'people'}`);
+        return p;
+    }
+    // "● ● ●" beside its words, on a change the volunteers made (the last of those are from 2026-12-26).
     function kaVotes(n, needed, text) {
         const p = kaNode('p', 'ka-votes');
         const dots = kaNode('span', 'ka-dots');
         dots.setAttribute('aria-hidden', 'true');
         for (let i = 0; i < needed; i++) dots.append(kaNode('i', i < n ? 'on' : ''));
-        p.append(dots, text || `${n} of ${needed} volunteers agree`);
+        p.append(dots, text);
         return p;
     }
     function kaColorLine(hl) {
@@ -4559,17 +4590,14 @@ html {
         const other = kaButton('Set another kennel', 'plain', (b) => kaOpenForm(entry, dog, b.parentNode, b));
         const keepLabel = here ? `Keep ${here}` : 'Leave it empty';
         if (card.type === 'suggestion') {
-            const needed = kaMerged().needed;
             const [top, ...rest] = card.options;
             const approve = (o) => () => kaSetSpec(entry, dog, o.pk, place.hl, 'approve');
-            el.append(kaMove(place.pk, top.pk), kaVotes(Math.min(top.n, needed), needed), kaColorLine(place.hl));
+            el.append(kaMove(place.pk, top.pk), kaSuggestedBy(top.n), kaColorLine(place.hl));
             also();
             // Other kennels with fewer votes: a line each, with its own button.
             const alts = rest.map((o) => {
                 const alt = kaNode('div', 'ka-alt');
-                const votes = kaVotes(Math.min(o.n, needed), needed, `${Math.min(o.n, needed)} of ${needed}`);
-                votes.append(kaNode('span', 'visually-hidden', ' volunteers agree'));
-                alt.append(kaNode('span', '', 'Or'), kaPlate(o.pk, 'now'), votes,
+                alt.append(kaNode('span', '', 'Or'), kaPlate(o.pk, 'now'), kaSuggestedBy(o.n),
                     kaChoice(entry, `Approve ${kaText(o.pk)}`, '', approve(o)));
                 return alt;
             });
@@ -4603,17 +4631,31 @@ html {
     }
     function kaBuildReport(entry, card) {
         const here = kaText(card.pk);
-        entry.title = kaNode('h3', 'ka-reported');
-        entry.title.append(kaPlate(card.pk, 'now'), ` reported wrong by ${card.flags}`);
-        entry.el.append(entry.title);
+        const { dogs } = card;
+        // The dog first, then the sign it is reported at, as on the other cards.
+        if (dogs.length === 1) kaTitle(entry, dogs[0]);
+        else {
+            entry.title = kaNode('h3', '', dogs.length ? dogs.map(kaName).join(', ') : 'No dog listed');
+            const ids = dogs.filter((d) => kaName(d) !== d.id).map((d) => d.id);
+            if (ids.length) entry.title.append(' ', kaNode('span', 'ka-id', ids.join(', ')));
+            entry.el.append(entry.title);
+        }
+        const sign = kaNode('p', 'ka-move');
+        sign.append(kaPlate(card.pk, 'wrong'));
+        const facts = kaNode('ul', 'ka-facts');
+        card.about.forEach(([icon, text]) => {
+            const li = kaNode('li');
+            li.append(kaIcon(icon), kaNode('span', '', text));
+            facts.append(li);
+        });
+        entry.el.append(sign, facts);
         const right = () => kaDismissSpec(null, card.pk, `Kept ${here}. The reports are cleared.`);
-        if (!card.dogs.length) {
-            entry.question = 'No dog is listed there now.';
-            entry.el.append(kaNode('p', '', entry.question),
+        if (!dogs.length) {
+            entry.question = `No dog is listed at ${here} now. Clear the report?`;
+            entry.el.append(kaNode('p', 'ka-question', entry.question),
                 kaRow(kaChoice(entry, 'Clear the report', 'primary', () => kaDismissSpec(null, card.pk, 'The reports are cleared.'))));
             return;
         }
-        entry.el.append(kaNode('p', '', card.dogs.map((d) => (kaName(d) === d.id ? d.id : `${d.name} (${d.id})`)).join(', ')));
         if (card.dogs.length === 1) {
             const open = () => { const b = row.querySelector('.yes'); kaOpenForm(entry, card.dogs[0], row, b); };
             const row = kaAnswers(entry, `Is ${here} wrong for ${kaName(card.dogs[0])}?`, { label: 'Fix kennel', open }, { label: 'Kennel is right', spec: right });
