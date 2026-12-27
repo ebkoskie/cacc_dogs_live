@@ -2149,7 +2149,7 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary id=rangeCustomLabel>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><div class=breeds-error id=breedsError role=alert><i class="fas fa-exclamation-triangle" aria-hidden=true></i><span id=breedsErrorText>The breed data could not load. Please try refreshing the page.</span></div><div id=loading-overlay><i class="fas fa-circle-notch fa-spin fa-2x" aria-hidden=true></i><p style=margin-top:10px>Loading breed data…</p></div><div id=mainContent class="breeds-grid animate-fade" hidden><section class=breeds-section id=left aria-labelledby=h-left><h2 class=section-divider id=h-left>Dogs that left</h2><div class=chart-card><h3 id=t-left><i class="fas fa-paw text-accent" aria-hidden=true></i>How Each Breed Leaves <span class=chart-unit>1 dot = 1 dog</span></h3><p class=chart-summary id=leftSummary></p><ul class=mix-nums id=leftMix aria-label="All dogs that left, by outcome"></ul><ol class=breed-list id=leftRows></ol><p class=chart-note id=leftEmpty hidden>No dogs left in these dates.</p><div id=leftRest hidden><h4 class=breed-sub id=leftRestHead></h4><ul class=breed-list id=leftRestRows></ul></div><button type=button class=show-all-btn id=leftToggle aria-expanded=false aria-controls=leftRest hidden></button><div class=chart-more><details class=chart-data data-chart=outcomes><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=outcomes><summary>About this chart</summary><p>Dogs whose outcome date is in the range, counted in full days. A dog that has been in the shelter more than once counts once, for its latest stay.</p><p>"Removed" means the dog left the public list with no adoption, rescue or return on record. It is dated by the day it was last seen. These dogs may have been euthanized, died in care, or been lost. Some come back to the list.</p><p>Breeds are as the shelter lists them. A dog listed with two breeds is in a group of its own, such as "German Shepherd + Husky". A breed with fewer than 10 dogs gets no percentages.</p><p>"Typical age" is the median: half were younger, half older. It needs at least 10 known ages, and at least half of the breed's ages. The listing gives no age for most dogs that go to rescue or are removed, so typical ages lean toward adopted and returned dogs. Ages are as last listed, not on the day the dog left.</p></details></div></div></section><section class=breeds-section id=arrived aria-labelledby=h-arrived><h2 class=section-divider id=h-arrived>Dogs that arrived</h2><div class=chart-card><h3 id=t-arrived><i class="fas fa-map-marker-alt text-stray" aria-hidden=true></i>Strays by Breed <span class=chart-unit>share of arrivals</span></h3><p class=chart-summary id=arrivedSummary></p><ul class=stray-rows id=arrivedRows></ul><p class=chart-note id=arrivedEmpty hidden>No breed has 10 or more arrivals in these dates.</p><p class=chart-note id=arrivedNote></p><div class=chart-more><details class=chart-data data-chart=arrivals><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=arrivals><summary>About this chart</summary><p>Dogs whose intake date is in the range. A dog counts as a stray when a "found at" location is on record. The 8 breeds with the most arrivals are shown, and a breed needs 10 arrivals for a dot of its own.</p><p>Arrivals keep being listed for a few days, and the late ones are mostly not strays, so the newest days lean toward strays. <span id=arrivedNoIntake></span></p></details></div></div></section></div><div class=footer><span>Last Updated: December 26, 2026 06:31 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=controls-bar><div class=quick-btns role=group aria-label="Date range"><button type=button class=quick-btn data-range=7d aria-pressed=false aria-label="Last 7 days">7d</button><button type=button class=quick-btn data-range=30d aria-pressed=true aria-label="Last 30 days">30d</button><button type=button class=quick-btn data-range=90d aria-pressed=false aria-label="Last 90 days">90d</button><button type=button class=quick-btn data-range=all aria-pressed=false aria-label="All dates">All</button></div><details class=range-custom id=rangeCustom><summary id=rangeCustomLabel>Custom dates</summary><fieldset class=date-range><legend>Custom date range</legend><div class=control-group><label for=startDate>From:</label><input type=date id=startDate class=date-input></div><div class=control-group><label for=endDate>To:</label><input type=date id=endDate class=date-input></div></fieldset></details></div><p class="chart-note range-status" id=rangeStatus aria-live=polite></p><div class=breeds-error id=breedsError role=alert><i class="fas fa-exclamation-triangle" aria-hidden=true></i><span id=breedsErrorText>The breed data could not load. Please try refreshing the page.</span></div><div id=loading-overlay><i class="fas fa-circle-notch fa-spin fa-2x" aria-hidden=true></i><p style=margin-top:10px>Loading breed data…</p></div><div id=mainContent class="breeds-grid animate-fade" hidden><section class=breeds-section id=left aria-labelledby=h-left><h2 class=section-divider id=h-left>Dogs that left</h2><div class=chart-card><h3 id=t-left><i class="fas fa-paw text-accent" aria-hidden=true></i>How Each Breed Leaves <span class=chart-unit>1 dot = 1 dog</span></h3><p class=chart-summary id=leftSummary></p><ul class=mix-nums id=leftMix aria-label="All dogs that left, by outcome"></ul><ol class=breed-list id=leftRows></ol><p class=chart-note id=leftEmpty hidden>No dogs left in these dates.</p><div id=leftRest hidden><h4 class=breed-sub id=leftRestHead></h4><ul class=breed-list id=leftRestRows></ul></div><button type=button class=show-all-btn id=leftToggle aria-expanded=false aria-controls=leftRest hidden></button><div class=chart-more><details class=chart-data data-chart=outcomes><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=outcomes><summary>About this chart</summary><p>Dogs whose outcome date is in the range, counted in full days. A dog that has been in the shelter more than once counts once, for its latest stay.</p><p>"Removed" means the dog left the public list with no adoption, rescue or return on record. It is dated by the day it was last seen. These dogs may have been euthanized, died in care, or been lost. Some come back to the list.</p><p>Breeds are as the shelter lists them. A dog listed with two breeds is in a group of its own, such as "German Shepherd + Husky". A breed with fewer than 10 dogs gets no percentages.</p><p>"Typical age" is the median: half were younger, half older. It needs at least 10 known ages, and at least half of the breed's ages. The listing gives no age for most dogs that go to rescue or are removed, so typical ages lean toward adopted and returned dogs. Ages are as last listed, not on the day the dog left.</p></details></div></div></section><section class=breeds-section id=arrived aria-labelledby=h-arrived><h2 class=section-divider id=h-arrived>Dogs that arrived</h2><div class=chart-card><h3 id=t-arrived><i class="fas fa-map-marker-alt text-stray" aria-hidden=true></i>Strays by Breed <span class=chart-unit>share of arrivals</span></h3><p class=chart-summary id=arrivedSummary></p><ul class=stray-rows id=arrivedRows></ul><p class=chart-note id=arrivedEmpty hidden>No breed has 10 or more arrivals in these dates.</p><p class=chart-note id=arrivedNote></p><div class=chart-more><details class=chart-data data-chart=arrivals><summary>View data</summary><div class=chart-table-wrap tabindex=0></div></details><details class=chart-about data-chart=arrivals><summary>About this chart</summary><p>Dogs whose intake date is in the range. A dog counts as a stray when a "found at" location is on record. The 8 breeds with the most arrivals are shown, and a breed needs 10 arrivals for a dot of its own.</p><p>Arrivals keep being listed for a few days, and the late ones are mostly not strays, so the newest days lean toward strays. <span id=arrivedNoIntake></span></p></details></div></div></section></div><div class=footer><span>Last Updated: December 26, 2026 08:34 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2328,6 +2328,11 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
         //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
+        //   kennel_section_opened     a tab inside Kennels on volunteer.html    {section: review|find|sheets}
+        //   kennel_review_action      an administrator's kennel change, after the Worker answered (no dog, no kennel) {action: approve|keep|set|hide|undo, from: suggestion|report|crowd|ended|find, ok, reason?, via?: button|swipe}
+        //   kennel_review_skipped     "Skip for now" on a card to review          {from}
+        //   kennel_review_taken_back  Undo within 5 seconds of a yes or no, so nothing was sent {from, via: button|swipe}
+        //   admin_list_changed        the owner added or removed an administrator, after the Worker answered {change: add|remove, ok, reason?}
         //   air_section_toggled       air.html accordion opened or closed       {section, open}
         //   air_resource_clicked      outbound source link on air.html          {resource}
         //   feedback_submitted        feedback form sent to the worker          {type, volunteer, ok, status}
@@ -2489,7 +2494,8 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         // 2026-11-23 set only once, by the load-time migration on a device that
         // still had it on) | form (handling_add_clicked; weaker still now that
         // every visitor sees the "＋" corner) | upload (sheet_upload_queued) |
-        // admin (admin passcode accepted) | signin (signed in to the volunteer
+        // admin (an administrator's kennel list loaded on volunteer.html, from
+        // 2026-12-26; before that, the admin passcode accepted) | signin (signed in to the volunteer
         // area on volunteer.html, from 2026-12-08: the one signal backed by
         // the owner's volunteer list). Strict volunteer segment:
         // volunteer_signin or volunteer_upload, plus volunteer_mode as a legacy
@@ -2508,6 +2514,11 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         // accepted by the owner: handling_notes_opened {dog_id} is sent when
         // the dialog opens, so outside the Adopt pending filter the event just
         // before an adopt_pending_set in the same session names the dog.
+        // kennel_review_action and admin_list_changed (from 2026-12-26): reason
+        // (only when not ok) is signed_out | role (no longer allowed) |
+        // guidelines | rate_limited | stale | invalid | unavailable |
+        // no_answer (it may have gone through). Neither carries an email, a dog,
+        // a kennel or a count. admin_sheet_restored is sent only on success.
         // Delivery (track's third argument, passed to posthog.capture): events
         // that happen once per device or right before the page navigates away
         // skip the SDK's batch queue, which a closed tab or app can lose.
@@ -2543,7 +2554,7 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         // volunteer, volunteer_<signal> and the first signal as volunteer_via.
         // signal: mode (legacy, set once by the migration below) | form
         // (visit-form link-out, weakest: every visitor sees that link) | upload
-        // (sheet queued) | admin (admin passcode accepted) | signin (signed in
+        // (sheet queued) | admin (administrator's kennel list loaded) | signin (signed in
         // to the volunteer area, volunteer.html). Same guard as track(): a
         // no-op off-host.
         function markVolunteer(signal) {
@@ -2583,12 +2594,10 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         // Pavilion sheets persist until a newer upload replaces them; data whose
         // source sheet is older than this many days counts as stale. Shared by
         // the dashboard (badge dimming, upload nudge) and upload.html (the
-        // "Pavilion sheets" board, admin roster notes) — declared once here so
-        // it can't drift.
+        // "Pavilion sheets" board) — declared once here so it can't drift.
         const PK_STALE_DAYS = 2;
 
-        // --- Kennel-entry helpers (shared by upload.html admin panel and the
-        // --- index.html report dialog) ---
+        // --- Kennel-entry helpers (the index.html report dialog) ---
         // Canonical kennel display format: pavilion letter, space, 1-3 digits.
         const KENNEL_CANON_RE = /^[A-E] \d{1,3}$/;
         // Uppercase the pavilion letter, hyphens -> spaces, collapse runs, and
@@ -2599,16 +2608,27 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
             if (/^[A-E]\d/.test(val)) val = val.charAt(0) + ' ' + val.slice(1);
             return val;
         }
+        // Kennel numbers per pavilion (mirrors KENNEL_RANGES in pavilion-worker/src/kennels.ts, pinned
+        // by tests/test_kennel_admin_js.py).
+        const KENNEL_RANGES = { A: [1, 35], B: [36, 68], C: [69, 104], D: [105, 134], E: [135, 166] };
         // Canonicalize any reasonable kennel entry ("c-70", " C70 ") to the
         // display form ("C 70"), or null when it doesn't parse.
         function canonicalizeKennel(raw) {
             const m = String(raw || '').trim().toUpperCase().match(/^([A-E])[\s-]*(\d{1,3})$/);
-            return m ? `${m[1]} ${m[2]}` : null;
+            return m ? `${m[1]} ${parseInt(m[2], 10)}` : null;
         }
         // Parse any reasonable kennel entry to the stored "<A-E>-<digits>" form.
         function kennelToPk(raw) {
             const canon = canonicalizeKennel(raw);
             return canon ? canon.replace(' ', '-') : null;
+        }
+        // What is wrong with a kennel entry, or '' when that kennel exists.
+        function kennelProblem(raw) {
+            const canon = canonicalizeKennel(raw);
+            if (!canon) return 'Use a pavilion letter A–E and a kennel number, e.g. "C 70".';
+            const [lo, hi] = KENNEL_RANGES[canon[0]];
+            const n = Number(canon.slice(2));
+            return n < lo || n > hi ? `Pavilion ${canon[0]} has kennels ${lo} to ${hi}.` : '';
         }
         // Escape a string for HTML element or quoted-attribute context. Every
         // scraped or third-party string (dog name, aka, age, color, rescue
@@ -2881,9 +2901,11 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         const RETURN = 'caccVolunteerReturn';      // sessionStorage: same-origin path to go back to
         const API = '/v/api/';
         const SIGNIN = '/v/signin';
-        // Cloudflare Access's sign-out address on this origin. It ends the session
-        // for every Access application, so the team address is not needed as well.
-        const SIGNOUT = '/cdn-cgi/access/logout';
+        // Cloudflare Access's sign-out address on the team domain, which ends the session
+        // for every Access application. Never this origin's /cdn-cgi/access/logout: the
+        // sign-in cookie is limited to /v, so the browser does not send it there and
+        // Access answers "no access cookie found" with the session still open.
+        const SIGNOUT = 'https://aged-limit-0b54.cloudflareaccess.com/cdn-cgi/access/logout';
 
         function flagged() {
             try { return localStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
@@ -2923,8 +2945,9 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
         // with .code = 'signed_out' (the flag is cleared), 'refused' (the Worker
         // said no; .status says how, .daily marks the daily upload quota),
         // 'unavailable' (see answerKind; the flag stays) or 'network' (also when
-        // the caller's signal aborted the request).
-        async function send(name, headers, body, signal) {
+        // the caller's signal aborted the request). `keep`: the request outlives the
+        // page (small bodies only, the browser's limit is 64 KB).
+        async function send(name, headers, body, signal, keep) {
             if (!/^[a-z][a-z0-9.]{0,47}$/.test(String(name))) throw fail('refused', 404);
             let res;
             try {
@@ -2936,6 +2959,7 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
                     headers: Object.assign({ 'X-Requested-With': 'XMLHttpRequest' }, headers),
                     body: body,
                     signal: signal || undefined,
+                    keepalive: !!keep,
                 });
             } catch (e) {
                 throw fail('network');
@@ -2954,9 +2978,10 @@ body.light-mode { --sex-male: #24292f; --sex-female: #8c959f; }
             return data.result;
         }
 
-        // A JSON action.
-        function call(name, body) {
-            return send(name, { 'Content-Type': 'application/json' }, JSON.stringify(body || {}));
+        // A JSON action. `keep`: a change that must still arrive when the person
+        // follows a link right after it.
+        function call(name, body, keep) {
+            return send(name, { 'Content-Type': 'application/json' }, JSON.stringify(body || {}), null, keep);
         }
 
         // An upload action: one JPEG as the body, its small input as JSON in the

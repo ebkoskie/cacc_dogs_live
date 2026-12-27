@@ -1485,117 +1485,20 @@
 .tip { display: flex; align-items: center; gap: 10px; }
 .tip span { flex: 1; }
 .tip .ghost-btn { min-height: 44px; flex: 0 0 auto; }
-/* Admin "Pavilion sheets" restore list: one row per pavilion, the earlier
-   sheets (from /admin/history) expand beneath it. */
-.sheet-admin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; font-size: 0.9rem; }
-.sheet-admin-row + .sheet-admin-row { border-top: 1px solid var(--border); }
-.sheet-admin-row .sheet-admin-info { flex: 1; min-width: 12em; }
-.sheet-admin-row .ghost-btn { min-height: 44px; }
-.sheet-admin-hist { flex-basis: 100%; padding-left: 12px; }
-.sheet-admin-hist .sheet-admin-row { font-size: 0.85rem; }
 .notice {
     background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border);
     border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 0.9rem;
 }
-/* Corrections roster rows: a responsive grid — five columns on desktop, a
-   2-column stack on narrow phones — with 48px tap targets throughout. */
-.admin-row input.kennel,
-.admin-row select.hl,
-.admin-row button { min-height: 48px; box-sizing: border-box; }
-.admin-row .who { min-width: 0; }
-.admin-row .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.admin-row .who small { color: var(--text-muted); }
 .ghost-btn:disabled {
     opacity: 0.5; cursor: not-allowed;
     border-color: var(--border); color: var(--text-muted);
 }
-@media (min-width: 640px) {
-    .admin-row {
-        display: grid;
-        grid-template-columns: 1.5fr 110px 170px 75px 75px;
-        align-items: center; gap: 12px;
-        padding: 10px 0; border-bottom: 1px solid var(--border);
-    }
-}
-@media (max-width: 639.98px) {
-    .admin-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--border);
-    }
-    .admin-row .who { grid-column: span 2; }
-}
-.admin-row input.kennel,
-.admin-row select.hl { width: 100%; margin: 0; }
-.admin-row button {
-    width: 100%; display: inline-flex;
-    align-items: center; justify-content: center; padding: 8px 12px;
-}
-
-/* Collapsible admin panel: custom summary with a rotating chevron. */
-.admin-panel { transition: border-color 0.3s ease, box-shadow 0.3s ease; overflow: hidden; }
-.admin-panel:hover { border-color: var(--accent); box-shadow: 0 2px 5px var(--card-shadow); }
-.admin-panel summary {
-    cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px;
-    /* Negative margins mirror .card-panel's 18px padding so the summary's
-       hover/focus background bleeds to the card edge. */
-    padding: 14px 18px; margin: -18px -18px 0 -18px;
-    border-radius: 12px; list-style: none;
-    transition: background-color 0.2s, color 0.2s; user-select: none;
-}
-.admin-panel summary::-webkit-details-marker { display: none; }
-.admin-panel summary::after {
-    content: "\f078";
-    font-family: "Font Awesome 6 Free"; font-weight: 900;
-    margin-left: auto;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-.admin-panel[open] summary::after { transform: rotate(180deg); color: var(--accent); }
-.admin-panel summary:focus,
-.admin-panel summary:focus-visible {
-    outline: 2px solid var(--accent); outline-offset: -2px;
-    background-color: var(--row-hover);
-}
-.admin-panel summary:hover { background-color: var(--row-hover); }
-.admin-panel[open] summary {
-    border-bottom: 1px solid var(--border);
-    border-bottom-left-radius: 0; border-bottom-right-radius: 0;
-    margin-bottom: 18px;
-}
-.admin-panel > *:not(summary) { animation: slideDown 0.3s ease-out; }
-#adminUnlockBtn { margin-bottom: 14px; }
-@keyframes slideDown {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Row-level save feedback and kennel-format validity states. */
+/* A sheet that just landed flashes its row on the board. */
 .row-flash-success { animation: row-flash-success-anim 1.5s ease-out; }
-.row-flash-error { animation: row-flash-error-anim 1.5s ease-out; }
 @keyframes row-flash-success-anim {
     0% { background-color: var(--success-bg); outline: 2px solid var(--success-border); }
     100% { background-color: transparent; outline: 2px solid transparent; }
 }
-@keyframes row-flash-error-anim {
-    0% { background-color: var(--danger-bg); outline: 2px solid var(--danger-border); }
-    100% { background-color: transparent; outline: 2px solid transparent; }
-}
-.admin-row input.kennel.is-valid { border-color: var(--success-text); background-color: var(--success-bg); }
-.admin-row input.kennel.is-invalid { border-color: var(--danger-text); background-color: var(--danger-bg); }
-.admin-row input.kennel.is-valid:focus { outline: 2px solid var(--success-text); outline-offset: -1px; }
-.admin-row input.kennel.is-invalid:focus { outline: 2px solid var(--danger-text); outline-offset: -1px; }
-.admin-row-error { grid-column: 1 / -1; color: var(--danger-text); font-size: 0.85rem; margin-top: 4px; }
-
-/* Badge-provenance chips: crowd-set badges, flagged dogs, pending suggestions. */
-.who-chip {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 1px 6px; margin-left: 6px; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 600; vertical-align: text-bottom;
-}
-.who-chip.crowd { color: var(--accent); border: 1px solid var(--accent); }
-.who-chip.flagged { color: var(--warning-text); background: var(--warning-bg); border: 1px solid var(--warning-border); }
-/* Dashed border distinguishes a pending suggestion from a promoted (crowd) one. */
-.who-chip.suggest { color: var(--accent); border: 1px dashed var(--accent); }
 .muted { color: var(--text-muted); font-size: 0.85rem; }
 .agree { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; line-height: 1.45; }
 .agree input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--accent); cursor: pointer; }
@@ -1607,7 +1510,7 @@
 /* The flex rules above override the UA [hidden] rule, so restore it explicitly. */
 .agree[hidden], .agreed-note[hidden], .field[hidden], .primary-btn[hidden], .secondary-btn[hidden], .pick-area[hidden], .ask-line[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
-    .row-flash-success, .row-flash-error { animation: none; }
+    .row-flash-success { animation: none; }
 }
 .password-wrapper { position: relative; display: flex; align-items: center; width: 100%; }
 .password-wrapper input { padding-right: 42px; }
@@ -1621,7 +1524,6 @@
 /* Interaction-only: empty unless Turnstile needs a tap, so it sits below the
    button and status line instead of pushing the form down. */
 .ts-widget { margin-top: 12px; }
-.ts-widget-admin { margin: 10px 0; }
 
 /* --- Upload-success celebration dialog (modeled on index.html's legend-modal) --- */
 .success-modal {
@@ -2166,7 +2068,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class="board-msg muted" id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><details class="card-panel admin-panel" id=adminPanel><summary><i class="fas fa-user-shield" aria-hidden=true></i> Administrator corrections</summary><label class=field for=adminPasscode><span>Admin passcode</span><div class=password-wrapper><input type=password id=adminPasscode name=adminPasscode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><div id=ts-admin class=ts-widget-admin></div><button type=button class=primary-btn id=adminUnlockBtn><i class="fas fa-lock-open" aria-hidden=true></i> Unlock </button><div id=adminGated hidden><div class=field><span>Restore sheets</span><p class=muted> Uploads don't need a passcode, so check replaced sheets. If a bad upload replaced a good sheet, open History and restore the earlier one (up to five are kept per pavilion). </p><div id=adminSheets><p class=muted>Loading sheets…</p></div></div><label class=field for=adminSearch><span>Find a dog (name or ID)</span><input type=search id=adminSearch name=adminSearch placeholder="e.g. Bella or A312345"></label><p class=muted> Set a kennel as <code>A</code>–<code>E</code> plus a number (e.g. <code>C 70</code>), or clear it. Optionally pick the walker-level color matching the marker highlight on the sheet (yellow = intermediate, orange = advanced). Setting a kennel with "No color" removes any existing color. Overrides win over uploaded sheets and expire automatically after a day or two. </p><div id=adminResults><p class=muted>Loading roster…</p></div></div><div id=adminStatus class=status role=status aria-live=polite></div></details><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 26, 2026 06:31 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class="board-msg muted" id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 26, 2026 08:34 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2345,6 +2247,11 @@
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
         //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
+        //   kennel_section_opened     a tab inside Kennels on volunteer.html    {section: review|find|sheets}
+        //   kennel_review_action      an administrator's kennel change, after the Worker answered (no dog, no kennel) {action: approve|keep|set|hide|undo, from: suggestion|report|crowd|ended|find, ok, reason?, via?: button|swipe}
+        //   kennel_review_skipped     "Skip for now" on a card to review          {from}
+        //   kennel_review_taken_back  Undo within 5 seconds of a yes or no, so nothing was sent {from, via: button|swipe}
+        //   admin_list_changed        the owner added or removed an administrator, after the Worker answered {change: add|remove, ok, reason?}
         //   air_section_toggled       air.html accordion opened or closed       {section, open}
         //   air_resource_clicked      outbound source link on air.html          {resource}
         //   feedback_submitted        feedback form sent to the worker          {type, volunteer, ok, status}
@@ -2506,7 +2413,8 @@
         // 2026-11-23 set only once, by the load-time migration on a device that
         // still had it on) | form (handling_add_clicked; weaker still now that
         // every visitor sees the "＋" corner) | upload (sheet_upload_queued) |
-        // admin (admin passcode accepted) | signin (signed in to the volunteer
+        // admin (an administrator's kennel list loaded on volunteer.html, from
+        // 2026-12-26; before that, the admin passcode accepted) | signin (signed in to the volunteer
         // area on volunteer.html, from 2026-12-08: the one signal backed by
         // the owner's volunteer list). Strict volunteer segment:
         // volunteer_signin or volunteer_upload, plus volunteer_mode as a legacy
@@ -2525,6 +2433,11 @@
         // accepted by the owner: handling_notes_opened {dog_id} is sent when
         // the dialog opens, so outside the Adopt pending filter the event just
         // before an adopt_pending_set in the same session names the dog.
+        // kennel_review_action and admin_list_changed (from 2026-12-26): reason
+        // (only when not ok) is signed_out | role (no longer allowed) |
+        // guidelines | rate_limited | stale | invalid | unavailable |
+        // no_answer (it may have gone through). Neither carries an email, a dog,
+        // a kennel or a count. admin_sheet_restored is sent only on success.
         // Delivery (track's third argument, passed to posthog.capture): events
         // that happen once per device or right before the page navigates away
         // skip the SDK's batch queue, which a closed tab or app can lose.
@@ -2560,7 +2473,7 @@
         // volunteer, volunteer_<signal> and the first signal as volunteer_via.
         // signal: mode (legacy, set once by the migration below) | form
         // (visit-form link-out, weakest: every visitor sees that link) | upload
-        // (sheet queued) | admin (admin passcode accepted) | signin (signed in
+        // (sheet queued) | admin (administrator's kennel list loaded) | signin (signed in
         // to the volunteer area, volunteer.html). Same guard as track(): a
         // no-op off-host.
         function markVolunteer(signal) {
@@ -2600,12 +2513,10 @@
         // Pavilion sheets persist until a newer upload replaces them; data whose
         // source sheet is older than this many days counts as stale. Shared by
         // the dashboard (badge dimming, upload nudge) and upload.html (the
-        // "Pavilion sheets" board, admin roster notes) — declared once here so
-        // it can't drift.
+        // "Pavilion sheets" board) — declared once here so it can't drift.
         const PK_STALE_DAYS = 2;
 
-        // --- Kennel-entry helpers (shared by upload.html admin panel and the
-        // --- index.html report dialog) ---
+        // --- Kennel-entry helpers (the index.html report dialog) ---
         // Canonical kennel display format: pavilion letter, space, 1-3 digits.
         const KENNEL_CANON_RE = /^[A-E] \d{1,3}$/;
         // Uppercase the pavilion letter, hyphens -> spaces, collapse runs, and
@@ -2616,16 +2527,27 @@
             if (/^[A-E]\d/.test(val)) val = val.charAt(0) + ' ' + val.slice(1);
             return val;
         }
+        // Kennel numbers per pavilion (mirrors KENNEL_RANGES in pavilion-worker/src/kennels.ts, pinned
+        // by tests/test_kennel_admin_js.py).
+        const KENNEL_RANGES = { A: [1, 35], B: [36, 68], C: [69, 104], D: [105, 134], E: [135, 166] };
         // Canonicalize any reasonable kennel entry ("c-70", " C70 ") to the
         // display form ("C 70"), or null when it doesn't parse.
         function canonicalizeKennel(raw) {
             const m = String(raw || '').trim().toUpperCase().match(/^([A-E])[\s-]*(\d{1,3})$/);
-            return m ? `${m[1]} ${m[2]}` : null;
+            return m ? `${m[1]} ${parseInt(m[2], 10)}` : null;
         }
         // Parse any reasonable kennel entry to the stored "<A-E>-<digits>" form.
         function kennelToPk(raw) {
             const canon = canonicalizeKennel(raw);
             return canon ? canon.replace(' ', '-') : null;
+        }
+        // What is wrong with a kennel entry, or '' when that kennel exists.
+        function kennelProblem(raw) {
+            const canon = canonicalizeKennel(raw);
+            if (!canon) return 'Use a pavilion letter A–E and a kennel number, e.g. "C 70".';
+            const [lo, hi] = KENNEL_RANGES[canon[0]];
+            const n = Number(canon.slice(2));
+            return n < lo || n > hi ? `Pavilion ${canon[0]} has kennels ${lo} to ${hi}.` : '';
         }
         // Escape a string for HTML element or quoted-attribute context. Every
         // scraped or third-party string (dog name, aka, age, color, rescue
@@ -2898,9 +2820,11 @@
         const RETURN = 'caccVolunteerReturn';      // sessionStorage: same-origin path to go back to
         const API = '/v/api/';
         const SIGNIN = '/v/signin';
-        // Cloudflare Access's sign-out address on this origin. It ends the session
-        // for every Access application, so the team address is not needed as well.
-        const SIGNOUT = '/cdn-cgi/access/logout';
+        // Cloudflare Access's sign-out address on the team domain, which ends the session
+        // for every Access application. Never this origin's /cdn-cgi/access/logout: the
+        // sign-in cookie is limited to /v, so the browser does not send it there and
+        // Access answers "no access cookie found" with the session still open.
+        const SIGNOUT = 'https://aged-limit-0b54.cloudflareaccess.com/cdn-cgi/access/logout';
 
         function flagged() {
             try { return localStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
@@ -2940,8 +2864,9 @@
         // with .code = 'signed_out' (the flag is cleared), 'refused' (the Worker
         // said no; .status says how, .daily marks the daily upload quota),
         // 'unavailable' (see answerKind; the flag stays) or 'network' (also when
-        // the caller's signal aborted the request).
-        async function send(name, headers, body, signal) {
+        // the caller's signal aborted the request). `keep`: the request outlives the
+        // page (small bodies only, the browser's limit is 64 KB).
+        async function send(name, headers, body, signal, keep) {
             if (!/^[a-z][a-z0-9.]{0,47}$/.test(String(name))) throw fail('refused', 404);
             let res;
             try {
@@ -2953,6 +2878,7 @@
                     headers: Object.assign({ 'X-Requested-With': 'XMLHttpRequest' }, headers),
                     body: body,
                     signal: signal || undefined,
+                    keepalive: !!keep,
                 });
             } catch (e) {
                 throw fail('network');
@@ -2971,9 +2897,10 @@
             return data.result;
         }
 
-        // A JSON action.
-        function call(name, body) {
-            return send(name, { 'Content-Type': 'application/json' }, JSON.stringify(body || {}));
+        // A JSON action. `keep`: a change that must still arrive when the person
+        // follows a link right after it.
+        function call(name, body, keep) {
+            return send(name, { 'Content-Type': 'application/json' }, JSON.stringify(body || {}), null, keep);
         }
 
         // An upload action: one JPEG as the body, its small input as JSON in the
@@ -3137,15 +3064,11 @@
     // which case the widgets are absent and the worker skips token verification.
     const TURNSTILE_SITE_KEY = "0x4AAAAAADg9jPJwIBGf1aqy";
 
-    // Explicit render: this page has two widgets (upload + admin), so we capture
-    // each widget id and address them individually. The upload widget renders as
-    // soon as api.js is ready; the admin widget only when the admin panel opens,
-    // so a volunteer's page load runs one challenge, not two.
-    let tsUploadId = null, tsAdminId = null;
+    // Explicit render, so the widget starts as soon as api.js is ready.
+    let tsUploadId = null;
     // Tokens are single-use and a widget re-solves *asynchronously* after each
     // reset, so a caller can find no token yet. Each render callback hands the
-    // fresh token to whoever is awaiting getUploadToken() / getAdminToken().
-    let adminTsWaiters = [];
+    // fresh token to whoever is awaiting getUploadToken().
     let uploadTsWaiters = [];
     // Upload widget timings for sheet_upload_queued: when the current challenge
     // started (render or reset) and how long it took to mint the token in hand.
@@ -3161,16 +3084,13 @@
     // Called by onTurnstileLoad and once at the end of this script; idempotent.
     function turnstileReady() {
         ensureUploadWidget();
-        const panel = document.getElementById('adminPanel');
-        if (panel && panel.open) ensureAdminWidget();
     }
     function ensureUploadWidget() {
         if (!TURNSTILE_SITE_KEY || !window.turnstile || tsUploadId !== null) return;
         const up = document.getElementById('ts-upload');
         if (!up) return;
         uploadTsStartedAt = Date.now();
-        // `action` must match what the worker expects per endpoint
-        // (verifyTurnstile): upload for /upload, admin for every /admin* call.
+        // `action` must match what the worker expects for /upload (verifyTurnstile).
         tsUploadId = window.turnstile.render(up, {
             sitekey: TURNSTILE_SITE_KEY,
             action: 'upload',
@@ -3245,45 +3165,24 @@
             uploadTsWaiters.push(done);
         });
     }
-    function ensureAdminWidget() {
-        if (!TURNSTILE_SITE_KEY || !window.turnstile || tsAdminId !== null) return;
-        const ad = document.getElementById('ts-admin');
-        if (ad) tsAdminId = window.turnstile.render(ad, {
-            sitekey: TURNSTILE_SITE_KEY,
-            action: 'admin',
-            appearance: 'interaction-only',
-            callback: (token) => { adminTsWaiters.splice(0).forEach(fn => fn(token)); }
-        });
-    }
-    // Resolve the current admin token, or wait for the widget to mint the next
-    // one (post-reset). Resolves '' on timeout so callers show the retry message.
-    function getAdminToken(timeoutMs = 15000) {
-        ensureAdminWidget();
-        const existing = (window.turnstile && tsAdminId !== null && window.turnstile.getResponse(tsAdminId)) || '';
-        if (existing) return Promise.resolve(existing);
-        return new Promise(resolve => {
-            const timer = setTimeout(() => resolve(''), timeoutMs);
-            adminTsWaiters.push(token => { clearTimeout(timer); resolve(token); });
-        });
-    }
     // True when Turnstile is required but its script failed to load (e.g. blocked
     // by an adblocker/privacy shield): the api.js tag's onerror sets the flag. A
     // script that is merely still loading is waited for, not reported.
     function turnstileBlocked() { return !!TURNSTILE_SITE_KEY && !window.turnstile && window.turnstileScriptFailed === true; }
-    // Passcode caching trade-off (both are shared secrets, not per-user creds):
-    // the low-stakes volunteer passcode is cached in localStorage for convenience
-    // across visits; the more sensitive admin passcode uses sessionStorage so it
-    // is not persisted on the device beyond the current tab/session. Uploads no
-    // longer need the volunteer passcode — it is sent only when one is saved,
-    // and its field only appears if the worker's kill switch answers 401.
-    // index.html's correction dialog reads the same key.
+    // The volunteer passcode is a shared secret, not a per-user one, so it is
+    // cached in localStorage for convenience across visits. Uploads no longer
+    // need it: it is sent only when one is saved, and its field only appears if
+    // the worker's kill switch answers 401. index.html's correction dialog reads
+    // the same key.
     const PASS_KEY = 'pavilionVolunteerPass';   // localStorage
-    const ADMIN_KEY = 'pavilionAdminPass';      // sessionStorage
+    // The administrator panel left this page on 2026-12-26 (volunteer.html has it
+    // now): drop a passcode this tab may still hold.
+    try { sessionStorage.removeItem('pavilionAdminPass'); } catch (e) {}
     // Remember Terms acceptance per-version (Pattern C): once a volunteer agrees,
     // suppress the checkbox until the Terms' effective date changes. Keep
     // TERMS_VERSION in sync with the "Effective date" in templates/terms.html and
     // templates/privacy.html so a Terms change automatically re-prompts everyone.
-    const TERMS_VERSION = '2026-12-16';
+    const TERMS_VERSION = '2026-12-26';
     const TERMS_KEY = 'pavilionTermsAccepted';  // localStorage: {v, ts, page?}
     function readTermsAccepted() {
         try { return JSON.parse(localStorage.getItem(TERMS_KEY) || 'null'); }
@@ -3323,7 +3222,7 @@
     document.querySelectorAll('.password-toggle').forEach(btn =>
         btn.addEventListener('click', () => togglePassword(btn)));
 
-    // setStatus and escapeHtml come from base.html (shared by every page).
+    // setStatus comes from base.html (shared by every page).
 
     // Downscale + re-encode to keep uploads small for cellular data and the
     // serverless payload limit. (This strips EXIF — intentional; we timestamp
@@ -3374,10 +3273,6 @@
         form.addEventListener('touchstart', warmApi, { once: true, passive: true });
     }
 
-    // Read by renderBoard (which re-renders the admin restore list when the
-    // panel is unlocked), so it is declared before any board code can run: a
-    // `let` read before its declaration throws and would stop the script.
-    let adminUnlocked = false;
     const PAVILIONS = ['A', 'B', 'C', 'D', 'E'];
 
     // Screen-reader announcer: short sentences only. Cleared first so the
@@ -3412,7 +3307,7 @@
     const boardMsg = document.getElementById('boardMsg');
     const boardMsgText = document.getElementById('boardMsgText');
     const boardNotes = {};  // pavilion -> note line ("From your upload just now")
-    let sheetStatusData = null;  // kept for the admin restore list and local updates
+    let sheetStatusData = null;  // kept for local updates
     let boardLoadFailed = false;
 
     function boardWords(info) {
@@ -3438,11 +3333,7 @@
         return { state, primary, second };
     }
 
-    // newData: the sheet data changed (a load or a landed upload), so the
-    // admin restore list is rebuilt too. The 60 s and visibility re-renders
-    // only refresh the board's words: rebuilding the admin list there would
-    // drop a keyboard admin's focus and re-enable a History button mid-load.
-    function renderBoard(newData) {
+    function renderBoard() {
         PAVILIONS.forEach(pav => {
             const row = boardEl.querySelector(`[data-pav="${pav}"]`);
             if (!row) return;
@@ -3462,7 +3353,6 @@
             note.textContent = boardNotes[pav] || '';
             note.hidden = !boardNotes[pav];
         });
-        if (newData && adminUnlocked) renderAdminSheets();
     }
 
     function showBoardMessage(msg) {
@@ -3470,8 +3360,8 @@
         boardMsg.hidden = false;
     }
 
-    // noStore bypasses the endpoint's 60 s private cache: after an admin
-    // restore, and for the all-five check when this device's sheet lands.
+    // noStore bypasses the endpoint's 60 s private cache: on a retry, and for the
+    // all-five check when this device's sheet lands.
     function loadSheetStatus(noStore) {
         if (!PAVILION_API_BASE) return Promise.resolve(null);
         return fetch(`${PAVILION_API_BASE}/sheet-status`, noStore ? { cache: 'no-store' } : undefined)
@@ -3483,7 +3373,7 @@
                 sheetStatusData = pavs;
                 boardLoadFailed = false;
                 boardMsg.hidden = true;
-                renderBoard(true);
+                renderBoard();
                 return pavs;
             })
             .catch(() => {
@@ -3533,17 +3423,14 @@
         if (!/^[A-E]$/.test(pav || '')) return;
         boardNotes[pav] = 'From your upload';
         if (sheetStatusData) {
-            const prev = sheetStatusData[pav];
             const fresh = typeof data.kennels === 'number' ? data.kennels : 0;
             const carried = typeof data.carried === 'number' ? data.carried : 0;
-            // The replaced sheet went onto the worker's restore history.
             sheetStatusData[pav] = {
                 captured_at: new Date().toISOString(), sheet_date: null,
-                restorable: !!(prev && (prev.captured_at || prev.restorable)), city: null,
                 carried: carried, rows: fresh + carried
             };
         }
-        renderBoard(true);
+        renderBoard();
         const row = boardEl.querySelector(`[data-pav="${pav}"]`);
         if (row) {
             row.classList.remove('row-flash-success');
@@ -3551,19 +3438,6 @@
             row.classList.add('row-flash-success');
         }
     }
-
-    // Compact relative age for the admin restore list.
-    function relAge(iso) {
-        const ms = Date.now() - Date.parse(iso);
-        if (!isFinite(ms) || ms < 60000) return 'just now';
-        const mins = Math.floor(ms / 60000);
-        if (mins < 60) return `${mins}m ago`;
-        const hrs = Math.floor(mins / 60);
-        if (hrs < 24) return `${hrs}h ago`;
-        const days = Math.floor(hrs / 24);
-        return days === 1 ? 'yesterday' : `${days}d ago`;
-    }
-
 
     // ---- "Your uploads" -------------------------------------------------------
     // The worker stages each upload and reads it in a background workflow
@@ -4572,648 +4446,6 @@
         const box = document.getElementById('ts-upload');
         if (box && box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
-
-    // ---- Admin corrections -------------------------------------------------
-    const adminPass = document.getElementById('adminPasscode');
-    const adminSearch = document.getElementById('adminSearch');
-    const adminResults = document.getElementById('adminResults');
-    const adminStatus = document.getElementById('adminStatus');
-    const adminGated = document.getElementById('adminGated');
-    const adminUnlockBtn = document.getElementById('adminUnlockBtn');
-    // The console (search + roster + override controls) stays hidden until the
-    // worker confirms the passcode via /admin/verify. Closing the panel
-    // re-locks it, so every open requires an explicit Unlock. (adminUnlocked
-    // is declared above the status board, which reads it.)
-    let unlockInFlight = false;
-    let roster = [];
-    // Row-level busy state: dogId -> 'set' | 'clear' while a request is in flight.
-    const inFlightAdmins = new Map();
-    // Admin POSTs run one at a time: the page has a single admin Turnstile widget
-    // and its tokens are single-use, so concurrent requests would race over the
-    // same token (the second would be rejected by siteverify). Rows still show
-    // their busy state immediately; only the network part is serialized.
-    let adminChain = Promise.resolve();
-
-    adminPass.value = sessionStorage.getItem(ADMIN_KEY) || '';
-    adminPass.addEventListener('change', () => sessionStorage.setItem(ADMIN_KEY, adminPass.value));
-
-    // Reuse the public, already-published roster. Include every dog that could
-    // carry a badge — `resolve_locations` badges any dog with no outcome date
-    // (site_data omits `od` for those) — plus any already-badged dog (`d.pk`),
-    // so an admin can always find and fix/clear an existing badge.
-    // The roster is the largest payload on this page and only the admin panel
-    // needs it, so defer the fetch until the first successful unlock.
-    let rosterLoaded = false;  // an attempt was made
-    let rosterReady = false;   // the roster parsed and can be re-rendered
-        // Shared by every page that reads the dog data: plain JavaScript, included
-    // inside each page's script (no script tag here, no Jinja expressions). One
-    // copy, inlined at build time, so the page and this decoder can never be out
-    // of step the way a separately cached .js file could.
-    // --- site data ---
-    // Loads dogs_packed.json and rebuilds site_data.json's shape from it, so a
-    // page reads the same fields either way. The format and why it is smaller:
-    // src/site_pack.py, whose unpack_site_data is this block's twin. No DOM;
-    // tests/test_site_pack.py and scripts/check_site_pack.mjs run it under node.
-    // Functions only: a page may call siteLoad above the line that includes this.
-    function siteUnpack(packed) {
-        if (!packed || packed.v !== 1) throw new Error('packed data: unknown version');
-        // Every part must be there and as long as it should be. siteRescues reads
-        // r, rl, rx and bz later, when siteLoad can no longer fall back.
-        const { n, meta, c, x, r, rl, rx } = packed;
-        const sound = [r, rl, rx, meta.bz].every(Array.isArray) && rx.every(Array.isArray)
-            && meta.bz.length === meta.b.length
-            && (!r.length || r.reduce((at, gap) => at + gap, 0) < n)
-            && Object.values(c).every(values => values.length === n)
-            && Object.values(x).every(([gaps, values]) => !values || values.length === gaps.length);
-        if (!sound) throw new Error('packed data: damaged');
-        const templates = meta.l;
-        const dogs = Array.from({ length: packed.n }, () => ({}));
-        for (const key in packed.c) packed.c[key].forEach((value, i) => { dogs[i][key] = value; });
-        for (const key in packed.x) {
-            const [gaps, values] = packed.x[key];
-            let at = 0;
-            gaps.forEach((gap, j) => { at += gap; dogs[at][key] = values ? values[j] : 1; });
-        }
-        dogs.forEach(dog => {
-            if (!dog.l) return;
-            dog.l = dog.l.split(' | ').map(link => {
-                const tilde = link.indexOf('~');
-                const head = link.slice(0, Math.max(tilde, 0));
-                const template = /^\d+$/.test(head) && templates[head];
-                return template ? template[0] + link.slice(tilde + 1) + template[1] : link;
-            }).join(' | ');
-        });
-        return { meta: packed.meta, dogs: dogs, packed: { r: packed.r, rl: packed.rl, rx: packed.rx } };
-    }
-
-    // One row of `rescues`, from the dog's own record. The build lists a dog here
-    // only when this gives its row exactly and both dates are empty or real.
-    function siteRescueRow(dog, meta, listed) {
-        const stay = dog.d && dog.od
-            ? Math.max(0, Math.round((Date.parse(dog.od) - Date.parse(dog.d)) / 86400000)) : -1;
-        return [dog.p, dog.b, dog.od, dog.n, dog.k || 0, stay, dog.l || 0, dog.y || 0, meta.bz[dog.b],
-            dog.st || 0, dog.ch || 0, dog.ig || 0, dog.id, listed];
-    }
-
-    // The rescue rows of either file. Rebuilt rows come sorted by date, then id.
-    function siteRescues(payload) {
-        if (payload.rescues) return payload.rescues;
-        const { r, rl, rx } = payload.packed;
-        const listed = new Set(rl);
-        let at = 0;
-        const rows = r.map(gap => {
-            at += gap;
-            return siteRescueRow(payload.dogs[at], payload.meta, listed.has(at) ? 1 : 0);
-        }).concat(rx);
-        const key = row => row[2] + ' ' + row[12];
-        return rows.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
-    }
-
-    // The dog data in site_data.json's shape, plus source: packed | full. `url`
-    // is dogs_packed.json with any query string, `request` a fetch of it that is
-    // already under way (or nothing), `opts` fetch options. Any failure ({} from
-    // a build that could not pack, an error status, a broken file, a version this
-    // page does not know) loads site_data.json the same way; if that fails too,
-    // its error goes to the page.
-    function siteLoad(request, url, opts) {
-        const read = r => {
-            // A 404/500 page isn't JSON: report the status instead of "Unexpected token".
-            if (!r.ok) throw new Error(`HTTP ${r.status}${r.statusText ? ' ' + r.statusText : ''}`);
-            return r.json();
-        };
-        const as = source => payload => Object.assign(payload, { source: source });
-        return new Promise(resolve => resolve(request || fetch(url, opts)))
-            .then(read).then(siteUnpack).then(as('packed'))
-            .catch(err => {
-                console.warn('dogs_packed.json was not usable, loading site_data.json:', err);
-                return fetch(url.replace('dogs_packed.json', 'site_data.json'), opts).then(read).then(as('full'));
-            });
-    }
-    // --- end site data ---
-
-    function loadRoster() {
-        if (rosterLoaded) {
-            // Cached from an earlier unlock. A failed fetch keeps its "reload
-            // to retry" message in place rather than rendering an empty list.
-            if (rosterReady) renderAdmin();
-            return;
-        }
-        rosterLoaded = true;  // one attempt; the failure message says to reload
-        siteLoad(null, 'dogs_packed.json')
-            .then(payload => {
-                roster = payload.dogs
-                    .filter(d => !d.od || d.pk)
-                    .map(d => ({
-                        id: d.id,
-                        name: d.n,
-                        pk: d.pk || '',
-                        // Source-sheet date for OCR badges; re-validated here
-                        // (defense in depth) so junk degrades to ''.
-                        pd: /^\d{4}-\d{2}-\d{2}$/.test(d.pd || '') ? d.pd : '',
-                        // Decode through an allowlist map — junk degrades to ''.
-                        hl: d.hl === 'y' ? 'yellow' : (d.hl === 'o' ? 'orange' : ''),
-                        // Provenance: badge from crowd consensus ('c') or admin
-                        // override ('a'); fl = count of anonymous "badge is
-                        // wrong" flags (the badge itself stays visible);
-                        // sg = pending volunteer suggestions {pk: votes}.
-                        ps: d.ps === 'c' || d.ps === 'a' ? d.ps : '',
-                        fl: Number(d.fl) || 0,
-                        sg: (d.sg && typeof d.sg === 'object' && !Array.isArray(d.sg)) ? d.sg : null
-                    }));
-                rosterReady = true;
-                renderAdmin();
-            }).catch(() => {
-                adminResults.innerHTML = '<p class="muted">Could not load the roster. Reload the page to retry.</p>';
-            });
-    }
-
-    const adminPanel = document.getElementById('adminPanel');
-    function lockAdmin() {
-        adminUnlocked = false;
-        adminGated.hidden = true;
-        adminUnlockBtn.hidden = false;
-        setStatus(adminStatus, '', '');
-    }
-    adminPanel.addEventListener('toggle', function () {
-        // The admin challenge starts only when an admin opens the panel.
-        if (this.open) ensureAdminWidget();
-        else lockAdmin();
-    });
-
-    function unlockAdmin() {
-        if (unlockInFlight || adminUnlocked) return;
-        if (!PAVILION_API_BASE) { setStatus(adminStatus, 'Service not deployed yet.', 'err'); return; }
-        if (!adminPass.value) { setStatus(adminStatus, 'Enter the admin passcode first.', 'err'); return; }
-        unlockInFlight = true;
-        adminUnlockBtn.disabled = true;
-        const originalHtml = adminUnlockBtn.innerHTML;
-        adminUnlockBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Unlocking…';
-        // The verify request consumes a single-use admin Turnstile token, so it
-        // runs on the same chain that serializes Set/Clear posts.
-        adminChain = adminChain.then(() => sendVerify(originalHtml)).catch(() => {});
-    }
-    adminUnlockBtn.addEventListener('click', unlockAdmin);
-    // The passcode field isn't inside a <form>, so Enter does nothing by default.
-    adminPass.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); unlockAdmin(); }
-    });
-
-    async function sendVerify(originalHtml) {
-        try {
-            let tsToken = '';
-            if (TURNSTILE_SITE_KEY) {
-                if (turnstileBlocked()) {
-                    setStatus(adminStatus, 'Security check failed to load. Please disable any adblocker/privacy shield and refresh.', 'err');
-                    return;
-                }
-                tsToken = await getAdminToken();
-                if (!tsToken) { setStatus(adminStatus, 'Please complete the security check, then retry.', 'err'); return; }
-            }
-            sessionStorage.setItem(ADMIN_KEY, adminPass.value);
-            setStatus(adminStatus, 'Checking passcode…', '');
-            let resp;
-            try {
-                resp = await fetch(`${PAVILION_API_BASE}/admin/verify`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': adminPass.value },
-                    body: JSON.stringify({ 'cf-turnstile-response': tsToken || undefined }),
-                    signal: AbortSignal.timeout(30000)
-                });
-            } catch (e) {
-                setStatus(adminStatus, e && e.name === 'TimeoutError'
-                    ? 'Unlock timed out. Try again.' : 'Unlock failed. Check your connection and try again.', 'err');
-                return;
-            }
-            if (resp.status === 401) { setStatus(adminStatus, 'Admin passcode rejected.', 'err'); return; }
-            if (resp.status === 403) { setStatus(adminStatus, 'Security check failed. Please retry.', 'err'); return; }
-            if (!resp.ok) { setStatus(adminStatus, `Unlock failed (HTTP ${resp.status}). Try again.`, 'err'); return; }
-            // The panel was collapsed mid-request: it re-locked on close, and
-            // every open requires its own explicit unlock — stay locked.
-            if (!adminPanel.open) return;
-            adminUnlocked = true;
-            markVolunteer('admin');
-            adminUnlockBtn.hidden = true;
-            adminGated.hidden = false;
-            setStatus(adminStatus, '', '');
-            loadRoster();
-            renderAdminSheets();
-        } finally {
-            // Token is single-use — refresh for the next admin action.
-            if (TURNSTILE_SITE_KEY && window.turnstile && tsAdminId !== null) window.turnstile.reset(tsAdminId);
-            unlockInFlight = false;
-            adminUnlockBtn.disabled = false;
-            adminUnlockBtn.innerHTML = originalHtml;
-        }
-    }
-
-    function renderAdmin() {
-        const q = adminSearch.value.trim().toLowerCase();
-        // With no query, show dogs that already carry a badge (the ones most
-        // likely to need fixing) plus flagged dogs and dogs with pending
-        // suggestions awaiting review; searching opens up the full roster.
-        let list = q
-            ? roster.filter(d => d.name.toLowerCase().includes(q) || d.id.toLowerCase().includes(q))
-            : roster.filter(d => d.pk || d.fl || d.sg);
-        list = list.slice(0, 40);
-        if (!list.length) {
-            adminResults.innerHTML = `<p class="muted">${q ? 'No matches.' : 'No dogs currently have a location badge. Search to set one.'}</p>`;
-            return;
-        }
-        // Escape every interpolation — d.id/d.pk are validated upstream, but the
-        // page re-validates as defense in depth (same posture as the build).
-        const spinner = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
-        adminResults.innerHTML = list.map(d => {
-            const inFlight = inFlightAdmins.get(d.id);
-            const disabledAttr = inFlight ? ' disabled' : '';
-            // Review chips: crowd = recently overridden by volunteer consensus;
-            // flagged ×N = anonymous reports disputing the (still visible)
-            // badge; → pk ×N = pending volunteer suggestions and their votes.
-            const crowdChip = d.ps === 'c'
-                ? ' <span class="who-chip crowd" title="Recently overridden by volunteer consensus (3 matching reports)"><i class="fas fa-users" aria-hidden="true"></i> crowd ×3</span>'
-                : '';
-            const flagChip = d.fl
-                ? ` <span class="who-chip flagged" title="${d.fl} anonymous report${d.fl === 1 ? '' : 's'} say this badge is wrong. Verify, then Set the correct kennel or Clear"><i class="fas fa-flag" aria-hidden="true"></i> flagged ×${Number(d.fl)}</span>`
-                : '';
-            // Suggested kennels are re-validated before rendering (same
-            // defense-in-depth posture as the rest of the row).
-            const suggestChips = d.sg
-                ? Object.entries(d.sg)
-                    .filter(([pk, votes]) => /^[A-E]-\d{1,3}$/.test(pk) && Number(votes) > 0)
-                    .sort((a, b) => Number(b[1]) - Number(a[1]))
-                    .map(([pk, votes]) => ` <span class="who-chip suggest" title="Pending volunteer correction: promotes automatically at 3 matching reports"><i class="fas fa-arrow-right" aria-hidden="true"></i> ${escapeHtml(pk)} ×${Number(votes)}</span>`)
-                    .join('')
-                : '';
-            // Sheet date for OCR badges (sheets persist until replaced), with
-            // the same stale hint the public cards show as a badge with no fill.
-            const pdAge = d.pd ? siteDayDiff(d.pd, siteToday()) : null;
-            const pdNote = d.pd
-                ? ` · sheet ${formatSiteDate(d.pd)}${pdAge !== null && pdAge > PK_STALE_DAYS ? ' (may be out of date)' : ''}`
-                : '';
-            return `
-            <div class="admin-row" data-id="${escapeHtml(d.id)}">
-                <span class="who"><b>${escapeHtml(d.name)}</b><small>${escapeHtml(d.id)}${d.pk ? ' · now ' + escapeHtml(d.pk) : ''}${d.hl ? ' (' + escapeHtml(d.hl) + ')' : ''}${escapeHtml(pdNote)}${crowdChip}${flagChip}${suggestChips}</small></span>
-                <input class="kennel field" type="text" placeholder="C 70" value="${escapeHtml(d.pk ? d.pk.replace(/-/g, ' ') : '')}" aria-label="Kennel for ${escapeHtml(d.name)} (${escapeHtml(d.id)})"${disabledAttr}>
-                <select class="hl field" aria-label="Walker-level color for ${escapeHtml(d.name)} (${escapeHtml(d.id)})"${disabledAttr}>
-                    <option value="">No color</option>
-                    <option value="yellow"${d.hl === 'yellow' ? ' selected' : ''}>Yellow (intermediate)</option>
-                    <option value="orange"${d.hl === 'orange' ? ' selected' : ''}>Orange (advanced)</option>
-                </select>
-                <button type="button" class="ghost-btn" data-action="set"${disabledAttr} aria-label="Set kennel for ${escapeHtml(d.name)}">${inFlight === 'set' ? spinner : 'Set'}</button>
-                <button type="button" class="ghost-btn danger" data-action="clear"${disabledAttr} aria-label="Clear kennel for ${escapeHtml(d.name)}">${inFlight === 'clear' ? spinner : 'Clear'}</button>
-                <div class="admin-row-error" hidden></div>
-            </div>`;
-        }).join('');
-        // Validity classes and Set-button gating live in one helper. In-flight
-        // rows still get their validity classes (a debounced search re-render
-        // can rebuild them mid-request) but their buttons stay disabled.
-        adminResults.querySelectorAll('.admin-row').forEach(row => {
-            const inFlight = inFlightAdmins.has(row.dataset.id);
-            applyKennelValidity(
-                row.querySelector('.kennel'),
-                inFlight ? null : row.querySelector('button[data-action="set"]'));
-        });
-    }
-
-    // Delegated Set/Clear handling — rows are re-rendered on every search, so a
-    // single listener on the container avoids inline handlers and rebinding.
-    adminResults.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        const row = btn.closest('.admin-row');
-        const dogId = row.dataset.id;
-        if (btn.dataset.action === 'clear') { adminPost(dogId, null, null, 'clear'); return; }
-        const pk = kennelToPk(row.querySelector('.kennel').value);
-        if (!pk) { setStatus(adminStatus, 'Use a pavilion letter A–E and a kennel number, e.g. "C 70".', 'err'); return; }
-        const rawHl = row.querySelector('select.hl').value;
-        const hl = (rawHl === 'yellow' || rawHl === 'orange') ? rawHl : null;
-        adminPost(dogId, pk, hl, 'set');
-    });
-    adminSearch.addEventListener('input', debounce(renderAdmin, 200));
-
-    // Smart kennel entry: format as the admin types, keeping the cursor in place.
-    adminResults.addEventListener('input', (e) => {
-        if (!e.target.classList.contains('kennel')) return;
-        const input = e.target;
-        const val = formatKennelInline(input.value);
-        if (input.value !== val) {
-            const delta = val.length - input.value.length;
-            const start = input.selectionStart, end = input.selectionEnd;
-            input.value = val;
-            input.setSelectionRange(Math.max(0, start + delta), Math.max(0, end + delta));
-        }
-        applyKennelValidity(input, input.closest('.admin-row').querySelector('button[data-action="set"]'));
-    });
-
-    // Full normalization on blur — handles copy-pastes like "c-70" or " C70 ".
-    adminResults.addEventListener('focusout', (e) => {
-        if (!e.target.classList.contains('kennel')) return;
-        const input = e.target;
-        const canon = canonicalizeKennel(input.value);
-        if (canon) input.value = canon;
-        applyKennelValidity(input, input.closest('.admin-row').querySelector('button[data-action="set"]'));
-    });
-
-    // formatKennelInline / KENNEL_CANON_RE / kennelToPk come from base.html
-    // (shared with the index.html report dialog).
-    function adminRow(dogId) {
-        return document.querySelector(`.admin-row[data-id="${CSS.escape(dogId)}"]`);
-    }
-
-    function restoreRow(row, btn, originalHtml) {
-        if (!row) return;
-        row.querySelectorAll('input, select').forEach(el => { el.disabled = false; });
-        const clearBtn = row.querySelector('button[data-action="clear"]');
-        if (clearBtn) clearBtn.disabled = false;
-        applyKennelValidity(row.querySelector('.kennel'), row.querySelector('button[data-action="set"]'));
-        if (btn) btn.innerHTML = originalHtml;
-    }
-
-    function flashRow(row, type) {
-        if (!row) return;
-        row.classList.remove('row-flash-success', 'row-flash-error');
-        void row.offsetWidth; // restart the animation if it was already playing
-        row.classList.add(`row-flash-${type}`);
-    }
-
-    // The one failure path for an admin action. Re-queries the row because a
-    // debounced search re-render may have replaced the node mid-request.
-    function failAdminRow(dogId, action, originalHtml, errMsg) {
-        setStatus(adminStatus, errMsg, 'err');
-        inFlightAdmins.delete(dogId);
-        const row = adminRow(dogId);
-        if (!row) return;
-        const errEl = row.querySelector('.admin-row-error');
-        if (errEl) { errEl.textContent = errMsg; errEl.hidden = false; }
-        restoreRow(row, row.querySelector(`button[data-action="${action}"]`), originalHtml);
-        flashRow(row, 'error');
-    }
-
-    function adminPost(dogId, pk, hl, action) {
-        if (!adminUnlocked) return; // gated UI is hidden; stale clicks can't post
-        if (!PAVILION_API_BASE) { setStatus(adminStatus, 'Service not deployed yet.', 'err'); return; }
-        if (!adminPass.value) { setStatus(adminStatus, 'Enter the admin passcode first.', 'err'); return; }
-        if (inFlightAdmins.has(dogId)) return; // this row is already saving
-
-        // Mark the row busy immediately; the network part runs via adminChain.
-        inFlightAdmins.set(dogId, action);
-        const row = adminRow(dogId);
-        let originalHtml = action === 'set' ? 'Set' : 'Clear';
-        if (row) {
-            const errEl = row.querySelector('.admin-row-error');
-            if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
-            row.querySelectorAll('input, select, button').forEach(el => { el.disabled = true; });
-            const btn = row.querySelector(`button[data-action="${action}"]`);
-            if (btn) {
-                originalHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
-            }
-        }
-        adminChain = adminChain
-            .then(() => sendAdminPost(dogId, pk, hl, action, originalHtml))
-            .catch(() => {});
-    }
-
-    async function sendAdminPost(dogId, pk, hl, action, originalHtml) {
-        // Turnstile gates this endpoint too (anti-brute-force). Resolve a token
-        // before writing; the interaction-only widget is silent unless challenged.
-        let tsToken = '';
-        if (TURNSTILE_SITE_KEY) {
-            if (turnstileBlocked()) {
-                failAdminRow(dogId, action, originalHtml, 'Security check failed to load. Please disable any adblocker/privacy shield and refresh.');
-                return;
-            }
-            tsToken = await getAdminToken();
-            if (!tsToken) {
-                failAdminRow(dogId, action, originalHtml, 'Please complete the security check, then retry.');
-                return;
-            }
-        }
-        sessionStorage.setItem(ADMIN_KEY, adminPass.value);
-        setStatus(adminStatus, 'Saving…', '');
-        try {
-            // Send the dog's correct name so the worker can stage a learned alias
-            // (as-read -> correct) when this override fixes an OCR name misread.
-            const dog = roster.find(x => x.id === dogId);
-            const resp = await fetch(`${PAVILION_API_BASE}/admin`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': adminPass.value },
-                body: JSON.stringify({ dog_id: dogId, pk, hl: hl || null, name: dog ? dog.name : undefined, 'cf-turnstile-response': tsToken || undefined }),
-                signal: AbortSignal.timeout(30000)
-            });
-            if (resp.status === 401) {
-                // The passcode was rotated mid-session: the verified state is
-                // void, so re-lock. lockAdmin clears the status line — set the
-                // explanation after it.
-                failAdminRow(dogId, action, originalHtml, 'Admin passcode rejected.');
-                lockAdmin();
-                setStatus(adminStatus, 'Admin passcode rejected. The panel is locked. Re-enter the passcode and unlock.', 'err');
-                return;
-            }
-            if (resp.status === 403) { failAdminRow(dogId, action, originalHtml, 'Security check failed. Please retry.'); return; }
-            if (!resp.ok) {
-                const data = await resp.json().catch(() => ({}));
-                const detail = typeof data.error === 'string' ? data.error.slice(0, 140) : '';
-                failAdminRow(dogId, action, originalHtml, `Save failed (HTTP ${resp.status}${detail ? ': ' + detail : ''}).`);
-                return;
-            }
-            // The save is now an admin override: refresh provenance locally so
-            // any crowd/flagged/suggestion chip disappears without waiting for
-            // a rebuild.
-            if (dog) { dog.pk = pk || ''; dog.hl = (pk && hl) || ''; dog.ps = pk ? 'a' : ''; dog.fl = 0; dog.sg = null; }
-            setStatus(adminStatus, pk ? `Set ${dogId} to ${pk}${hl ? ' (' + hl + ')' : ''}.` : `Cleared ${dogId}.`, 'ok');
-            inFlightAdmins.delete(dogId);
-            const liveRow = adminRow(dogId);
-            if (liveRow) {
-                flashRow(liveRow, 'success');
-                // Let the flash play out before the re-render replaces the row.
-                setTimeout(renderAdmin, 1500);
-            } else {
-                renderAdmin();
-            }
-        } catch (e) {
-            failAdminRow(dogId, action, originalHtml, e && e.name === 'TimeoutError'
-                ? 'Save timed out. Try again.' : 'Save failed. Try again.');
-        } finally {
-            // Token is single-use — refresh for the next admin action.
-            if (TURNSTILE_SITE_KEY && window.turnstile && tsAdminId !== null) window.turnstile.reset(tsAdminId);
-        }
-    }
-
-    // ---- Admin: pavilion sheet history + restore ----------------------------
-    // Uploads need no passcode, so a bad sheet can replace a good one; the
-    // worker keeps up to five replaced sheets per pavilion. Rows come from the
-    // public /sheet-status data (restorable + network tag); History loads the
-    // admin-gated /admin/history summaries, Restore posts /admin/restore with
-    // the live sheet's captured_at so a fresh upload in between is a 409, not
-    // a silent clobber. DOM APIs only — fetched data never reaches innerHTML.
-    const adminSheets = document.getElementById('adminSheets');
-    const openHistory = new Map();  // pavilion -> rendered history container
-
-    function sheetLabel(info) {
-        const parts = [];
-        if (info && info.captured_at && isFinite(Date.parse(info.captured_at))) {
-            parts.push(`uploaded ${relAge(info.captured_at)}`);
-        } else {
-            parts.push('no sheet on file');
-        }
-        if (info && /^\d{4}-\d{2}-\d{2}$/.test(info.sheet_date || '')) parts.push(`dated ${formatSiteDate(info.sheet_date)}`);
-        // A merged sheet: "5 new / 29 carried" instead of the row total.
-        const carried = info && typeof info.carried === 'number' ? info.carried : 0;
-        if (info && typeof info.rows === 'number' && carried > 0) parts.push(`${Math.max(0, info.rows - carried)} new / ${carried} carried`);
-        else if (info && typeof info.rows === 'number') parts.push(`${info.rows} row${info.rows === 1 ? '' : 's'}`);
-        if (info && info.auto === true) parts.push('auto');
-        if (info && info.asked === true) parts.push('pavilion answered by the uploader');
-        if (info && info.city === true) parts.push('shelter WiFi');
-        else if (info && info.city === false) parts.push('off-network');
-        // History entries only: flags the replacing upload cleared (evidence
-        // against a fake), and whether an admin restore displaced it.
-        if (info && typeof info.flags_at_replace === 'number' && info.flags_at_replace > 0) {
-            parts.push(`had ${info.flags_at_replace} flag${info.flags_at_replace === 1 ? '' : 's'} when replaced`);
-        }
-        if (info && info.by === 'restore') parts.push('replaced by a restore');
-        return parts.join(' · ');
-    }
-
-    function renderAdminSheets() {
-        if (!adminSheets) return;
-        if (!sheetStatusData) {
-            adminSheets.replaceChildren(Object.assign(document.createElement('p'),
-                { className: 'muted', textContent: 'Sheet status unavailable. Reload the page to retry.' }));
-            return;
-        }
-        adminSheets.replaceChildren(...['A', 'B', 'C', 'D', 'E'].map(pav => {
-            const info = sheetStatusData[pav];
-            const row = document.createElement('div');
-            row.className = 'sheet-admin-row';
-            row.dataset.pav = pav;
-            const label = document.createElement('span');
-            label.className = 'sheet-admin-info';
-            const letter = document.createElement('b');
-            letter.textContent = `Pavilion ${pav}`;
-            label.append(letter, `: ${sheetLabel(info)}`);
-            row.append(label);
-            if (info && info.restorable === true) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'ghost-btn';
-                btn.dataset.action = 'history';
-                btn.textContent = openHistory.has(pav) ? 'Hide history' : 'History';
-                row.append(btn);
-            }
-            if (openHistory.has(pav)) row.append(openHistory.get(pav));
-            return row;
-        }));
-    }
-
-    // Shared admin POST: Turnstile token + admin passcode, serialized on the
-    // same chain as Set/Clear (single-use tokens). Resolves the parsed JSON
-    // on success, or null after reporting the failure in the status line.
-    function adminSheetPost(path, payload) {
-        const run = async () => {
-            let tsToken = '';
-            if (TURNSTILE_SITE_KEY) {
-                if (turnstileBlocked()) {
-                    setStatus(adminStatus, 'Security check failed to load. Please disable any adblocker/privacy shield and refresh.', 'err');
-                    return null;
-                }
-                tsToken = await getAdminToken();
-                if (!tsToken) { setStatus(adminStatus, 'Please complete the security check, then retry.', 'err'); return null; }
-            }
-            try {
-                const resp = await fetch(`${PAVILION_API_BASE}${path}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': adminPass.value },
-                    body: JSON.stringify(Object.assign({}, payload, { 'cf-turnstile-response': tsToken || undefined })),
-                    signal: AbortSignal.timeout(30000)
-                });
-                const data = await resp.json().catch(() => ({}));
-                if (resp.status === 401) {
-                    lockAdmin();
-                    setStatus(adminStatus, 'Admin passcode rejected. The panel is locked. Re-enter the passcode and unlock.', 'err');
-                    return null;
-                }
-                if (resp.status === 403) { setStatus(adminStatus, 'Security check failed. Please retry.', 'err'); return null; }
-                if (!resp.ok) {
-                    const detail = typeof data.error === 'string' ? data.error.slice(0, 140) : '';
-                    setStatus(adminStatus, `Request failed (HTTP ${resp.status}${detail ? ': ' + detail : ''}).`, 'err');
-                    return null;
-                }
-                return data;
-            } catch (e) {
-                setStatus(adminStatus, e && e.name === 'TimeoutError'
-                    ? 'Request timed out. Try again.' : 'Request failed. Check your connection and try again.', 'err');
-                return null;
-            } finally {
-                if (TURNSTILE_SITE_KEY && window.turnstile && tsAdminId !== null) window.turnstile.reset(tsAdminId);
-            }
-        };
-        const p = adminChain.then(run);
-        adminChain = p.catch(() => {});
-        return p;
-    }
-
-    function buildHistoryList(pav, data) {
-        const box = document.createElement('div');
-        box.className = 'sheet-admin-hist';
-        const live = data && data.live;
-        const hist = Array.isArray(data && data.history) ? data.history : [];
-        if (!hist.length) {
-            box.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: 'No earlier sheets kept.' }));
-            return box;
-        }
-        hist.forEach(entry => {
-            if (!entry || typeof entry.captured_at !== 'string') return;
-            const row = document.createElement('div');
-            row.className = 'sheet-admin-row';
-            const label = document.createElement('span');
-            label.className = 'sheet-admin-info';
-            label.textContent = sheetLabel(entry);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'ghost-btn';
-            btn.dataset.action = 'restore';
-            btn.dataset.target = entry.captured_at;
-            btn.dataset.expect = live && typeof live.captured_at === 'string' ? live.captured_at : '';
-            btn.textContent = 'Restore';
-            row.append(label, btn);
-            box.append(row);
-        });
-        return box;
-    }
-
-    if (adminSheets) adminSheets.addEventListener('click', async (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn || !adminUnlocked) return;
-        const pav = btn.closest('[data-pav]').dataset.pav;
-        if (btn.dataset.action === 'history') {
-            if (openHistory.has(pav)) { openHistory.delete(pav); renderAdminSheets(); return; }
-            btn.disabled = true;
-            setStatus(adminStatus, `Loading Pavilion ${pav} history…`, '');
-            const data = await adminSheetPost('/admin/history', { pavilion: pav });
-            btn.disabled = false;
-            if (!data) return;
-            setStatus(adminStatus, '', '');
-            openHistory.set(pav, buildHistoryList(pav, data));
-            renderAdminSheets();
-            return;
-        }
-        if (btn.dataset.action === 'restore') {
-            if (!confirm(`Restore the earlier Pavilion ${pav} sheet? The current sheet stays in the history, so this can be undone.`)) return;
-            btn.disabled = true;
-            setStatus(adminStatus, `Restoring Pavilion ${pav}…`, '');
-            const data = await adminSheetPost('/admin/restore', {
-                pavilion: pav,
-                expect_captured_at: btn.dataset.expect || null,
-                target_captured_at: btn.dataset.target
-            });
-            btn.disabled = false;
-            if (!data) return;
-            track('admin_sheet_restored', { pavilion: pav });
-            openHistory.delete(pav);
-            setStatus(adminStatus, `Restored Pavilion ${pav}. Badges update after the rebuild (~5 minutes).`, 'ok');
-            loadSheetStatus(true);
-        }
-    });
 
     // api.js may have loaded (and called onTurnstileLoad, finding no
     // turnstileReady yet) before this script ran: start the widgets now.

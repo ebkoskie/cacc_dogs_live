@@ -1382,7 +1382,25 @@
 }
 .vol-btn:disabled { opacity: 0.6; cursor: progress; }
 .vol-btn.quiet { background: none; color: var(--text); border: 1px solid var(--border); font-weight: 600; }
-.vol-who { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.vol-card.vol-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 0; border: none; background: none; margin-bottom: 14px; }
+.vol-card.vol-id p { margin: 0; }
+.vol-id .vol-btn { width: auto; min-height: 48px; padding: 8px 0 8px 14px; border: none; color: var(--accent); }
+.vol-id .vol-btn:hover { text-decoration: underline; }
+.vol-who { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.vol-id p:has(> .vol-back[hidden]) { display: none; }
+#volNotice { margin: 0 0 18px; padding: 12px 14px; background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); border-radius: 8px; }
+#volNotice[hidden] { display: none; }
+/* The guidelines fold away once accepted. */
+.vol-fold > summary { min-height: 48px; margin: -6px 0; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.vol-fold > summary::-webkit-details-marker { display: none; }
+.vol-fold > summary::after {
+    content: ''; width: 9px; height: 9px; margin-left: auto; margin-right: 6px; flex: 0 0 auto;
+    border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg);
+}
+.vol-fold[open] > summary::after { transform: rotate(-135deg); }
+.vol-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.vol-card .vol-fold h2 { margin: 0; }
+.vol-fold[open] > .vol-rules { margin-top: 12px; }
 .vol-who strong { overflow-wrap: anywhere; }
 .vol-fine { color: var(--text-muted); font-size: 0.85rem; }
 .vol-fine a, .vol-card a { color: var(--accent); }
@@ -1404,6 +1422,284 @@
 #volPendingRetry[hidden] { display: none; }
 #volPendingRetry { margin-top: 12px; }
 
+/* The Volunteers page's color tiles, and the Kennels and Admins screens (partials/kennel_admin.html
+   draws the nodes). Plain CSS, included in volunteer.html's styles block. The tiles look like the
+   notes pop-up's tabs (.notes-tabs in index.html). Controls are 48px with 16px text at every
+   screen height. */
+.vol-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.vol-tabs [role="tab"] {
+    --tile: var(--accent); --tint: 20%;
+    flex: 1 1 0; min-width: min-content; min-height: 60px; padding: 8px 6px;
+    display: grid; justify-content: center; justify-items: center; align-content: center; gap: 2px 6px;
+    background: color-mix(in srgb, var(--tile) var(--tint), transparent); color: var(--text);
+    border: none; border-radius: 12px; font: inherit; line-height: 1.05; cursor: pointer;
+}
+.vol-tabs [role="tab"][hidden] { display: none; }
+body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
+.vol-tabs [data-tile="meds"] { --tile: var(--stray-text); }
+.vol-tabs [data-tile="adopt"] { --tile: var(--success-text); }
+.vol-tabs [data-tile="admins"] { --tile: var(--warning-text); }
+.vol-tabs [role="tab"] > i { font-size: 1.15rem; line-height: 1.3rem; color: var(--tile); }
+.vol-tab-name, .vol-tab-count {
+    font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
+}
+/* The icon and the count share the first line; the name spans the second. */
+.vol-tabs .has-count { grid-template-columns: auto auto; }
+.vol-tabs .has-count > i { justify-self: end; }
+.vol-tabs .has-count > .vol-tab-count { grid-area: 1 / 2; align-self: center; justify-self: start; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.vol-tabs .has-count > .vol-tab-name { grid-area: 2 / 1 / auto / -1; }
+.vol-tab-count[hidden] { display: none; }
+@media (hover: hover) {
+    .vol-tabs [role="tab"]:hover { background: color-mix(in srgb, var(--tile) calc(var(--tint) + 5%), transparent); }
+}
+.vol-tabs [role="tab"][aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.vol-tabs [role="tab"][aria-selected="true"] > i { color: inherit; }
+.vol-tabs [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* One row on a phone too, so the first card is in sight: four slim tiles, a long name on two lines. */
+@media (max-width: 460px) {
+    #volTabs { flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; }
+    #volTabs [role="tab"] { min-width: 0; padding: 8px 2px; min-height: 66px; align-content: start; }
+    #volTabs .vol-tab-name { font-size: 0.9rem; letter-spacing: 0; text-align: center; }
+}
+/* Inside Kennels: one line of plain tabs. */
+.ka-bar { display: flex; align-items: stretch; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.ka-refresh { flex: 0 0 48px; min-height: 48px; border: none; border-radius: 8px; background: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; }
+.ka-refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ka-refresh[aria-disabled="true"] { cursor: progress; }
+@media (hover: hover) { .ka-refresh:hover { color: var(--accent); background: var(--row-hover); } }
+@media (prefers-reduced-motion: no-preference) { .ka-refresh[aria-disabled="true"] i { animation: ka-spin 0.8s linear infinite; } }
+@keyframes ka-spin { to { transform: rotate(360deg); } }
+.vol-tabs.sub { flex: 1 1 auto; flex-wrap: nowrap; gap: 0; margin: 0 0 -1px; }
+.vol-tabs.sub [role="tab"], body.light-mode .vol-tabs.sub [role="tab"] { min-height: 48px; padding: 6px 4px; border-radius: 8px 8px 0 0; background: none; box-shadow: inset 0 -3px 0 transparent; }
+.vol-tabs.sub [role="tab"][aria-selected="true"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+@media (hover: hover) { .vol-tabs.sub [role="tab"]:hover { background: var(--row-hover); } }
+@media (forced-colors: active) {
+    .vol-tabs [role="tab"] { border: 1px solid ButtonText; }
+    .vol-tabs [role="tab"][aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .ka-card { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .vol-tabs [role="tab"] { transition: transform 0.12s, background-color 0.15s; }
+    .vol-tabs [role="tab"]:active { transform: scale(0.97); }
+}
+
+/* Kennels and Admins sit on the page itself: their cards are the only boxes. */
+.vol-card#volKennels, .vol-card#volAdmins { padding: 0; border: none; background: none; border-radius: 0; }
+.vol-card#volAdmins h2 { margin: 0; font-size: 1.35rem; }
+.vol-card#volAdmins h2 { margin-bottom: 8px; }
+.ka-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ka-list:empty { display: none; }
+.ka-card { --kind: var(--border); position: relative; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--row); min-width: 0; }
+/* A card to review says what it is in its first line, and in the color of its edge. */
+.ka-card[class*="kind-"] { padding-left: 20px; overflow: hidden; }
+.ka-card[class*="kind-"]::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--kind); }
+.ka-card.kind-suggestion { --kind: var(--accent); }
+.ka-card.kind-crowd { --kind: var(--stray-text); }
+.ka-card.kind-ended { --kind: var(--warning-text); }
+.ka-card.kind-report { --kind: var(--danger-text); }
+.ka-card.done { --kind: var(--success-text); }
+.vol-card .ka-card .ka-kind { margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; color: var(--kind); }
+.ka-kind i { margin-right: 7px; }
+.ka-card h3 { margin: 0 0 10px; font-size: 1.3rem; line-height: 1.25; overflow-wrap: anywhere; }
+.ka-card p, .vol-card .ka-card p { margin: 0 0 6px; line-height: 1.45; overflow-wrap: anywhere; }
+.ka-id { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* A kennel, drawn like the sign on its door. Yellow and orange are the walker colors. */
+.ka-plate {
+    display: inline-block; padding: 5px 11px 4px; border-radius: 7px; white-space: nowrap; line-height: 1.15;
+    font-family: 'Big Shoulders Text', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.35rem; font-weight: 800;
+    letter-spacing: 0.03em; color: var(--text); background: var(--bg); border: 2px solid var(--border);
+}
+.ka-plate.to { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.ka-plate.yellow { color: var(--warning-text); background: var(--warning-bg); border-color: var(--warning-border); }
+.ka-plate.orange { color: var(--hl-orange-text); background: var(--hl-orange-bg); border-color: var(--hl-orange-border); }
+.ka-plate.none { font-family: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0; padding: 7px 10px; color: var(--text-muted); border-style: dashed; }
+.vol-card .ka-card .ka-move { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
+.ka-arrow { font-size: 1.3rem; color: var(--text-muted); }
+.ka-by { font-weight: 600; }
+.vol-card .ka-card .ka-votes { margin-bottom: 14px; }
+.ka-dots { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: 0.05em; }
+.ka-dots i { width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--accent); }
+.ka-dots i.on { background: var(--accent); }
+.ka-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 8px; box-sizing: border-box; vertical-align: -0.1em; border-radius: 4px; border: 1px dashed var(--text-muted); }
+.ka-swatch.yellow { background: var(--cds-gold-light); border: none; }
+.ka-swatch.orange { background: #F0883E; border: none; }
+.ka-also { color: var(--danger-text); font-size: 0.95rem; }
+.ka-also i { margin-right: 7px; font-size: 0.85em; }
+.ka-reported { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+
+.ka-muted { color: var(--text-muted); font-size: 0.9rem; }
+.ka-error { color: var(--danger-text); }
+.ka-error[hidden], #kaEmpty[hidden], #kaPanels[hidden], .ka-panel[hidden] { display: none; }
+.vol-card .ka-empty { padding: 36px 16px; text-align: center; border: 1px dashed var(--border); border-radius: 14px; }
+.ka-empty i { display: block; margin-bottom: 10px; font-size: 1.8rem; color: var(--success-text); }
+
+/* One filled button for the likely answer, gray ones beside it, and a plain one for the rest. */
+.ka-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.ka-btn {
+    min-height: 48px; padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.25;
+    cursor: pointer; color: var(--text); overflow-wrap: anywhere; border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.ka-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ka-btn.plain { background: none; border-color: transparent; color: var(--accent); }
+/* Yes and no: the same colors and marks as the swipes. */
+.ka-btn.yes { background: var(--success-text); border-color: var(--success-text); color: var(--on-accent); }
+.ka-btn.no i { color: var(--danger-text); }
+.ka-btn.yes, .ka-btn.no { padding-left: 6px; padding-right: 6px; }
+.ka-btn.yes i, .ka-btn.no i { margin-right: 2px; }
+/* Two to a row; the filled one has its own when more than one follows, and none is left in half a row. */
+.ka-actions > :only-child, .ka-actions > .primary:first-child:not(:nth-last-child(2)),
+.ka-actions > .primary:first-child ~ :last-child:nth-child(even):not(:nth-child(2)),
+.ka-actions > :not(.primary):first-child ~ :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ka-btn.small { flex: 0 0 auto; padding: 8px 0 8px 14px; font-size: 0.95rem; border-color: transparent; background: none; color: var(--accent); }
+.ka-btn.small i { margin-right: 5px; font-size: 0.9em; }
+@media (hover: hover) {
+    .ka-btn:hover { background: color-mix(in srgb, var(--text) 13%, transparent); }
+    .ka-btn.yes:hover { background: color-mix(in srgb, var(--success-text) 88%, var(--text)); }
+    .ka-btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+}
+.ka-btn[aria-disabled="true"] { cursor: progress; }
+.ka-btn:focus-visible, .ka-found:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ka-card[aria-busy="true"] .ka-btn { border-style: dashed; }
+.ka-line, .vol-card p.ka-line { margin: 10px 0 0; }
+.ka-line:empty { display: none; }
+.ka-line.ok { color: var(--success-text); font-weight: 600; }
+.ka-line.err { color: var(--danger-text); }
+.ka-line p:focus, #kaNote:focus { outline: none; }
+.ka-line p:focus-visible, #kaNote:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#kaNote:empty, #kaFindNote:empty, #kaAdminNote:empty { display: none; }
+.ka-ask { margin-top: 12px; }
+.ka-ask p { font-weight: 600; }
+.ka-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.ka-field label, .ka-label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px; }
+.ka-field input, .ka-field select, .ka-input {
+    width: 100%; min-height: 48px; box-sizing: border-box; font: inherit; font-size: 16px; padding: 0 12px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+.ka-field input[aria-invalid="true"] { border-color: var(--danger-text); }
+.ka-searchbox { position: relative; }
+.ka-searchbox > i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.ka-searchbox .ka-input { padding-left: 42px; min-height: 52px; background: var(--row); }
+.ka-panel h3.ka-sub { margin: 20px 0 10px; font-size: 1rem; }
+
+.vol-card .ka-card .ka-question { margin: 16px 0 0; font-size: 1.1rem; font-weight: 700; text-wrap: balance; }
+
+/* A card to review is one decision, so it reads down the middle: who, the signs, the question, no or yes. */
+.ka-deck { max-width: 520px; margin: 0 auto; }
+#kaCards .ka-card { padding: 22px 18px 14px; text-align: center; border-radius: 18px; }
+/* The kind's color runs along the top here. */
+#kaCards .ka-card[class*="kind-"]::before { inset: 0 0 auto 0; width: auto; height: 5px; }
+#kaCards .ka-card h3 { margin: 10px 0 16px; font-size: 1.6rem; }
+#kaCards .ka-card h3 .ka-id { display: block; margin-top: 2px; }
+#kaCards .ka-move { justify-content: center; gap: 8px 16px; margin-bottom: 14px; }
+#kaCards .ka-move .ka-plate { min-width: 2.6em; box-sizing: border-box; padding: 12px 14px 10px; border-width: 3px; border-radius: 12px; font-size: 2.1rem; }
+#kaCards .ka-move .ka-plate.none { min-width: 0; padding: 16px 14px; font-size: 1rem; }
+#kaCards .ka-move .ka-plate.none.to { color: var(--accent); background: none; }
+#kaCards .ka-arrow { font-size: 1.7rem; }
+#kaCards .ka-votes { margin-bottom: 4px; }
+#kaCards .ka-color { color: var(--text-muted); font-size: 0.95rem; }
+#kaCards .ka-reported { justify-content: center; }
+#kaCards .ka-reported .ka-plate { padding: 12px 14px 10px; border-width: 3px; border-radius: 12px; font-size: 2.1rem; }
+#kaCards .ka-btn.yes, #kaCards .ka-btn.no { min-height: 58px; border-radius: 14px; }
+#kaCards .ka-btn.yes i, #kaCards .ka-btn.no i { margin-right: 2px; font-size: 1.1em; }
+#kaCards .ka-form { text-align: left; }
+.ka-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 4px -18px 0; padding: 10px 14px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+.ka-alt .ka-plate { font-size: 1.1rem; padding: 4px 8px 3px; }
+.vol-card .ka-card .ka-alt .ka-votes { margin: 0; }
+.ka-alt .ka-btn { margin-left: auto; padding: 8px 10px; font-size: 0.95rem; }
+@media (max-width: 400px) { .ka-alt .ka-dots { display: none; } }
+
+/* To review is a pile: the front card can be dragged sideways, over a hint of the next one. */
+.ka-pile-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-bottom: 10px; color: var(--text-muted); font-size: 0.9rem; }
+.ka-pile-head p, .vol-card .ka-pile-head p { margin: 0; }
+.ka-pile-head[hidden], .ka-under[hidden], #kaSwipeHint[hidden], .ka-btn.ka-skip[hidden], #kaDoneBox[hidden] { display: none; }
+#kaPile { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { #kaSwipeHint { display: none; } }
+#kaPanels { overflow-x: clip; overflow-clip-margin: 16px; }
+.ka-deck { position: relative; }
+.ka-pile-head { max-width: 520px; margin-left: auto; margin-right: auto; }
+.ka-under {
+    position: absolute; inset: 0; transform: translateY(10px) scale(0.96); transform-origin: bottom; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; padding: 16px; font-weight: 700; color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 14px; background: var(--bg);
+}
+#kaCards { position: relative; }
+#kaCards .ka-card { touch-action: pan-y; }
+#kaCards .ka-card h3:focus { outline: none; }
+#kaCards .ka-card h3:focus-visible, .ka-empty:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.ka-empty:focus { outline: none; }
+.ka-card.dragging { user-select: none; -webkit-user-select: none; box-shadow: 0 8px 24px var(--card-shadow); }
+/* What letting go would do: the color grows with the drag, the label is readable from the start and
+   turns solid once it counts. */
+.ka-stamp {
+    --amount: 0; --side: var(--success-text); --to: left; position: absolute; inset: 0; z-index: 1; padding: 10px 12px; pointer-events: none;
+    display: flex; align-items: flex-start; border-radius: inherit;
+}
+.ka-stamp.no { --side: var(--danger-text); --to: right; justify-content: flex-end; }
+.ka-stamp::before {
+    content: ''; position: absolute; inset: 0; opacity: var(--amount);
+    background: linear-gradient(to var(--to), color-mix(in srgb, var(--side) 55%, transparent), color-mix(in srgb, var(--side) 12%, transparent));
+}
+.ka-stamp span { position: relative; opacity: calc(var(--amount) * 6); padding: 4px 12px; border-radius: 9px; font-size: 1.05rem; font-weight: 800; white-space: nowrap; color: var(--side); background: var(--row); border: 3px solid var(--side); }
+.ka-stamp.armed span { color: var(--on-accent); background: var(--side); }
+.ka-btn.ka-skip { display: block; margin: 16px auto 0; padding-left: 20px; padding-right: 20px; color: var(--text-muted); }
+.ka-skip i { margin-right: 6px; }
+/* Decided, not sent yet: a line runs out while Undo still takes everything back. */
+#kaDone .ka-card { padding: 12px 16px; }
+#kaDone .ka-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+#kaDone .ka-line { margin-top: 0; }
+#kaDone .ka-card.failed { --kind: var(--danger-text); }
+.ka-countdown { display: block; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--accent); transform-origin: left; animation: ka-countdown 5s linear forwards; }
+.held .ka-countdown { animation-play-state: paused; }
+.ka-card[aria-busy="true"] .ka-countdown { visibility: hidden; }
+@keyframes ka-countdown { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+    #kaCards .ka-card { transition: transform 0.18s ease-out; animation: ka-next 0.18s ease-out; }
+    #kaCards .ka-card.dragging { transition: none; }
+}
+@keyframes ka-next { from { transform: translateY(10px) scale(0.97); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .ka-countdown { animation: none; } }
+
+/* Find a dog: the name and the ID on the left, the door sign on the right. */
+#kaFound { gap: 10px; }
+#kaFound .ka-card { padding: 12px 16px; }
+.ka-found {
+    width: 100%; min-height: 48px; padding: 0; border: none; background: none; color: var(--text); font: inherit; text-align: left;
+    cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; overflow-wrap: anywhere; border-radius: 6px;
+}
+.ka-found strong { font-size: 1.15rem; align-self: end; }
+.ka-found .ka-kennel { grid-area: 1 / 2 / 3 / 3; display: grid; justify-items: end; gap: 3px; }
+.ka-found .ka-note { font-size: 0.8rem; color: var(--text-muted); }
+.ka-found .ka-id { grid-area: 2 / 1; align-self: start; }
+
+/* Sheets. */
+.ka-pavilion { display: flex; align-items: center; gap: 9px; }
+.vol-card .ka-card .ka-when { margin: 0 0 2px; font-weight: 600; }
+.ka-when.old { color: var(--warning-text); }
+.ka-history { list-style: none; margin: 12px 0 0; padding: 0; }
+.ka-history li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 12px 0; border-top: 1px solid var(--border); }
+.ka-history .ka-actions { margin: 0; display: block; }
+.ka-history .ka-ask { grid-column: 1 / -1; }
+.ka-history .ka-ask .ka-actions { display: grid; margin-top: 10px; }
+
+/* Admins, and the person signed in. */
+#kaAdminForm { margin: 14px 0 12px; }
+#kaAdminForm + p { margin-bottom: 20px; }
+.ka-face {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.ka-person { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.ka-who { flex: 1 1 9em; min-width: 0; }
+.vol-card .ka-person .ka-who p { margin: 0; }
+.ka-email { font-weight: 700; }
+@media (max-width: 460px) { .ka-face { display: none; } #volEmail, .ka-email { font-size: 0.95rem; } }
+.ka-waiting { color: var(--warning-text); }
+.ka-person > .ka-actions { display: block; margin: 0; }
+.ka-person > .ka-ask { flex: 1 1 100%; }
+@media (min-width: 700px) { .ka-card { padding: 18px 20px; } .ka-card[class*="kind-"] { padding-left: 24px; } }
 /* Med slips, the rules shared by index.html (the notes dialog's Meds tab) and
    volunteer.html (partials/med_slips.html draws the nodes). Plain CSS, included in
    each page's styles block. Where the panel and the bar sit, and the card pill, are each
@@ -2019,7 +2315,7 @@ html {
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><h1 class=vol-title><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class=vol-card><p class=vol-who><span>Signed in as</span> <strong id=volEmail></strong></p><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button></div><div class=vol-card id=volMeds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volGuidelines><h2 id=volGuidelinesTitle tabindex=-1>Volunteer guidelines</h2><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></div></div></div><div class=footer><span>Last Updated: December 26, 2026 06:31 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><p class=vol-who><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span></button></div><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They also need to be on the sign-in list. Adding them here doesn't do that.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div></div></div><div class=footer><span>Last Updated: December 26, 2026 08:34 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2198,6 +2494,11 @@ html {
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
         //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
+        //   kennel_section_opened     a tab inside Kennels on volunteer.html    {section: review|find|sheets}
+        //   kennel_review_action      an administrator's kennel change, after the Worker answered (no dog, no kennel) {action: approve|keep|set|hide|undo, from: suggestion|report|crowd|ended|find, ok, reason?, via?: button|swipe}
+        //   kennel_review_skipped     "Skip for now" on a card to review          {from}
+        //   kennel_review_taken_back  Undo within 5 seconds of a yes or no, so nothing was sent {from, via: button|swipe}
+        //   admin_list_changed        the owner added or removed an administrator, after the Worker answered {change: add|remove, ok, reason?}
         //   air_section_toggled       air.html accordion opened or closed       {section, open}
         //   air_resource_clicked      outbound source link on air.html          {resource}
         //   feedback_submitted        feedback form sent to the worker          {type, volunteer, ok, status}
@@ -2359,7 +2660,8 @@ html {
         // 2026-11-23 set only once, by the load-time migration on a device that
         // still had it on) | form (handling_add_clicked; weaker still now that
         // every visitor sees the "＋" corner) | upload (sheet_upload_queued) |
-        // admin (admin passcode accepted) | signin (signed in to the volunteer
+        // admin (an administrator's kennel list loaded on volunteer.html, from
+        // 2026-12-26; before that, the admin passcode accepted) | signin (signed in to the volunteer
         // area on volunteer.html, from 2026-12-08: the one signal backed by
         // the owner's volunteer list). Strict volunteer segment:
         // volunteer_signin or volunteer_upload, plus volunteer_mode as a legacy
@@ -2378,6 +2680,11 @@ html {
         // accepted by the owner: handling_notes_opened {dog_id} is sent when
         // the dialog opens, so outside the Adopt pending filter the event just
         // before an adopt_pending_set in the same session names the dog.
+        // kennel_review_action and admin_list_changed (from 2026-12-26): reason
+        // (only when not ok) is signed_out | role (no longer allowed) |
+        // guidelines | rate_limited | stale | invalid | unavailable |
+        // no_answer (it may have gone through). Neither carries an email, a dog,
+        // a kennel or a count. admin_sheet_restored is sent only on success.
         // Delivery (track's third argument, passed to posthog.capture): events
         // that happen once per device or right before the page navigates away
         // skip the SDK's batch queue, which a closed tab or app can lose.
@@ -2413,7 +2720,7 @@ html {
         // volunteer, volunteer_<signal> and the first signal as volunteer_via.
         // signal: mode (legacy, set once by the migration below) | form
         // (visit-form link-out, weakest: every visitor sees that link) | upload
-        // (sheet queued) | admin (admin passcode accepted) | signin (signed in
+        // (sheet queued) | admin (administrator's kennel list loaded) | signin (signed in
         // to the volunteer area, volunteer.html). Same guard as track(): a
         // no-op off-host.
         function markVolunteer(signal) {
@@ -2453,12 +2760,10 @@ html {
         // Pavilion sheets persist until a newer upload replaces them; data whose
         // source sheet is older than this many days counts as stale. Shared by
         // the dashboard (badge dimming, upload nudge) and upload.html (the
-        // "Pavilion sheets" board, admin roster notes) — declared once here so
-        // it can't drift.
+        // "Pavilion sheets" board) — declared once here so it can't drift.
         const PK_STALE_DAYS = 2;
 
-        // --- Kennel-entry helpers (shared by upload.html admin panel and the
-        // --- index.html report dialog) ---
+        // --- Kennel-entry helpers (the index.html report dialog) ---
         // Canonical kennel display format: pavilion letter, space, 1-3 digits.
         const KENNEL_CANON_RE = /^[A-E] \d{1,3}$/;
         // Uppercase the pavilion letter, hyphens -> spaces, collapse runs, and
@@ -2469,16 +2774,27 @@ html {
             if (/^[A-E]\d/.test(val)) val = val.charAt(0) + ' ' + val.slice(1);
             return val;
         }
+        // Kennel numbers per pavilion (mirrors KENNEL_RANGES in pavilion-worker/src/kennels.ts, pinned
+        // by tests/test_kennel_admin_js.py).
+        const KENNEL_RANGES = { A: [1, 35], B: [36, 68], C: [69, 104], D: [105, 134], E: [135, 166] };
         // Canonicalize any reasonable kennel entry ("c-70", " C70 ") to the
         // display form ("C 70"), or null when it doesn't parse.
         function canonicalizeKennel(raw) {
             const m = String(raw || '').trim().toUpperCase().match(/^([A-E])[\s-]*(\d{1,3})$/);
-            return m ? `${m[1]} ${m[2]}` : null;
+            return m ? `${m[1]} ${parseInt(m[2], 10)}` : null;
         }
         // Parse any reasonable kennel entry to the stored "<A-E>-<digits>" form.
         function kennelToPk(raw) {
             const canon = canonicalizeKennel(raw);
             return canon ? canon.replace(' ', '-') : null;
+        }
+        // What is wrong with a kennel entry, or '' when that kennel exists.
+        function kennelProblem(raw) {
+            const canon = canonicalizeKennel(raw);
+            if (!canon) return 'Use a pavilion letter A–E and a kennel number, e.g. "C 70".';
+            const [lo, hi] = KENNEL_RANGES[canon[0]];
+            const n = Number(canon.slice(2));
+            return n < lo || n > hi ? `Pavilion ${canon[0]} has kennels ${lo} to ${hi}.` : '';
         }
         // Escape a string for HTML element or quoted-attribute context. Every
         // scraped or third-party string (dog name, aka, age, color, rescue
@@ -2751,9 +3067,11 @@ html {
         const RETURN = 'caccVolunteerReturn';      // sessionStorage: same-origin path to go back to
         const API = '/v/api/';
         const SIGNIN = '/v/signin';
-        // Cloudflare Access's sign-out address on this origin. It ends the session
-        // for every Access application, so the team address is not needed as well.
-        const SIGNOUT = '/cdn-cgi/access/logout';
+        // Cloudflare Access's sign-out address on the team domain, which ends the session
+        // for every Access application. Never this origin's /cdn-cgi/access/logout: the
+        // sign-in cookie is limited to /v, so the browser does not send it there and
+        // Access answers "no access cookie found" with the session still open.
+        const SIGNOUT = 'https://aged-limit-0b54.cloudflareaccess.com/cdn-cgi/access/logout';
 
         function flagged() {
             try { return localStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
@@ -2793,8 +3111,9 @@ html {
         // with .code = 'signed_out' (the flag is cleared), 'refused' (the Worker
         // said no; .status says how, .daily marks the daily upload quota),
         // 'unavailable' (see answerKind; the flag stays) or 'network' (also when
-        // the caller's signal aborted the request).
-        async function send(name, headers, body, signal) {
+        // the caller's signal aborted the request). `keep`: the request outlives the
+        // page (small bodies only, the browser's limit is 64 KB).
+        async function send(name, headers, body, signal, keep) {
             if (!/^[a-z][a-z0-9.]{0,47}$/.test(String(name))) throw fail('refused', 404);
             let res;
             try {
@@ -2806,6 +3125,7 @@ html {
                     headers: Object.assign({ 'X-Requested-With': 'XMLHttpRequest' }, headers),
                     body: body,
                     signal: signal || undefined,
+                    keepalive: !!keep,
                 });
             } catch (e) {
                 throw fail('network');
@@ -2824,9 +3144,10 @@ html {
             return data.result;
         }
 
-        // A JSON action.
-        function call(name, body) {
-            return send(name, { 'Content-Type': 'application/json' }, JSON.stringify(body || {}));
+        // A JSON action. `keep`: a change that must still arrive when the person
+        // follows a link right after it.
+        function call(name, body, keep) {
+            return send(name, { 'Content-Type': 'application/json' }, JSON.stringify(body || {}), null, keep);
         }
 
         // An upload action: one JPEG as the body, its small input as JSON in the
@@ -2986,6 +3307,9 @@ html {
 
         function show(id) {
             sections.forEach((s) => { $(s).hidden = s !== id; });
+            // Signed in, the header already names the page: the tiles come first.
+            $('volIntro').hidden = id === 'volIn';
+            $('volTitle').classList.toggle('visually-hidden', id === 'volIn');
         }
         function clearPrivate() {
             $('volEmail').textContent = '';
@@ -2998,6 +3322,13 @@ html {
             $('volPendingList').replaceChildren();
             setPending('', '', false);
             medsForget();
+            kaForget();
+            role = 'volunteer';
+            tile = null;
+            backTo = null;
+            $('volLive').textContent = '';
+            setNotice('');
+            drawTiles();
         }
         function setPending(text, kind, retry) {
             const el = $('volPendingStatus');
@@ -3031,6 +3362,7 @@ html {
                 const intake = text(item.d).replace(/\//g, '-');
                 dogs.push({
                     id: item.id, name: text(item.n), breed: text((meta.b || [])[item.b]), pk: text(item.pk), pd: text(item.pd),
+                    ps: item.ps === 'a' || item.ps === 'c' ? item.ps : '', hl: item.hl === 'y' ? 'yellow' : item.hl === 'o' ? 'orange' : '',
                     is_active: active, _intakeIso: /^\d{4}-\d{2}-\d{2}$/.test(intake) ? intake : '',
                 });
             });
@@ -3155,7 +3487,7 @@ html {
             let overlay;
             let dogs;
             try {
-                [overlay, dogs] = await Promise.all([Volunteer.call('overlay', {}), fetchDogs(false)]);
+                [overlay, dogs] = await Promise.all([Volunteer.call('overlay', {}), fetchDogs(quiet)]);
             } catch (e) {
                 if (seq !== listSeq) return;
                 if (e && e.code === 'signed_out') { renderSignedOut(true); return; }
@@ -3165,17 +3497,19 @@ html {
                     : "The list didn't load. Check your connection and try again.", 'err', true);
                 listState = 'failed';
                 medsDraw(false);
+                if (role !== 'volunteer') kaDraw();
                 return;
             }
             if (seq !== listSeq) return;
             const meds = Volunteer.medSlips(overlay);
             lists = {
-                dogs, known: !!meds, scanAny: !!(meds && meds.scanAny), guidelines: !!(meds && meds.guidelines), at: Date.now(),
+                overlay, dogs, known: !!meds, scanAny: !!(meds && meds.scanAny), guidelines: !!(meds && meds.guidelines), at: Date.now(),
                 // Readings put on file or taken off while this answer was on its way are newer than it.
                 slips: changes !== slipChanges && lists ? lists.slips : (meds ? meds.slips : new Map()),
             };
             listState = 'ready';
-            drawAdoptMarks(overlay, dogs);
+            if (role !== 'volunteer') kaDogsChanged();   // draws the marks too
+            else drawAdoptMarks(overlay, dogs);
             if (!medsDrafts.size && !medsDone) medsDraw(false);
         }
         function drawAdoptMarks(overlay, dogs) {
@@ -3195,6 +3529,1491 @@ html {
             $('volPendingList').replaceChildren(...rows.map(pendingRow));
             setPending(rows.length ? '' : 'No dogs are marked adopt pending right now.', '', false);
         }
+
+        // --- tiles ---
+        // One section at a time under the tiles; the guidelines stay below them all. An
+        // administrator starts on Kennels, anyone else on Med slips. The last one is not remembered.
+        const TILES = { kennels: 'volKennels', meds: 'volMeds', adopt: 'volPending', admins: 'volAdmins' };
+        let role = 'volunteer';   // as the Worker said: 'volunteer' | 'admin' | 'owner'
+        let tile = null;
+        let backTo = null;        // where to return once the guidelines are accepted
+
+        function announce(text) {
+            const live = $('volLive');
+            live.textContent = '';
+            setTimeout(() => { live.textContent = text; }, 50);
+        }
+        function setNotice(text) {
+            $('volNotice').textContent = text;
+            $('volNotice').hidden = !text;
+        }
+        function mayOpen(key) {
+            return key === 'kennels' ? role === 'admin' || role === 'owner' : key === 'admins' ? role === 'owner' : true;
+        }
+        function drawTiles() {
+            $('volTabs').dataset.count = String(Object.keys(TILES).filter(mayOpen).length);
+            Object.keys(TILES).forEach((key) => {
+                const tab = $('volTab-' + key);
+                const on = key === tile;
+                tab.hidden = !mayOpen(key);
+                tab.setAttribute('aria-selected', String(on));
+                tab.tabIndex = on ? 0 : -1;
+                $(TILES[key]).hidden = !on;
+            });
+        }
+        // Shows a section, no questions asked.
+        function showTile(key) {
+            tile = mayOpen(key) ? key : 'meds';
+            drawTiles();
+            if (tile === 'kennels') kaOpen();
+            if (tile === 'admins') kaLoadAdmins();
+            medsSyncHold();
+        }
+        // A tap on a tile. An open med-slip reading or review asks first, and one being taken off
+        // a dog is waited for.
+        function selectTile(key) {
+            if (key === tile) return;
+            if (medsDone && medsDone.busy) { announce('Taking it off. One moment.'); return; }
+            medsLeave(() => showTile(key));
+        }
+        function setRole(value) {
+            role = value === 'admin' || value === 'owner' ? value : 'volunteer';
+            showTile(role === 'volunteer' ? 'meds' : 'kennels');
+        }
+        // The one way to the guidelines: opens the fold, moves there, and remembers the way back.
+        function toGuidelines(back) {
+            backTo = back;
+            $('volFold').open = true;
+            $('volFoldSummary').focus({ preventScroll: true });
+            $('volGuidelines').scrollIntoView({ block: 'start' });
+        }
+        function fromGuidelines() {
+            const back = backTo;
+            backTo = null;
+            const node = back ? back() : null;
+            if (!node) { $('volFoldSummary').focus({ preventScroll: true }); return; }
+            node.focus({ preventScroll: true });
+            (node.closest('.ka-card') || $(TILES[tile])).scrollIntoView({ block: 'start' });
+        }
+        function needGuidelines() {
+            if (lists) lists.guidelines = false;
+            renderGuidelines({ current: GUIDELINES_VERSION, accepted: false });
+        }
+        // --- end tiles ---
+
+        // --- kennels and admins on this page ---
+        const kennelHost = {
+            call: (name, body, keep) => Volunteer.call(name, body, keep),
+            dogs: () => (lists ? lists.dogs : null),
+            listState: () => listState,
+            reload: () => { loadLists(true); },
+            reloadLoud: () => { loadLists(false); },
+            placed: () => { if (lists) drawAdoptMarks(lists.overlay, lists.dogs); },
+            count: (n) => {
+                const el = $('volKennelCount');
+                el.textContent = n ? String(n) : '';
+                el.hidden = !n;
+                $('volTab-kennels').classList.toggle('has-count', !!n);
+            },
+            signedOut: () => renderSignedOut(true),
+            lostRole: () => lostRole(),
+            needGuidelines: () => needGuidelines(),
+            toGuidelines: (back) => toGuidelines(back),
+            announce: (text) => announce(text),
+        };
+            // Kennels and Admins on the Volunteers page (docs/plans/kennel-admin.md): plain JavaScript,
+    // included inside volunteer.html's own script (no script tag here, no Jinja expressions).
+    // For administrators and the owner. The Worker decides who may do what; this only draws.
+    // The page around it is reached through one object the page defines, `kennelHost`:
+    //   call(name, body, keep)  the page's Worker caller; `keep`: it must arrive even if the page goes away
+    //   dogs()             the dogs in the shelter ({ id, name, breed, pk, pd, ps, hl }), or null until loaded
+    //   listState()        'loading' | 'failed' | 'ready'
+    //   reload()           fetch the dogs again in the background; reloadLoud() after a failure
+    //   placed()           the dogs' kennels were updated: redraw what shows them elsewhere
+    //   count(n)           the number on the Kennels tile (null: not known)
+    //   signedOut()        the sign-in ended: remove everything volunteer-only
+    //   lostRole()         the Worker says this person may not do this any more
+    //   needGuidelines()   the Worker wants the guidelines accepted
+    //   toGuidelines(back) open them, and come back to the node `back()` returns once accepted
+    //   announce(text)     the page's live region
+    // Rules: createElement and textContent only; nothing in browser storage; no event carries an
+    // email, a dog, a kennel or a count.
+
+    // --- kennel cards core ---
+    // Pure: which cards appear and what a save sends. Run by node in tests/test_kennel_admin_js.py.
+    // Kennel numbers per pavilion, printed on the walk sheets (mirrors KENNEL_RANGES in
+    // pavilion-worker/src/kennels.ts, pinned by tests/test_kennel_admin_js.py).
+    const KA_RANGES = { A: [1, 35], B: [36, 68], C: [69, 104], D: [105, 134], E: [135, 166] };
+    const KA_LOCAL_MS = 5 * 60 * 1000;   // the Worker's lists lag, so what was just done here wins for this long
+    const KA_NAME_RE = /^[\p{L}\p{M}\p{N} .,'’&-]{1,40}$/u;
+
+    function kaText(pk) { return pk ? pk.replace('-', ' ') : ''; }
+    // A label for a narrow button: "B 60" never breaks in two.
+    function kaTight(label) { return label.replace(/\b([A-E]) (\d)/g, '$1\u00a0$2'); }
+
+    // What someone typed, as { pk } or { error }.
+    function kaParseKennel(raw) {
+        const m = String(raw || '').trim().toUpperCase().match(/^([A-E])[\s-]*(\d{1,3})$/);
+        if (!m) return { error: 'Use a letter A to E and a number, like C 70.' };
+        const [lo, hi] = KA_RANGES[m[1]];
+        const n = parseInt(m[2], 10);
+        if (n < lo || n > hi) return { error: `Pavilion ${m[1]} has kennels ${lo} to ${hi}.` };
+        return { pk: `${m[1]}-${n}` };
+    }
+
+    // The Worker's answer with what was done on this page laid over it. `now` is when that answer came:
+    // what was done here counts until an answer that is itself 5 minutes newer.
+    // local: { dogs: Map id -> { fix (set here) or null, gone (undone here), ts, at }, flags: Map pk -> { at } }
+    function kaMerge(review, local, now) {
+        const live = (e) => !!e && now - e.at < KA_LOCAL_MS;
+        const fixes = new Map(review.fixes.map((f) => [f.dog, f]));
+        const crowd = new Map(review.crowd.map((c) => [c.dog, c.pk]));
+        let votes = review.votes;
+        local.dogs.forEach((e, dog) => {
+            if (!live(e)) return;
+            const known = fixes.get(dog);
+            // A correction newer than ours came from someone else: theirs stands.
+            if (known && (e.ts === null ? e.gone : known.ts > e.ts)) return;
+            if (e.fix) fixes.set(dog, e.fix);
+            else if (e.gone) fixes.delete(dog);
+            if (e.fix || e.gone) crowd.delete(dog);
+            votes = votes.filter((v) => v.dog !== dog);
+        });
+        const flags = new Map();
+        review.flags.forEach((f) => { if (!live(local.flags.get(f.pk))) flags.set(f.pk, f.n); });
+        return { needed: review.needed, votes, crowd, flags, fixes, known: !review.none };
+    }
+
+    // Where a dog is now: its correction in force, else the volunteers' change, else the site's data.
+    // The color is the correction's, else the sheet's.
+    function kaPlace(dog, m) {
+        const fix = m.fixes.get(dog.id) || null;
+        if (fix && fix.state !== 'ended') return { pk: fix.pk, hl: fix.hl, by: 'fix', fix };
+        const hl = dog.site.hl || null;
+        if (m.crowd.has(dog.id)) return { pk: m.crowd.get(dog.id), hl, by: 'crowd', fix };
+        // The site's data was built with a correction that is gone since (undone, or run out). What the
+        // sheet says is in the next build, so until then the kennel is not known.
+        if (dog.site.ps === 'a' && !fix && m.known) return { pk: null, hl: null, by: 'site', fix, unknown: true };
+        return { pk: dog.site.pk || null, hl, by: 'site', fix };
+    }
+
+    // The cards under "To review". A dog gets one, by the first rule that matches; a report on the
+    // kennel it is shown at joins that card, because every correction sent from the dashboard also
+    // files one. dogs: { id, name, site: { pk, hl } }, only those in the shelter now.
+    function kaCards(dogs, m) {
+        const groups = { suggestion: [], crowd: [], ended: [], report: [] };
+        const at = new Map();
+        const joined = new Set();
+        dogs.forEach((dog) => {
+            const place = kaPlace(dog, m);
+            if (place.pk) at.set(place.pk, (at.get(place.pk) || []).concat([dog]));
+            const options = m.votes.filter((v) => v.dog === dog.id && v.pk !== place.pk)
+                .sort((a, b) => b.n - a.n || (a.pk < b.pk ? -1 : 1));
+            const ended = place.fix && place.fix.state === 'ended' && place.fix.pk !== place.pk;
+            const type = options.length ? 'suggestion' : place.by === 'crowd' ? 'crowd' : ended ? 'ended' : null;
+            if (!type) return;
+            if (place.pk) joined.add(place.pk);
+            groups[type].push({ key: `dog:${dog.id}`, type, dog, place, options, flags: (place.pk && m.flags.get(place.pk)) || 0 });
+        });
+        m.flags.forEach((n, pk) => {
+            if (!joined.has(pk)) groups.report.push({ key: `pk:${pk}`, type: 'report', pk, flags: n, dogs: at.get(pk) || [] });
+        });
+        const byName = (a, b) => (a.dog.name || a.dog.id).localeCompare(b.dog.name || b.dog.id);
+        groups.suggestion.sort((a, b) => b.options[0].n - a.options[0].n || byName(a, b));
+        groups.crowd.sort(byName);
+        groups.ended.sort(byName);
+        groups.report.sort((a, b) => b.flags - a.flags || a.pk.localeCompare(b.pk, 'en', { numeric: true }));
+        return [...groups.suggestion, ...groups.crowd, ...groups.ended, ...groups.report];
+    }
+
+    // The input of kennels.set. `prev` tells the Worker which correction this page knew, whatever its
+    // state; `clear` drops the reports on the old kennel, only when no other dog is shown there.
+    function kaSetBody(dogs, m, dog, pk, hl) {
+        const place = kaPlace(dog, m);
+        const known = m.fixes.get(dog.id);
+        const body = {
+            dog: dog.id, pk, hl: pk ? (hl || null) : null, from: place.pk, prev: known ? known.ts : null,
+            clear: !!place.pk && !dogs.some((d) => d.id !== dog.id && kaPlace(d, m).pk === place.pk),
+        };
+        const norm = (s) => String(s || '').trim().toLowerCase();
+        const name = String(dog.name || '').trim();
+        const shared = dogs.some((d) => d.id !== dog.id && norm(d.name) === norm(name));
+        if (norm(name) !== 'unknown' && !shared && KA_NAME_RE.test(name)) body.name = name;
+        return body;
+    }
+
+    // How far a card has been dragged: right is yes, left is no. `amount` runs from 0 to 1, and only a
+    // card let go at 1 (`armed`) counts; anything less goes back to the middle.
+    function kaSwipeState(dx, width) {
+        const need = Math.min(140, Math.max(80, width * 0.35));
+        const amount = Math.min(1, Math.abs(dx) / need);
+        return { side: dx > 0 ? 'yes' : 'no', amount, armed: amount >= 1, need };
+    }
+    // Which card is in front. keys: the pile, in order; at: where the front one was; key: its key.
+    // When it is gone, the one that took its place is next, and after the last comes the first.
+    function kaFrontIndex(keys, key, at) {
+        const i = keys.indexOf(key);
+        if (i >= 0) return i;
+        return at < keys.length ? at : 0;
+    }
+
+    // Why a request did not go through. `maybe`: nobody knows whether it did.
+    function kaFailure(e) {
+        const code = e && e.code;
+        const status = e && e.status;
+        if (code === 'signed_out') return { reason: 'signed_out', text: '' };
+        if (code === 'refused') {
+            if (status === 403) return { reason: 'role', text: '' };
+            if (status === 409) return { reason: 'stale', text: 'Someone changed this dog since you opened the page. Here is the latest.' };
+            if (status === 428) return { reason: 'guidelines', text: 'To change kennels, read and accept the volunteer guidelines first.' };
+            if (status === 429) return { reason: 'rate_limited', text: 'Too many requests from your account just now. Wait a minute and try again.' };
+            if (status === 400 || status === 404) return { reason: 'invalid', text: 'That was refused, so nothing changed. Refresh the page and try again.' };
+            if (status === 503) return { reason: 'unavailable', text: 'The volunteer service is busy, so nothing changed. Try again in a moment.' };
+        }
+        return { reason: 'no_answer', text: 'No answer yet. It may have gone through. Try again in a moment.', maybe: true };
+    }
+    // --- end kennel cards core ---
+
+    const KA_STALE_MS = 5 * 60 * 1000;   // coming back after this asks again
+    const KA_WAIT_MS = 30000;            // the page stops waiting for an answer after this
+    const KA_SECTIONS = ['review', 'find', 'sheets'];
+    const KA_PAVILIONS = ['A', 'B', 'C', 'D', 'E'];
+    const KA_FIND_MAX = 8;
+    const KA_GRACE_MS = 5000;            // a yes or no waits this long, so it can be taken back
+    const KA_EDGE = 24;                  // px: a drag from the screen's edge is the phone's own "back"
+
+    let kaReview = null;       // the last answer of kennels.review
+    let kaAt = 0;              // when it came
+    let kaState = 'idle';      // 'idle' | 'loading' | 'failed' | 'ready'
+    let kaFailText = '';
+    let kaEpoch = 0;           // counts wipes: a late answer from before one is dropped
+    let kaSeq = 0;
+    let kaDoneSeq = 0;
+    let kaMarked = false;      // this page load already tagged the device
+    let kaSection = 'review';
+    const kaLocal = { dogs: new Map(), flags: new Map() };
+    // One entry per card or row that is drawn: { key, el, state, from }. state: 'idle', 'form' (open),
+    // 'drag' (under a finger), 'waiting' (decided, not sent yet), 'busy' (sent) or 'done'. Under To
+    // review, `decided` entries have left the pile for the list below it.
+    let kaReviewEntries = [];
+    let kaFindEntries = [];
+    let kaSheetEntries = [];
+    let kaFrontKey = null;     // the card in front of the pile, and its place in it
+    let kaFrontAt = 0;
+    const kaSkipped = new Set();   // keys skipped in this visit; nothing about a skip is sent or kept
+
+    function kaEl(id) { return document.getElementById(id); }
+    function kaNode(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined) n.textContent = text;
+        return n;
+    }
+    function kaButton(text, kind, onClick) {
+        const b = kaNode('button', 'ka-btn' + (kind ? ' ' + kind : ''), text);
+        b.type = 'button';
+        // A busy button stays focusable and says so; it just does nothing.
+        b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') onClick(b); });
+        return b;
+    }
+    function kaRow(...buttons) {
+        const row = kaNode('div', 'ka-actions');
+        row.append(...buttons);
+        return row;
+    }
+    function kaIcon(name) {
+        const i = kaNode('i', 'fas ' + name);
+        i.setAttribute('aria-hidden', 'true');
+        return i;
+    }
+    // A kennel as a door sign. `kind`: 'now' (where the dog is shown), 'to' (where it would go).
+    function kaPlate(pk, kind) { return kaNode('span', 'ka-plate' + (kind ? ' ' + kind : '') + (pk ? '' : ' none'), kaText(pk) || 'No kennel'); }
+    // From one sign to another. `none`: what an empty target means.
+    function kaMove(from, to, none) {
+        const p = kaNode('p', 'ka-move');
+        const target = kaPlate(to, 'to');
+        if (!to) target.textContent = none;
+        p.append(kaPlate(from, 'now'), ' ', kaNode('span', 'ka-arrow', '→'), ' ', target);
+        return p;
+    }
+    // "● ● ○" beside "2 of 3 volunteers agree": the words carry the meaning.
+    function kaVotes(n, needed, text) {
+        const p = kaNode('p', 'ka-votes');
+        const dots = kaNode('span', 'ka-dots');
+        dots.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < needed; i++) dots.append(kaNode('i', i < n ? 'on' : ''));
+        p.append(dots, text || `${n} of ${needed} volunteers agree`);
+        return p;
+    }
+    function kaColorLine(hl) {
+        const p = kaNode('p', 'ka-color');
+        const dot = kaNode('span', 'ka-swatch' + (hl ? ' ' + hl : ''));
+        dot.setAttribute('aria-hidden', 'true');
+        p.append(dot, `Color: ${kaColor(hl)}`);
+        return p;
+    }
+    // What kind of card this is, in a word and a color.
+    const KA_KINDS = {
+        suggestion: ['fa-people-arrows', 'Suggested move'], crowd: ['fa-users', 'Changed by volunteers'],
+        ended: ['fa-clock-rotate-left', 'Correction ended'], report: ['fa-flag', 'Report'],
+    };
+    function kaKind(type) {
+        const p = kaNode('p', 'ka-kind');
+        p.append(kaIcon(KA_KINDS[type][0]), KA_KINDS[type][1]);
+        return p;
+    }
+    function kaName(dog) { return dog.name && dog.name !== 'Unknown' ? dog.name : dog.id; }
+    function kaColor(hl) { return hl === 'yellow' ? 'Yellow' : hl === 'orange' ? 'Orange' : 'None'; }
+    function kaMerged() {
+        return kaMerge(kaReview || { none: true, needed: 3, votes: [], crowd: [], flags: [], fixes: [], sheets: [] }, kaLocal, kaAt);
+    }
+    function kaWithin(promise) {
+        let timer;
+        const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), KA_WAIT_MS); });
+        return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+    }
+
+    // Puts `nodes` into `box` in order, moving nothing that is already in place: focus and an open
+    // form survive a redraw.
+    function kaSync(box, nodes) {
+        [...box.children].forEach((c) => { if (!nodes.includes(c)) c.remove(); });
+        nodes.forEach((n, i) => { if (box.children[i] !== n) box.insertBefore(n, box.children[i] || null); });
+    }
+    // The entries to draw: those someone is working on (or just finished) stay as they are and where
+    // they are. So does every other one as long as nothing about it changed: a redraw must not take
+    // away the focus, a message, or a button that is just being pressed. `facts` null: build it again.
+    function kaKeep(old, wanted, build) {
+        const kept = old.filter((e) => e.state !== 'idle');
+        const next = wanted.map((w) => {
+            const facts = JSON.stringify(w);
+            const same = kept.find((e) => e.key === w.key) || old.find((e) => e.key === w.key && e.facts === facts);
+            return same || Object.assign(build(w), { facts });
+        });
+        kept.forEach((e) => {
+            if (!next.includes(e)) next.splice(Math.min(old.indexOf(e), next.length), 0, e);
+        });
+        return next;
+    }
+
+    // ---- the dogs' kennels, everywhere on the page ----
+
+    function kaApplyPlaces() {
+        const dogs = kennelHost.dogs();
+        if (!dogs) return;
+        const m = kaMerged();
+        dogs.forEach((d) => {
+            if (!d.site) d.site = { pk: d.pk, pd: d.pd, ps: d.ps, hl: d.hl };
+            const place = kaPlace(d, m);
+            const same = (place.pk || '') === d.site.pk;
+            d.pk = place.pk || '';
+            d.hl = place.hl || '';
+            d.ps = place.unknown ? '' : same ? d.site.ps : place.by === 'fix' ? 'a' : 'c';
+            d.pd = same ? d.site.pd : '';
+        });
+    }
+
+    // ---- loading ----
+
+    async function kaLoad() {
+        const epoch = kaEpoch;
+        const seq = ++kaSeq;
+        if (!kaReview) { kaState = 'loading'; kaDraw(); }
+        let review;
+        try {
+            review = await kaWithin(kennelHost.call('kennels.review', {}));
+        } catch (e) {
+            if (epoch !== kaEpoch || seq !== kaSeq) return;
+            const f = kaFailure(e);
+            if (f.reason === 'signed_out') { kennelHost.signedOut(); return; }
+            if (f.reason === 'role') { kennelHost.lostRole(); return; }
+            if (kaReview) return;   // a background refresh keeps what is drawn
+            kaState = 'failed';
+            kaFailText = f.reason === 'rate_limited' ? f.text : 'The kennel list didn\'t load. Check your connection and try again.';
+            kaDraw();
+            return;
+        }
+        if (epoch !== kaEpoch || seq !== kaSeq) return;
+        kaReview = review;
+        kaAt = Date.now();
+        kaState = 'ready';
+        if (!kaMarked) { kaMarked = true; markVolunteer('admin'); }
+        kaDogsChanged();
+    }
+    // The dogs or the corrections are new: place the dogs, then draw both.
+    function kaDogsChanged() {
+        kaApplyPlaces();
+        kennelHost.placed();
+        kaDraw();
+    }
+    function kaRefresh() {
+        // What was finished is put away; anything open or on its way stays.
+        const open = (e) => e.state === 'form' || e.state === 'busy' || e.state === 'waiting';
+        kaReviewEntries = kaReviewEntries.filter(open);
+        kaFindEntries = kaFindEntries.filter(open);
+        kaSheetEntries = kaSheetEntries.filter(open);
+        kennelHost.reload();
+        return kaLoad();
+    }
+    // The Kennels tile was opened, or the tab came back.
+    function kaOpen() {
+        if (kaState === 'loading') return;
+        if (!kaReview || Date.now() - kaAt > KA_STALE_MS) kaLoad();
+        else kaDraw();
+    }
+
+    // ---- drawing ----
+
+    function kaDraw() {
+        kaApplyPlaces();   // the page may have fetched the dogs again
+        const dogs = kennelHost.dogs();
+        const failed = kaState === 'failed' || (kaState === 'ready' && !dogs && kennelHost.listState() === 'failed');
+        const ready = kaState === 'ready' && !!dogs;
+        const status = kaEl('kaStatus');
+        kaSync(status, []);
+        kaEl('kaPanels').hidden = !ready;
+        if (failed) {
+            status.append(
+                kaNode('p', 'ka-error', kaState === 'failed' ? kaFailText : 'The kennel list didn\'t load. Check your connection and try again.'),
+                kaRow(kaButton('Try again', '', () => {
+                    kaEl('volKennelsTitle').focus({ preventScroll: true });
+                    if (kennelHost.listState() === 'failed') kennelHost.reloadLoud();
+                    kaState = 'idle';
+                    kaReview = null;
+                    kaLoad();
+                })));
+        } else if (!ready) {
+            status.append(kaNode('p', 'ka-muted', 'Loading…'));
+        }
+        const cards = ready ? kaCards(dogs, kaMerged()) : [];
+        if (!ready) { kennelHost.count(null); return; }
+        kaReviewEntries = kaKeep(kaReviewEntries, cards, kaBuildCard);
+        kaDrawPile();
+        kaDrawFind();
+        kaDrawSheets();
+    }
+
+    function kaPile() { return kaReviewEntries.filter((e) => !e.decided); }
+    function kaFront() { return kaPile().find((e) => e.key === kaFrontKey) || null; }
+    // The pile: one card in front, a hint of the next behind it, and what was decided below.
+    function kaDrawPile() {
+        const pile = kaPile();
+        const at = kaFrontIndex(pile.map((e) => e.key), kaFrontKey, kaFrontAt);
+        const front = pile[at] || null;
+        const next = pile.length > 1 ? pile[(at + 1) % pile.length] : null;
+        kaFrontAt = front ? at : 0;
+        kaFrontKey = front ? front.key : null;
+        kennelHost.count(pile.length);
+        kaSync(kaEl('kaCards'), front ? [front.el] : []);
+        kaEl('kaPile').textContent = front
+            ? `${at + 1} of ${pile.length}${kaSkipped.has(front.key) ? ' · skipped earlier' : ''}` : '';
+        kaEl('kaPileHead').hidden = !front;
+        kaEl('kaSwipeHint').hidden = !front || !front.yes;
+        const under = kaEl('kaUnder');
+        under.hidden = !next;
+        under.replaceChildren(...(next ? [kaNode('span', '', `Next: ${next.dog ? kaName(next.dog) : kaText(next.key.slice(3))}`)] : []));
+        kaEl('kaSkip').hidden = pile.length < 2;
+        kaEl('kaEmpty').hidden = !!front;
+        const decided = kaReviewEntries.filter((e) => e.decided).sort((a, b) => b.decided - a.decided);
+        kaSync(kaEl('kaDone'), decided.map((e) => e.el));
+        kaEl('kaDoneBox').hidden = !decided.length;
+    }
+    // After a card leaves the pile: the next one gets the focus, so its name is read and Tab goes on
+    // to its buttons.
+    function kaFocusFront() {
+        const front = kaFront();
+        const node = front ? front.title : kaEl('kaEmpty');
+        node.tabIndex = -1;
+        node.focus({ preventScroll: true });
+        if (kaEl('kaPileHead').getBoundingClientRect().top < 0) (front ? kaEl('kaPileHead') : node).scrollIntoView({ block: 'center' });
+    }
+    function kaSkip() {
+        const front = kaFront();
+        const pile = kaPile();
+        if (!front || pile.length < 2 || front.state === 'busy' || front.state === 'drag') return;
+        kaSkipped.add(front.key);
+        const next = pile[(kaFrontAt + 1) % pile.length];
+        kaFrontKey = next.key;
+        track('kennel_review_skipped', { from: front.from });
+        kaDrawPile();
+        kennelHost.announce(`${kaEl('kaPile').textContent}. ${next.title.textContent}. ${next.question || ''}`);
+    }
+
+    function kaSelectSection(key, fromUser) {
+        kaSection = key;
+        KA_SECTIONS.forEach((k) => {
+            const on = k === key;
+            const tab = kaEl('kaTab-' + k);
+            tab.setAttribute('aria-selected', String(on));
+            tab.tabIndex = on ? 0 : -1;
+            kaEl('kaPanel-' + k).hidden = !on;
+        });
+        if (fromUser) track('kennel_section_opened', { section: key });
+    }
+
+    // ---- saving ----
+
+    // Marks an entry busy (its buttons stay focusable) or not.
+    function kaBusy(entry, on) {
+        if (on && entry.state !== 'busy') entry.was = entry.state;
+        entry.state = on ? 'busy' : entry.was;
+        entry.el.setAttribute('aria-busy', String(on));
+        entry.el.querySelectorAll('button').forEach((b) => { b.setAttribute('aria-disabled', String(on)); });
+        entry.el.querySelectorAll('input, select').forEach((c) => { c.disabled = on; });
+    }
+    // The line under an entry's buttons. It takes the focus, which also reads it out, unless `quiet`:
+    // then the person is on another card, and it is only announced.
+    function kaSay(entry, text, kind, extra, quiet) {
+        if (entry.line) entry.line.remove();
+        entry.line = kaNode('div', 'ka-line' + (kind ? ' ' + kind : ''));
+        const p = kaNode('p', '', text);
+        p.tabIndex = -1;
+        entry.line.append(p);
+        const buttons = [].concat(extra || []);
+        if (buttons.length) entry.line.append(kaRow(...buttons));
+        entry.el.append(entry.line);
+        if (quiet) kennelHost.announce(text);
+        else p.focus();
+    }
+    // The entry is finished: it stays in place, only its title and the result are left, and the
+    // result has the focus. A new key lets another card for the same thing appear beside it.
+    function kaFinish(entry, text, undo, quiet) {
+        entry.state = 'done';
+        if (entry.title.tagName === 'BUTTON') {
+            // Under Find a dog: the title was the button that opens the form, with the old kennel.
+            const old = entry.title;
+            kaTitle(entry, entry.dog);
+            old.remove();
+        }
+        entry.key = `done:${++kaDoneSeq}`;
+        entry.el.removeAttribute('aria-busy');
+        [...entry.el.children].forEach((c) => { if (c !== entry.title) c.remove(); });
+        entry.line = null;
+        entry.undo = undo;   // shown again when it fails
+        entry.el.classList.remove('waiting');
+        entry.el.classList.add('done');
+        kaSay(entry, text, 'ok', undo, quiet);
+    }
+
+    // ---- yes, no, and taking it back ----
+
+    // A yes or no on the front card, from a button or a swipe. The card leaves the pile at once, and
+    // the change is sent a few seconds later: a "no" deletes votes and reports for good, so until
+    // then nothing has happened and Undo undoes everything.
+    function kaDecide(entry, choice, via) {
+        if (entry.state !== 'idle' || entry.decided) return;
+        const spec = choice.spec();
+        spec.via = via;
+        // An earlier try at the same card that failed has had its answer.
+        kaReviewEntries = kaReviewEntries.filter((e) => e.retry !== entry.key);
+        entry.decided = ++kaDoneSeq;
+        entry.state = 'waiting';
+        entry.spec = spec;
+        entry.left = KA_GRACE_MS;
+        [...entry.el.children].forEach((c) => { if (c !== entry.title) c.remove(); });
+        entry.el.removeAttribute('style');
+        entry.el.classList.add('waiting');
+        const line = kaNode('div', 'ka-line');
+        const bar = kaNode('span', 'ka-countdown');
+        bar.setAttribute('aria-hidden', 'true');
+        line.append(kaNode('p', '', `${choice.label}. Sending in a few seconds.`), bar,
+            kaRow(kaButton('Undo', '', () => kaTakeBack(entry))));
+        entry.line = line;
+        entry.el.append(line);
+        // It waits while the focus is on it. (Not for a mouse: a row that slides under a resting
+        // pointer would wait for good.)
+        entry.el.addEventListener('focusin', () => kaHold(entry));
+        entry.el.addEventListener('focusout', () => kaRun(entry));
+        kaDrawPile();
+        kaRun(entry);
+        // A finger has no focus to move.
+        if (via === 'button') kaFocusFront();
+        const front = kaFront();
+        kennelHost.announce(`${choice.label}. Undo is below, under Just done.${front && via === 'swipe' ? ` Next: ${front.title.textContent}.` : ''}`);
+    }
+    function kaRun(entry) {
+        if (entry.state !== 'waiting') return;
+        clearTimeout(entry.timer);
+        entry.el.classList.remove('held');
+        entry.started = Date.now();
+        entry.timer = setTimeout(() => kaSendWaiting(entry), entry.left);
+    }
+    function kaHold(entry) {
+        if (entry.state !== 'waiting' || entry.el.classList.contains('held')) return;
+        clearTimeout(entry.timer);
+        entry.left = Math.max(1500, entry.left - (Date.now() - entry.started));
+        entry.el.classList.add('held');
+    }
+    function kaTakeBack(entry) {
+        if (entry.state !== 'waiting') return;
+        clearTimeout(entry.timer);
+        track('kennel_review_taken_back', { from: entry.from, via: entry.spec.via });
+        kaReviewEntries = kaReviewEntries.filter((e) => e !== entry);
+        kaFrontKey = entry.key;
+        kaDraw();
+        kaFocusFront();
+        kennelHost.announce('Taken back. Nothing was sent.');
+    }
+    function kaSendWaiting(entry) {
+        if (entry.state !== 'waiting') return Promise.resolve();
+        clearTimeout(entry.timer);
+        const { spec } = entry;
+        // Whether the reports on the old kennel can go depends on who else is still there, and another
+        // dog may have been moved since. Everything else stays as it was decided: if the correction
+        // this page knew has changed meanwhile, the Worker must see that and refuse.
+        if (spec.again) {
+            const now = spec.again();
+            if (now.prev === spec.body.prev && now.from === spec.body.from) spec.body = now;
+        }
+        entry.line.querySelector('p').textContent = 'Sending…';
+        return kaSend(entry, spec);
+    }
+    // Sends whatever is waiting now: the page is being hidden or left.
+    function kaFlush() { kaReviewEntries.filter((e) => e.state === 'waiting').forEach(kaSendWaiting); }
+    // Before signing out: sends what is waiting and gives every change on its way up to `ms` to be
+    // answered. False when one failed or is still open. Each is reported once.
+    async function kaSettled(ms) {
+        kaFlush();
+        const open = [...kaReviewEntries, ...kaFindEntries, ...kaSheetEntries].filter((e) => e.sending && !e.told);
+        if (!open.length) return true;
+        const late = new Promise((resolve) => { setTimeout(resolve, ms, [false]); });
+        const ok = !(await Promise.race([Promise.all(open.map((e) => e.sending)), late])).includes(false);
+        if (!ok) open.forEach((e) => { e.told = true; });
+        return ok;
+    }
+    // A decided change that did not go through. The person is on another card by now, so that one is
+    // left alone: the row says what happened and leads back.
+    async function kaFailedRow(entry, spec, f) {
+        const key = entry.key;
+        const { text } = f;
+        entry.state = 'busy';   // not waiting any more: nothing may send it again
+        if (f.reason === 'stale') {
+            const epoch = kaEpoch;
+            kaLocal.dogs.delete(spec.body.dog);
+            await kaLoad();
+            if (epoch !== kaEpoch) return;
+        }
+        if (f.reason === 'guidelines') kennelHost.needGuidelines();
+        kaFinish(entry, text, null, true);
+        entry.retry = key;
+        entry.el.classList.add('failed');
+        entry.line.className = 'ka-line err';
+        kaDraw();
+        if (f.reason === 'guidelines') {
+            entry.line.append(kaRow(kaButton('Go to the guidelines', '', () => {
+                kennelHost.toGuidelines(() => { kaToCard(entry); return kaFront() ? kaFront().title : kaEl('volKennelsTitle'); });
+            })));
+        } else if (kaPile().some((e) => e.key === key)) {
+            entry.line.append(kaRow(kaButton('Go to the card', '', () => kaToCard(entry))));
+        }
+    }
+    function kaToCard(row) {
+        kaReviewEntries = kaReviewEntries.filter((e) => e !== row);
+        kaFrontKey = row.retry;
+        kaDrawPile();
+        kaFocusFront();
+    }
+
+    // Lets a finger drag the front card: right for yes, left for no. Vertical moves stay the page's
+    // (touch-action in the CSS), a mouse uses the buttons, and the label on the card says exactly
+    // what letting go would do.
+    function kaSwipe(entry) {
+        const { el } = entry;
+        const stamps = {};
+        ['yes', 'no'].forEach((side) => {
+            const s = kaNode('div', `ka-stamp ${side}`);
+            s.setAttribute('aria-hidden', 'true');
+            const label = kaNode('span');
+            label.append(kaIcon(side === 'yes' ? 'fa-check' : 'fa-xmark'), ' ', kaTight(entry[side].label));
+            s.append(label);
+            stamps[side] = s;
+            el.append(s);
+        });
+        let from = null;    // { id, x, y, on } while a finger is down
+        const show = (dx) => {
+            const s = kaSwipeState(dx, el.offsetWidth);
+            // Past the point where it counts the card follows less, so its label stays on the screen.
+            const move = Math.sign(dx) * (Math.min(Math.abs(dx), s.need) + Math.max(0, Math.abs(dx) - s.need) * 0.3);
+            el.style.transform = dx ? `translateX(${move}px) rotate(${Math.max(-6, Math.min(6, move / 28))}deg)` : '';
+            ['yes', 'no'].forEach((side) => {
+                const on = dx !== 0 && side === s.side;
+                stamps[side].style.setProperty('--amount', on ? s.amount.toFixed(2) : '0');
+                stamps[side].classList.toggle('armed', on && s.armed);
+            });
+            return s;
+        };
+        const back = () => {
+            const was = from;
+            from = null;
+            if (!was || !was.on) return;
+            el.classList.remove('dragging');
+            show(0);
+            entry.state = 'idle';
+        };
+        el.addEventListener('pointerdown', (e) => {
+            if (from || !e.isPrimary || e.pointerType === 'mouse' || entry.state !== 'idle' || entry.decided) return;
+            if (e.clientX < KA_EDGE || e.clientX > window.innerWidth - KA_EDGE) return;
+            from = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+        });
+        el.addEventListener('pointermove', (e) => {
+            if (!from || e.pointerId !== from.id) return;
+            const dx = e.clientX - from.x;
+            const dy = e.clientY - from.y;
+            if (!from.on) {
+                if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+                if (Math.abs(dx) < Math.abs(dy) * 1.3) { from = null; return; }
+                from.on = true;
+                entry.state = 'drag';
+                el.classList.add('dragging');
+                try { el.setPointerCapture(e.pointerId); } catch (err) { /* the finger is already up */ }
+            }
+            show(dx);
+        });
+        el.addEventListener('pointerup', (e) => {
+            if (!from || e.pointerId !== from.id || !from.on) { from = null; return; }
+            const s = show(e.clientX - from.x);
+            if (!s.armed) { back(); return; }
+            const choice = entry[s.side];
+            from = null;
+            // A drag that ends on a button must not press it too.
+            const stop = (c) => { c.stopPropagation(); c.preventDefault(); };
+            document.addEventListener('click', stop, { capture: true, once: true });
+            setTimeout(() => document.removeEventListener('click', stop, true), 50);
+            el.classList.remove('dragging');
+            if (choice.open) {   // a form, not a decision: the card comes back and opens it
+                show(0);
+                entry.state = 'idle';
+                choice.open();
+                return;
+            }
+            const epoch = kaEpoch;
+            const quick = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.style.transform = `translateX(${s.side === 'yes' ? 120 : -120}%) rotate(${s.side === 'yes' ? 8 : -8}deg)`;
+            setTimeout(() => {
+                if (epoch !== kaEpoch) return;
+                entry.state = 'idle';
+                kaDecide(entry, choice, 'swipe');
+            }, quick ? 0 : 180);
+        });
+        el.addEventListener('pointercancel', back);
+        // The drag is ours: left to itself, the browser takes a quick flick for a scroll and then
+        // ignores the next tap, which may be the one on Undo.
+        el.addEventListener('touchmove', (e) => { if (from && from.on && e.cancelable) e.preventDefault(); }, { passive: false });
+    }
+
+    // Sends one change. spec: { name, body, action, from, apply(result), done(result) -> text, undo?(result) }.
+    // `entry.sending` is the promise while it runs: false when the change did not go through.
+    function kaSend(entry, spec) {
+        if (entry.state === 'busy') return entry.sending;
+        const mine = kaSendNow(entry, spec).finally(() => { if (entry.sending === mine) entry.sending = null; });
+        entry.told = false;
+        entry.sending = mine;
+        return mine;
+    }
+    async function kaSendNow(entry, spec) {
+        const epoch = kaEpoch;
+        kaBusy(entry, true);
+        let result;
+        let failure = null;
+        try {
+            result = await kaWithin(kennelHost.call(spec.name, spec.body, true));
+        } catch (e) {
+            failure = kaFailure(e);
+        }
+        if (spec.track) spec.track(failure);
+        else {
+            const props = { action: spec.action, from: entry.from, ok: !failure };
+            if (failure) props.reason = failure.reason;
+            if (spec.via) props.via = spec.via;
+            track('kennel_review_action', props);
+        }
+        if (epoch !== kaEpoch) return true;
+        if (failure) {
+            await kaFailed(entry, spec, failure);
+            return epoch !== kaEpoch;   // wiped meanwhile: nothing is left to report on
+        }
+        spec.apply(result);
+        // Sent from the kennel form in the front card: it leaves the pile now, and the next one is up.
+        const leaves = kaReviewEntries.includes(entry) && !entry.decided;
+        if (leaves) entry.decided = ++kaDoneSeq;
+        // A row someone is on keeps the focus; otherwise the result is only announced.
+        const quiet = leaves || (!!entry.decided && !entry.el.contains(document.activeElement));
+        kaFinish(entry, spec.done(result), spec.undo ? spec.undo(result) : null, quiet);
+        kaDogsChanged();
+        if (leaves) kaFocusFront();
+        return true;
+    }
+
+    async function kaFailed(entry, spec, f) {
+        if (f.reason === 'signed_out') { kennelHost.signedOut(); return; }
+        if (f.reason === 'role') { kennelHost.lostRole(); return; }
+        kaBusy(entry, false);
+        if (entry.state === 'waiting') { await kaFailedRow(entry, spec, f); return; }
+        const undo = entry.state === 'done' && entry.undo ? [entry.undo] : [];   // an Undo that failed can be tried again
+        if (f.reason === 'guidelines') {
+            kennelHost.needGuidelines();
+            kaSay(entry, f.text, 'err', [kaButton('Go to the guidelines', '', () => {
+                kennelHost.toGuidelines(() => (entry.el.isConnected ? entry.el.querySelector('button') : null) || kaEl('volKennelsTitle'));
+            }), ...undo]);
+            return;
+        }
+        if (f.reason !== 'stale') { kaSay(entry, f.text, 'err', undo); return; }
+        // Someone was faster: what this page thought it knew is dropped, the latest is fetched, and
+        // the card is drawn again from that.
+        const epoch = kaEpoch;
+        kaBusy(entry, true);
+        const text = spec.stale || f.text;
+        kaLocal.dogs.delete(spec.body.dog);
+        await kaLoad();
+        if (epoch !== kaEpoch) return;
+        const key = entry.key;
+        entry.state = 'idle';
+        entry.facts = null;   // drawn again from the latest
+        kaDraw();
+        const again = [...kaReviewEntries, ...kaFindEntries, ...kaSheetEntries].find((e) => e.key === key && e.from === entry.from);
+        if (again) kaSay(again, text, 'err');
+        else {
+            kaEl('kaNote').textContent = text;
+            kaEl('kaNote').focus();
+        }
+    }
+
+    // What was just done, kept until the Worker's lists have caught up.
+    function kaRemember(dog, change) {
+        kaLocal.dogs.set(dog, Object.assign({ fix: null, gone: false, ts: null, at: Date.now() }, change));
+    }
+    // The dog's votes are cleared; a correction made here a moment ago still holds.
+    function kaVotesGone(dog) {
+        const old = kaLocal.dogs.get(dog);
+        const holds = old && kaAt - old.at < KA_LOCAL_MS;   // as in kaMerge
+        kaRemember(dog, holds ? { fix: old.fix, gone: old.gone, ts: old.ts } : {});
+    }
+    function kaCleared(pk) { if (pk) kaLocal.flags.set(pk, { at: Date.now() }); }
+    function kaWhen(published, text) {
+        return published ? `${text} The dashboard shows it in about 5 minutes.` : 'Saved. The dashboard will show it at its next update.';
+    }
+
+    function kaSet(entry, dog, pk, hl, action) { return kaSend(entry, kaSetSpec(entry, dog, pk, hl, action)); }
+    function kaSetSpec(entry, dog, pk, hl, action) {
+        const make = () => kaSetBody(kennelHost.dogs(), kaMerged(), dog, pk, hl);
+        const spec = {
+            name: 'kennels.set', body: make(), action, again: make,
+            apply: (r) => {
+                const { body } = spec;
+                kaRemember(dog.id, { fix: { dog: dog.id, pk: body.pk, hl: body.hl, ts: r.ts, from: body.from, state: 'active' }, ts: r.ts });
+                if (body.clear) kaCleared(body.from);
+            },
+            done: (r) => kaWhen(r.published, pk ? `${kaName(dog)} is set to ${kaText(pk)}.` : `${kaName(dog)}'s badge is hidden.`),
+            undo: (r) => kaButton('Undo', '', () => kaUndo(entry, dog, r.ts)),
+        };
+        return spec;
+    }
+    function kaUndo(entry, dog, ts) { return kaSend(entry, kaUndoSpec(dog, ts)); }
+    function kaUndoSpec(dog, ts, text) {
+        const known = kaMerged().fixes.get(dog.id);
+        const from = ts !== undefined ? ts : known ? known.ts : null;
+        return {
+            name: 'kennels.undo', body: { dog: dog.id, ts: from }, action: text ? 'keep' : 'undo',
+            apply: () => kaRemember(dog.id, { gone: true, ts: from }),
+            done: () => text || 'Correction removed. The sheet counts again. Earlier reports are not brought back.',
+        };
+    }
+    function kaDismissSpec(dog, pk, text) {
+        return {
+            name: 'kennels.dismiss', body: { dog: dog ? dog.id : null, pk }, action: 'keep',
+            apply: () => {
+                if (dog) kaVotesGone(dog.id);
+                kaCleared(pk);
+            },
+            done: () => text,
+        };
+    }
+
+    // ---- the kennel form, in a card and under Find a dog ----
+
+    let kaFieldSeq = 0;
+    let kaFindTimer = 0;
+    // onDone(pk, hl) when the kennel is valid. Returns { el, input }.
+    function kaForm(pk, hl, label, onDone, onCancel) {
+        const n = ++kaFieldSeq;
+        const form = kaNode('form', 'ka-form');
+        form.noValidate = true;
+        const kennel = kaNode('div', 'ka-field');
+        const kl = kaNode('label', '', 'Kennel');
+        const input = kaNode('input');
+        input.type = 'text';
+        input.id = `kaKennel-${n}`;
+        input.autocomplete = 'off';
+        input.maxLength = 8;
+        input.value = kaText(pk);
+        input.placeholder = 'C 70';
+        kl.htmlFor = input.id;
+        const error = kaNode('p', 'ka-error');
+        error.id = `kaKennelError-${n}`;
+        error.hidden = true;
+        kennel.append(kl, input);
+        const color = kaNode('div', 'ka-field');
+        const cl = kaNode('label', '', 'Color');
+        const select = kaNode('select');
+        select.id = `kaColor-${n}`;
+        cl.htmlFor = select.id;
+        [['', 'None'], ['yellow', 'Yellow'], ['orange', 'Orange']].forEach(([v, t]) => {
+            const o = kaNode('option', '', t);
+            o.value = v;
+            select.append(o);
+        });
+        select.value = hl || '';
+        color.append(cl, select);
+        const go = kaNode('button', 'ka-btn primary', label);
+        go.type = 'submit';
+        const fields = kaNode('div', 'ka-fields');
+        fields.append(kennel, color);
+        const row = kaRow(go);
+        if (onCancel) row.append(kaButton('Cancel', '', onCancel));
+        form.append(fields, error, row);
+        input.addEventListener('input', () => {
+            error.hidden = true;
+            input.removeAttribute('aria-invalid');
+            input.removeAttribute('aria-describedby');
+        });
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (go.getAttribute('aria-disabled') === 'true') return;
+            const got = kaParseKennel(input.value);
+            if (got.error) {
+                error.textContent = got.error;
+                error.hidden = false;
+                input.setAttribute('aria-invalid', 'true');
+                input.setAttribute('aria-describedby', error.id);
+                kennelHost.announce(got.error);
+                input.focus();
+                return;
+            }
+            input.value = kaText(got.pk);
+            onDone(got.pk, select.value || null);
+        });
+        return { el: form, input };
+    }
+
+    // ---- To review ----
+
+    function kaEntry(card, from) {
+        const el = kaNode('li', 'ka-card');
+        return { key: card.key, el, state: 'idle', was: 'idle', from, dog: card.dog || null, line: null, title: null };
+    }
+    function kaTitle(entry, dog) {
+        entry.title = kaNode('h3', '', kaName(dog));
+        if (kaName(dog) !== dog.id) entry.title.append(' ', kaNode('span', 'ka-id', dog.id));
+        entry.el.append(entry.title);
+    }
+    // Swaps the buttons for the kennel form, and back.
+    function kaOpenForm(entry, dog, buttons, opener) {
+        const place = kaPlace(dog, kaMerged());
+        const form = kaForm(place.pk, place.hl, 'Set kennel', (pk, hl) => kaSet(entry, dog, pk, hl, 'set'), () => {
+            entry.state = 'idle';
+            form.el.replaceWith(buttons);
+            opener.focus();
+        });
+        entry.state = 'form';
+        buttons.replaceWith(form.el);
+        form.input.focus();
+        form.input.select();
+    }
+    // The question and its two answers: no on the left, yes on the right, as the swipes go.
+    // yes / no: { label, spec() } for a change, or { label, open() } for a form.
+    function kaAnswers(entry, question, yes, no, ...others) {
+        entry.question = question;
+        entry.yes = yes;
+        entry.no = no;
+        entry.el.append(kaNode('p', 'ka-question', question));
+        const button = (side) => {
+            const c = entry[side];
+            const b = kaButton('', side, () => (c.open ? c.open() : kaDecide(entry, c, 'button')));
+            b.append(kaIcon(side === 'yes' ? 'fa-check' : 'fa-xmark'), ' ', kaTight(c.label));
+            return b;
+        };
+        const row = kaRow(button('no'), button('yes'), ...others.filter(Boolean));
+        entry.el.append(row);
+        kaSwipe(entry);
+        return row;
+    }
+    // A single choice: a button that decides, with no swipe.
+    function kaChoice(entry, label, kind, spec) { return kaButton(kaTight(label), kind, () => kaDecide(entry, { label, spec }, 'button')); }
+
+    function kaBuildCard(card) {
+        const entry = kaEntry(card, card.type);
+        const el = entry.el;
+        el.classList.add('kind-' + card.type);
+        el.append(kaKind(card.type));
+        if (card.type === 'report') { kaBuildReport(entry, card); return entry; }
+
+        const { dog, place } = card;
+        const here = kaText(place.pk);
+        const name = kaName(dog);
+        kaTitle(entry, dog);
+        const also = () => {
+            if (!card.flags) return;
+            const p = kaNode('p', 'ka-also');
+            p.append(kaIcon('fa-flag'), `${here} was also reported wrong by ${card.flags}.`);
+            el.append(p);
+        };
+        const other = kaButton('Set another kennel', 'plain', (b) => kaOpenForm(entry, dog, b.parentNode, b));
+        const keepLabel = here ? `Keep ${here}` : 'Leave it empty';
+        if (card.type === 'suggestion') {
+            const needed = kaMerged().needed;
+            const [top, ...rest] = card.options;
+            const approve = (o) => () => kaSetSpec(entry, dog, o.pk, place.hl, 'approve');
+            el.append(kaMove(place.pk, top.pk), kaVotes(Math.min(top.n, needed), needed), kaColorLine(place.hl));
+            also();
+            // Other kennels with fewer votes: a line each, with its own button.
+            const alts = rest.map((o) => {
+                const alt = kaNode('div', 'ka-alt');
+                const votes = kaVotes(Math.min(o.n, needed), needed, `${Math.min(o.n, needed)} of ${needed}`);
+                votes.append(kaNode('span', 'visually-hidden', ' volunteers agree'));
+                alt.append(kaNode('span', '', 'Or'), kaPlate(o.pk, 'now'), votes,
+                    kaChoice(entry, `Approve ${kaText(o.pk)}`, '', approve(o)));
+                return alt;
+            });
+            kaAnswers(entry, here ? `Move ${name} from ${here} to ${kaText(top.pk)}?` : `Set ${name} to ${kaText(top.pk)}?`,
+                { label: `Approve ${kaText(top.pk)}`, spec: approve(top) },
+                // The volunteers' change would run out on its own, so keeping it is a correction.
+                { label: keepLabel, spec: () => (place.by === 'crowd' ? kaSetSpec(entry, dog, place.pk, place.hl, 'keep')
+                    : kaDismissSpec(dog, place.pk, here ? `Kept ${here}. The reports are cleared.` : 'Left empty. The reports are cleared.')) },
+                other);
+            el.append(...alts);
+        } else if (card.type === 'crowd') {
+            const move = kaNode('p', 'ka-move');
+            move.append(kaPlate(place.pk, 'to'));
+            el.append(move, kaVotes(kaMerged().needed, kaMerged().needed, `Set by ${kaMerged().needed} volunteers`), kaColorLine(place.hl));
+            also();
+            kaAnswers(entry, `Volunteers moved ${name} to ${here}. Is that right?`,
+                { label: `Approve ${here}`, spec: () => kaSetSpec(entry, dog, place.pk, place.hl, 'approve') },
+                { label: 'Use the sheet again', spec: () => kaUndoSpec(dog) }, other);
+        } else {
+            const was = place.fix;
+            const before = kaText(was.pk);
+            // The same picture as a suggestion: where the dog is shown, and where yes would put it.
+            el.append(kaMove(place.pk, was.pk, 'No badge'), kaNode('p', '', here ? `The sheet says ${here}.` : `${name} has no badge now.`));
+            also();
+            kaAnswers(entry, was.pk ? `The correction to ${before} has ended. Set it again?` : 'The badge was hidden before. Hide it again?',
+                was.pk ? { label: `Set ${before} again`, spec: () => kaSetSpec(entry, dog, was.pk, was.hl, 'set') }
+                    : { label: 'Hide it again', spec: () => kaSetSpec(entry, dog, null, null, 'hide') },
+                { label: keepLabel, spec: () => kaUndoSpec(dog, undefined, here ? `Kept ${here}.` : 'Left empty.') });
+        }
+        return entry;
+    }
+    function kaBuildReport(entry, card) {
+        const here = kaText(card.pk);
+        entry.title = kaNode('h3', 'ka-reported');
+        entry.title.append(kaPlate(card.pk, 'now'), ` reported wrong by ${card.flags}`);
+        entry.el.append(entry.title);
+        const right = () => kaDismissSpec(null, card.pk, `Kept ${here}. The reports are cleared.`);
+        if (!card.dogs.length) {
+            entry.question = 'No dog is listed there now.';
+            entry.el.append(kaNode('p', '', entry.question),
+                kaRow(kaChoice(entry, 'Clear the report', 'primary', () => kaDismissSpec(null, card.pk, 'The reports are cleared.'))));
+            return;
+        }
+        entry.el.append(kaNode('p', '', card.dogs.map((d) => (kaName(d) === d.id ? d.id : `${d.name} (${d.id})`)).join(', ')));
+        if (card.dogs.length === 1) {
+            const open = () => { const b = row.querySelector('.yes'); kaOpenForm(entry, card.dogs[0], row, b); };
+            const row = kaAnswers(entry, `Is ${here} wrong for ${kaName(card.dogs[0])}?`, { label: 'Fix kennel', open }, { label: 'Kennel is right', spec: right });
+            return;
+        }
+        // Several dogs: which one is wrong is not a yes or no.
+        entry.question = 'Is one of them in the wrong kennel?';
+        entry.el.append(kaNode('p', 'ka-question', entry.question), kaRow(
+            ...card.dogs.map((dog) => kaButton(`Fix ${kaName(dog)}'s kennel`, '', (b) => kaOpenForm(entry, dog, b.parentNode, b))),
+            kaChoice(entry, 'Kennel is right', '', right)));
+    }
+
+    // ---- Find a dog ----
+
+    function kaDrawFind() {
+        const dogs = kennelHost.dogs() || [];
+        const m = kaMerged();
+        const query = kaEl('kaSearch').value;
+        const tokens = searchTokens(query);
+        let hits;
+        let note = '';
+        if (tokens.length) {
+            // A kennel is found as "C 70", "c-70" and "c70".
+            hits = dogs.filter((d) => searchMatches(tokens, searchHaystack([d.name, d.id, d.breed, d.pk, kaText(d.pk), d.pk.replace('-', '')])))
+                .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+            if (!hits.length) note = 'No dog in the shelter matches that.';
+            else if (hits.length > KA_FIND_MAX) note = `${hits.length - KA_FIND_MAX} more. Keep typing.`;
+            hits = hits.slice(0, KA_FIND_MAX);
+        } else {
+            hits = dogs.filter((d) => kaPlace(d, m).by === 'fix')
+                .sort((a, b) => m.fixes.get(b.id).ts - m.fixes.get(a.id).ts);
+            note = hits.length ? '' : 'No corrections in effect.';
+        }
+        kaEl('kaFindTitle').textContent = tokens.length ? 'Dogs found' : 'Corrections in effect';
+        kaEl('kaFindNote').textContent = note;
+        // A dog just finished here stays as its result, without a second row for it.
+        const finished = kaFindEntries.filter((e) => e.state === 'done').map((e) => e.dog.id);
+        hits = hits.filter((d) => !finished.includes(d.id));
+        kaFindEntries = kaKeep(kaFindEntries, hits.map((dog) => ({ key: `find:${dog.id}`, dog, place: kaPlace(dog, m) })), (w) => kaBuildFound(w, m));
+        kaSync(kaEl('kaFound'), kaFindEntries.map((e) => e.el));
+    }
+    function kaBuildFound(w, m) {
+        const dog = w.dog;
+        const entry = kaEntry(w, 'find');
+        const place = kaPlace(dog, m);
+        const toggle = kaNode('button', 'ka-found');
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', 'false');
+        const name = kaNode('strong', '', dog.name || dog.id);
+        const where = kaNode('span', 'ka-kennel');
+        const hidden = !place.pk && place.by === 'fix';
+        const none = hidden ? 'Badge hidden' : place.unknown ? 'Known after the next update' : '';
+        where.append(none ? kaNode('span', 'ka-plate none', none) : kaPlate(place.pk, place.hl || 'now'));
+        if (place.pk && place.by !== 'site') where.append(' ', kaNode('span', 'ka-note', place.by === 'fix' ? '(corrected)' : '(set by volunteers)'));
+        toggle.append(name, ' ', where, ' ',
+            kaNode('span', 'ka-id', [dog.id, dog.breed].filter(Boolean).join(' · ')));
+        entry.title = toggle;
+        entry.el.append(toggle);
+        const close = () => {
+            entry.state = 'idle';
+            entry.line = null;
+            [...entry.el.children].forEach((c) => { if (c !== toggle) c.remove(); });
+            toggle.setAttribute('aria-expanded', 'false');
+        };
+        toggle.addEventListener('click', () => {
+            if (entry.state === 'busy' || entry.state === 'done') return;
+            if (entry.state === 'form') { close(); return; }
+            // One dog open at a time.
+            const other = kaFindEntries.find((e) => e.state === 'form' && e !== entry);
+            if (other) other.title.click();
+            const now = kaPlace(dog, kaMerged());
+            const form = kaForm(now.pk, now.hl, 'Set kennel', (pk, hl) => kaSet(entry, dog, pk, hl, 'set'));
+            const more = [];
+            if (now.pk) more.push(kaButton('Hide badge', '', () => kaSet(entry, dog, null, null, 'hide')));
+            if (now.by === 'fix') more.push(kaButton('Use the sheet again', '', () => kaUndo(entry, dog)));
+            entry.el.append(form.el);
+            if (more.length) entry.el.append(kaRow(...more));
+            entry.state = 'form';
+            toggle.setAttribute('aria-expanded', 'true');
+            form.input.focus();
+        });
+        return entry;
+    }
+
+    // ---- Sheets ----
+
+    function kaAgo(ms) {
+        const mins = Math.floor((Date.now() - ms) / 60000);
+        if (!(mins >= 1)) return 'just now';
+        if (mins < 60) return `${mins} min ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `${hrs} hour${hrs === 1 ? '' : 's'} ago`;
+        const days = Math.floor(hrs / 24);
+        return days === 1 ? 'yesterday' : `${days} days ago`;
+    }
+    // Two lines: when it was uploaded, then the rest.
+    function kaSheetLines(s, before) {
+        const when = !s ? 'No sheet yet' : s.captured ? `Uploaded ${kaAgo(s.captured)}` : 'Upload time not known';
+        const box = kaNode('div', 'ka-sheet-lines');
+        const old = !before && s && s.captured && Date.now() - s.captured >= (PK_STALE_DAYS + 1) * 86400000;
+        box.append(kaNode('p', 'ka-when' + (old ? ' old' : ''), (before === 'now' ? 'Now: ' : '') + when));
+        if (s) box.append(kaNode('p', 'ka-muted', kaSheetFacts(s)));
+        return box;
+    }
+    function kaSheetFacts(s) {
+        const parts = [];
+        if (s.sheetDate) parts.push(`dated ${formatSiteDate(s.sheetDate)}`);
+        parts.push(s.carried > 0 ? `${Math.max(0, s.rows - s.carried)} new, ${s.carried} carried over` : `${s.rows} row${s.rows === 1 ? '' : 's'}`);
+        if (s.asked) parts.push('pavilion chosen by the uploader');
+        if (s.city === true) parts.push('from the shelter\'s network');
+        else if (s.city === false) parts.push('from another network');
+        if (s.flagsAtReplace > 0) parts.push(`had ${s.flagsAtReplace} report${s.flagsAtReplace === 1 ? '' : 's'} when replaced`);
+        if (s.by === 'restore') parts.push('replaced by a restore');
+        const text = parts.join(' · ');
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+    function kaDrawSheets() {
+        const live = new Map((kaReview ? kaReview.sheets : []).map((s) => [s.pav, s]));
+        kaSheetEntries = kaKeep(kaSheetEntries, KA_PAVILIONS.map((pav) => ({
+            key: `sheet:${pav}`, pav, sheet: live.get(pav), ago: live.has(pav) ? kaAgo(live.get(pav).captured) : '',
+        })), kaBuildSheet);
+        kaSync(kaEl('kaSheetList'), kaSheetEntries.map((e) => e.el));
+    }
+    function kaBuildSheet(w) {
+        const entry = kaEntry(w, 'sheets');
+        entry.title = kaNode('h3', 'ka-pavilion');
+        entry.title.append('Pavilion ', kaNode('span', 'ka-plate now', w.pav));
+        entry.el.append(entry.title, kaSheetLines(w.sheet));
+        if (w.sheet && w.sheet.restorable) {
+            entry.el.append(kaRow(kaButton('Show earlier sheets', '', () => kaHistory(entry, w.pav))));
+        }
+        return entry;
+    }
+    async function kaHistory(entry, pav) {
+        const epoch = kaEpoch;
+        kaBusy(entry, true);
+        let got;
+        try {
+            got = await kaWithin(kennelHost.call('sheets.history', { pavilion: pav }));
+        } catch (e) {
+            if (epoch !== kaEpoch) return;
+            const f = kaFailure(e);
+            if (f.reason === 'signed_out') { kennelHost.signedOut(); return; }
+            if (f.reason === 'role') { kennelHost.lostRole(); return; }
+            kaBusy(entry, false);
+            kaSay(entry, f.reason === 'rate_limited' ? f.text : 'The earlier sheets didn\'t load. Check your connection and try again.', 'err');
+            return;
+        }
+        if (epoch !== kaEpoch) return;
+        kaBusy(entry, false);
+        entry.state = 'form';   // open: a refresh leaves it alone
+        [...entry.el.children].forEach((c) => { if (c !== entry.title) c.remove(); });
+        entry.line = null;
+        entry.el.append(kaSheetLines(got.live, 'now'));
+        const list = kaNode('ul', 'ka-history');
+        const earlier = got.history.filter((h) => h.captured);
+        earlier.forEach((h) => {
+            const li = kaNode('li');
+            const restore = kaButton('Restore', '', () => {
+                const ask = kaNode('div', 'ka-ask');
+                const text = kaNode('p', '', `Put back the earlier Pavilion ${pav} sheet? The current one is kept in the history.`);
+                const yes = kaButton('Restore', 'primary', () => kaRestore(entry, pav, got.live ? got.live.captured : null, h.captured));
+                ask.append(text, kaRow(yes, kaButton('Cancel', '', () => { ask.replaceWith(row); restore.focus(); })));
+                row.replaceWith(ask);
+                kennelHost.announce(text.textContent);
+                yes.focus();
+            });
+            const row = kaRow(restore);
+            li.append(kaSheetLines(h, 'earlier'), row);
+            list.append(li);
+        });
+        const close = kaButton('Close', '', () => {
+            entry.state = 'idle';
+            entry.facts = null;
+            kaDrawSheets();
+            const fresh = kaSheetEntries.find((e) => e.key === `sheet:${pav}`);
+            const b = fresh && fresh.el.querySelector('button');
+            if (b) b.focus();
+        });
+        entry.el.append(earlier.length ? list : kaNode('p', '', 'No earlier sheets are kept.'), kaRow(close));
+        close.classList.add('plain');
+        (entry.el.querySelector('button') || close).focus();
+    }
+    function kaRestore(entry, pav, expect, target) {
+        kaSend(entry, {
+            name: 'sheets.restore', body: { pavilion: pav, expect, target },
+            stale: 'A newer sheet arrived since you opened this. Here is the latest.',
+            track: (failure) => { if (!failure) track('admin_sheet_restored', { pavilion: pav }); },
+            apply: () => { setTimeout(() => { if (kaReview) kaLoad(); }, 3000); },
+            done: (r) => kaWhen(r.published, `The earlier Pavilion ${pav} sheet is back.`),
+        });
+    }
+
+    // ---- Admins (the owner only) ----
+
+    let kaAdmins = null;       // { max, admins } or null until loaded
+    let kaAdminSeq = 0;
+    let kaAdminBusy = false;
+
+    function kaAdminSay(text, kind) {
+        const line = kaEl('kaAdminStatus');
+        line.textContent = text;
+        line.className = 'ka-line' + (kind ? ' ' + kind : '');
+        if (text) kennelHost.announce(text);
+    }
+    function kaAdminFailed(e, what) {
+        const f = kaFailure(e);
+        if (f.reason === 'signed_out') { kennelHost.signedOut(); return f; }
+        if (f.reason === 'role') { kennelHost.lostRole(); return f; }
+        if (f.reason === 'guidelines') {
+            kennelHost.needGuidelines();
+            kaAdminSay('To change administrators, read and accept the volunteer guidelines first.', 'err');
+            kaEl('kaAdminStatus').append(kaRow(kaButton('Go to the guidelines', '', () => kennelHost.toGuidelines(() => kaEl('volAdminsTitle')))));
+        } else if (f.reason === 'invalid') kaAdminSay('Enter a full email address. Your own can\'t be added: you are the owner.', 'err');
+        else kaAdminSay(what && f.reason !== 'rate_limited' ? what : f.text, 'err');
+        return f;
+    }
+    async function kaLoadAdmins() {
+        const epoch = kaEpoch;
+        const seq = ++kaAdminSeq;
+        if (!kaAdmins) kaDrawAdmins('Loading…');
+        let got;
+        try {
+            got = await kaWithin(kennelHost.call('admins.list', {}));
+        } catch (e) {
+            if (epoch !== kaEpoch || seq !== kaAdminSeq) return;
+            if (!kaAdmins) kaDrawAdmins('');
+            kaAdminFailed(e, 'The list didn\'t load. Check your connection and try again.');
+            if (!kaAdmins && kaEl('kaAdminStatus').textContent && !kaEl('kaAdminStatus').querySelector('button')) {
+                kaEl('kaAdminStatus').append(kaRow(kaButton('Try again', '', () => { kaAdminSay('', ''); kaLoadAdmins(); })));
+            }
+            return;
+        }
+        if (epoch !== kaEpoch || seq !== kaAdminSeq) return;
+        kaAdmins = got;
+        kaDrawAdmins('');
+    }
+    function kaDrawAdmins(note) {
+        const rows = kaAdmins ? kaAdmins.admins : [];
+        kaEl('kaAdminNote').textContent = note || (kaAdmins && !rows.length ? 'No administrators yet.' : '');
+        kaEl('kaAdminList').replaceChildren(...rows.map((a) => {
+            const li = kaNode('li', 'ka-card ka-person');
+            const face = kaNode('span', 'ka-face', a.email.charAt(0).toUpperCase());
+            face.setAttribute('aria-hidden', 'true');
+            const who = kaNode('div', 'ka-who');
+            const since = [`Added ${formatSiteDate(a.added)}`, a.seen ? `last signed in ${formatSiteDate(a.seen)}` : 'Hasn\'t signed in yet'];
+            const remove = kaButton('Remove', '', () => {
+                const ask = kaNode('div', 'ka-ask');
+                const text = kaNode('p', '', 'Remove this administrator? They can still sign in as a volunteer.');
+                const yes = kaButton('Remove', 'primary', () => kaSetAdmin(a.email, false, li));
+                ask.append(text, kaRow(yes, kaButton('Cancel', '', () => { ask.replaceWith(row); remove.focus(); })));
+                row.replaceWith(ask);
+                kennelHost.announce(text.textContent);
+                yes.focus();
+            });
+            const row = kaRow(remove);
+            const email = kaNode('p', 'ka-email');
+            const cut = a.email.lastIndexOf('@');   // a long address breaks before the @
+            email.append(a.email.slice(0, cut), kaNode('wbr'), a.email.slice(cut));
+            who.append(email, kaNode('p', 'ka-muted' + (a.seen ? '' : ' ka-waiting'), since.join(' · ')));
+            li.append(face, who, row);
+            return li;
+        }));
+    }
+    async function kaSetAdmin(email, admin, box) {
+        if (kaAdminBusy) return;
+        const epoch = kaEpoch;
+        const buttons = () => box.querySelectorAll('button');
+        kaAdminBusy = true;
+        buttons().forEach((b) => { b.setAttribute('aria-disabled', 'true'); });
+        kaAdminSay('Saving…', '');
+        let error = null;
+        try {
+            await kaWithin(kennelHost.call('admins.set', { email, admin }));
+        } catch (e) {
+            error = e;
+        }
+        kaAdminBusy = false;
+        const props = { change: admin ? 'add' : 'remove', ok: !error };
+        if (error) props.reason = kaFailure(error).reason;
+        track('admin_list_changed', props);
+        if (epoch !== kaEpoch) return;
+        buttons().forEach((b) => { b.setAttribute('aria-disabled', 'false'); });
+        if (error) { kaAdminFailed(error); return; }
+        if (admin) kaEl('kaAdminEmail').value = '';
+        kaAdminSay(admin ? 'Added. They also need to be on the sign-in list.' : 'Removed. This counts from their next request.', 'ok');
+        kaEl(admin ? 'kaAdminEmail' : 'volAdminsTitle').focus();
+        kaLoadAdmins();
+    }
+
+    // ---- wiring and clearing ----
+
+    // Arrow keys move the focus only; Enter, Space or a tap selects (a button's own click).
+    function kaTabKeys(event) {
+        const tabs = [...event.currentTarget.querySelectorAll('[role="tab"]')].filter((t) => !t.hidden);
+        const i = tabs.indexOf(event.target.closest('[role="tab"]'));
+        if (i < 0) return;
+        const next = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        tabs[next % tabs.length].focus();
+    }
+    function kaStart() {
+        kaEl('kaTabs').addEventListener('keydown', kaTabKeys);
+        KA_SECTIONS.forEach((k) => {
+            kaEl('kaTab-' + k).addEventListener('click', () => { if (kaSection !== k) kaSelectSection(k, true); });
+        });
+        kaEl('kaSkip').addEventListener('click', kaSkip);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') kaFlush(); });
+        kaEl('kaRefresh').addEventListener('click', function () {
+            if (this.getAttribute('aria-disabled') === 'true') return;
+            this.setAttribute('aria-disabled', 'true');
+            kaEl('kaNote').textContent = '';
+            kennelHost.announce('Loading…');
+            const epoch = kaEpoch;
+            kaRefresh().then(() => {
+                this.setAttribute('aria-disabled', 'false');
+                if (epoch === kaEpoch && kaState === 'ready') kennelHost.announce('Up to date.');
+            });
+        });
+        kaEl('kaSearch').addEventListener('input', () => {
+            // A new search closes what was open under the old one, but never a save on its way.
+            kaFindEntries = kaFindEntries.filter((e) => e.state === 'busy');
+            kaDrawFind();
+            clearTimeout(kaFindTimer);
+            kaFindTimer = setTimeout(() => {
+                if (kaEl('kaSearch').value) kennelHost.announce(kaEl('kaFindNote').textContent || `${kaFindEntries.length} found.`);
+            }, 800);
+        });
+        kaEl('kaAdminForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = kaEl('kaAdminEmail').value.trim();
+            if (!/^[^\s@]+@[^\s@]+$/.test(email)) {
+                kaAdminSay('Enter a full email address.', 'err');
+                kaEl('kaAdminEmail').focus();
+            } else if (kaAdmins && kaAdmins.admins.length >= kaAdmins.max && !kaAdmins.admins.some((a) => a.email === email.toLowerCase())) {
+                kaAdminSay(`There are already ${kaAdmins.max} administrators. Remove one first.`, 'err');
+            } else kaSetAdmin(email, true, kaEl('kaAdminForm'));
+        });
+    }
+    // Wipes everything an administrator or the owner saw, and drops answers still on their way.
+    function kaForget() {
+        kaEpoch++;
+        kaSeq++;
+        kaAdminSeq++;
+        kaReview = null;
+        kaAt = 0;
+        kaState = 'idle';
+        kaFailText = '';
+        clearTimeout(kaFindTimer);
+        kaReviewEntries.forEach((e) => clearTimeout(e.timer));
+        kaFrontKey = null;
+        kaFrontAt = 0;
+        kaSkipped.clear();
+        kaLocal.dogs.clear();
+        kaLocal.flags.clear();
+        kaReviewEntries = [];
+        kaFindEntries = [];
+        kaSheetEntries = [];
+        kaAdmins = null;
+        kaAdminBusy = false;
+        ['kaStatus', 'kaCards', 'kaUnder', 'kaDone', 'kaFound', 'kaSheetList', 'kaAdminList', 'kaAdminStatus'].forEach((id) => { kaEl(id).replaceChildren(); });
+        ['kaNote', 'kaPile', 'kaFindNote', 'kaAdminNote'].forEach((id) => { kaEl(id).textContent = ''; });
+        ['kaSearch', 'kaAdminEmail'].forEach((id) => { kaEl(id).value = ''; });
+        kaEl('kaRefresh').setAttribute('aria-disabled', 'false');
+        kaEl('kaPanels').hidden = true;
+        kaSelectSection('review', false);
+        kennelHost.count(null);
+    }
+
+        // The Worker refused (403): wipe the administrator's parts, ask who this is now, and draw
+        // the tiles again. It is not a sign-out.
+        async function lostRole() {
+            const before = role;
+            kaForget();
+            const epoch = kaEpoch;
+            role = 'volunteer';
+            if (!mayOpen(tile)) showTile('meds');
+            else drawTiles();
+            if (lists) {
+                lists.dogs.forEach((d) => { if (d.site) Object.assign(d, d.site); });
+                drawAdoptMarks(lists.overlay, lists.dogs);
+            }
+            let who = null;
+            try {
+                who = await Volunteer.me();
+            } catch (e) {
+                if (epoch !== kaEpoch) return;
+                if (e && e.code === 'signed_out') { renderSignedOut(true); return; }
+            }
+            if (epoch !== kaEpoch) return;
+            const now = who ? who.role : 'volunteer';
+            if (now === 'admin' || now === 'owner') { role = now; drawTiles(); }
+            const text = now === before ? 'That was refused. Reload the page and try again.'
+                : now === 'admin' ? 'You can no longer change the administrators. You can still use the rest of this page.'
+                    : 'You\'re no longer an administrator, so kennel changes are off. You can still use the rest of this page.';
+            setNotice(text);
+            $('volNotice').focus();
+        }
+        // --- end kennels and admins on this page ---
 
         // --- med slips on this page ---
         // Scan a slip and the number on it finds the dog (docs/plans/med-slips.md, the
@@ -4323,7 +6142,6 @@ html {
 
         let medsDone = null;     // the reading just put on file, kept until the next scan: "Wrong dog?" needs it
         let medsLeaving = null;  // what to do on "Leave", while the page asks
-        let medsJumped = false;  // the card sent the volunteer to the guidelines
         let medsEpoch = 0;       // counts sign-outs: a late answer from before one is dropped
         let slipChanges = 0;     // counts readings this page put on file or took off
 
@@ -4349,10 +6167,7 @@ html {
         function medsGate(promise) {
             const epoch = medsEpoch;
             return promise.catch((e) => {
-                if (e && e.status === 428 && epoch === medsEpoch && lists) {
-                    lists.guidelines = false;
-                    renderGuidelines({ current: GUIDELINES_VERSION, accepted: false });
-                }
+                if (e && e.status === 428 && epoch === medsEpoch && lists) needGuidelines();
                 throw e;
             });
         }
@@ -4406,7 +6221,7 @@ html {
         function medsWhere(dog) {
             const age = dog.pd ? siteDayDiff(dog.pd, siteToday()) : null;
             const old = typeof age === 'number' && age > PK_STALE_DAYS;
-            const kennel = dog.pk ? `Kennel ${dog.pk}${old ? ` (walk sheet from ${medsShort(dog.pd)})` : ''}` : 'No kennel listed';
+            const kennel = dog.pk ? `Kennel ${dog.pk}${old ? ` (${dog.ps === 'a' ? 'corrected' : 'walk sheet from'} ${medsShort(dog.pd)})` : ''}` : 'No kennel listed';
             return [kennel, dog.id, dog.breed].filter(Boolean).join(' · ');
         }
 
@@ -4492,11 +6307,7 @@ html {
             return row;
         }
         function medsToGuidelines() {
-            const b = medsButton('Go to the guidelines', false, () => {
-                medsJumped = true;
-                $('volGuidelinesTitle').focus({ preventScroll: true });
-                $('volGuidelines').scrollIntoView({ block: 'start' });
-            });
+            const b = medsButton('Go to the guidelines', false, () => toGuidelines(() => $('volMedsTitle')));
             b.id = 'medsToGuidelines';
             return b;
         }
@@ -4633,6 +6444,7 @@ html {
         function medsBeforeUnload(e) { e.preventDefault(); e.returnValue = ''; }
 
         function medsDraw(focus) {
+            if (role !== 'volunteer') kaApplyPlaces();   // a corrected kennel shows here too
             const d = medsDrafts.get(null);
             const bar = $('medsBar');
             if (!medsHolding()) medsLeaving = null;
@@ -4656,6 +6468,8 @@ html {
         let medsHeld = false;
         function medsSyncHold() {
             const hold = medsHolding();
+            // A reading or a review is never left behind a closed section.
+            if (hold && tile && tile !== 'meds') { tile = 'meds'; drawTiles(); }
             if (hold !== medsHeld) {
                 medsHeld = hold;
                 if (hold) window.addEventListener('beforeunload', medsBeforeUnload);
@@ -4714,11 +6528,7 @@ html {
             if (d && d.mode === 'error' && d.error && d.error.reason === 'guidelines') d.error = { reason: 'accepted', text: 'You accepted the guidelines. Try again.' };
             if (d && d.saveError) d.saveError = '';
             medsDraw(false);
-            if (medsJumped) {
-                medsJumped = false;
-                $('volMedsTitle').focus({ preventScroll: true });
-                $('volMeds').scrollIntoView({ block: 'start' });
-            }
+            fromGuidelines();
         }
 
         $('medsFile').addEventListener('change', function () {
@@ -4761,13 +6571,16 @@ html {
             const accept = $('volAccept');
             if (!state || state.current !== GUIDELINES_VERSION) {
                 accept.hidden = true;
+                $('volFold').open = true;
                 setStatus('The guidelines have changed. Reload this page to read the current ones.', 'err');
             } else if (state.accepted === true) {
                 accept.hidden = true;
+                $('volFold').open = false;
                 setStatus('You accepted these guidelines.', 'ok');
             } else {
                 accept.hidden = false;
                 accept.disabled = false;
+                $('volFold').open = true;
                 setStatus('', '');
             }
         }
@@ -4800,6 +6613,7 @@ html {
             try {
                 if (typeof posthog !== 'undefined' && typeof posthog.stopSessionRecording === 'function') posthog.stopSessionRecording();
             } catch (e) {}
+            setRole(who.role);
             loadLists(false);
         }
 
@@ -4826,7 +6640,15 @@ html {
             Volunteer.signIn();
         });
         $('volSignOut').addEventListener('click', function () {
-            medsLeave(function () {
+            medsLeave(async function () {
+                // A kennel change still waiting goes out first; it needs the sign-in. When one did not
+                // go through, the person is told before they are gone. The next press signs out.
+                if (!(await kaSettled(5000))) {
+                    selectTile('kennels');
+                    setNotice('A kennel change isn\'t confirmed, so you\'re still signed in. Check Kennels, then sign out again.');
+                    $('volNotice').focus();
+                    return;
+                }
                 track('volunteer_signout', {}, TRACK_LEAVING);
                 clearPrivate();
                 Volunteer.signOut();
@@ -4857,6 +6679,8 @@ html {
         // person's email after a sign-out: the parked copy holds nothing, and a
         // restored page asks again.
         window.addEventListener('pagehide', function (e) {
+            // Before the wipe, and before the page's own "hidden" event, which comes later here.
+            kaFlush();
             if (e.persisted) clearPrivate();
         });
         window.addEventListener('pageshow', function (e) {
@@ -4869,8 +6693,13 @@ html {
         });
         document.addEventListener('visibilitychange', function () {
             if (document.visibilityState !== 'visible' || $('volIn').hidden || !lists) return;
+            if (tile === 'kennels') kaOpen();
             if (listState === 'ready' && Date.now() - lists.at > REFRESH_MS) loadLists(true);
         });
+
+        $('volTabs').addEventListener('keydown', kaTabKeys);
+        Object.keys(TILES).forEach((key) => { $('volTab-' + key).addEventListener('click', () => selectTile(key)); });
+        kaStart();
 
         load();
     })();
