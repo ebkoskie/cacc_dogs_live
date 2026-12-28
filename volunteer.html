@@ -1380,7 +1380,50 @@
     background: var(--accent); color: var(--on-accent); border: none; border-radius: 8px;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
+.vol-btn[hidden] { display: none; }
 .vol-btn:disabled { opacity: 0.6; cursor: progress; }
+.vol-btn.line { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border: 1.5px solid var(--accent); }
+/* Before signing in: one centered card that says what this is, then a quieter way to ask. */
+.vol-card.vol-hero { --hero: var(--accent); padding: 34px 24px 26px; text-align: center; border-radius: 20px;
+    background: radial-gradient(120% 70% at 50% 0, color-mix(in srgb, var(--hero) 16%, transparent), transparent) var(--row); }
+.vol-hero.outsider { --hero: var(--warning-text); }
+.vol-badge { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 22px; font-size: 2.1rem;
+    color: var(--hero); background: color-mix(in srgb, var(--hero) 18%, transparent); border: 1px solid color-mix(in srgb, var(--hero) 45%, transparent); }
+.vol-card.vol-hero h2 { margin-bottom: 8px; font-size: 1.7rem; line-height: 1.2; text-wrap: balance; }
+.vol-hero #volOutText { max-width: 27em; margin: 0 auto 18px; line-height: 1.55; text-wrap: pretty; }
+.vol-inside { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vol-inside[hidden] { display: none; }
+.vol-inside li { --tile: var(--stray-text); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; background: color-mix(in srgb, var(--tile) 14%, transparent); }
+.vol-inside li + li { --tile: var(--success-text); }
+.vol-inside i { color: var(--tile); }
+.vol-hero .vol-btn { max-width: 380px; min-height: 56px; border-radius: 14px; font-size: 1.1rem; }
+.vol-hero .vol-fine { max-width: 32em; margin-left: auto; margin-right: auto; line-height: 1.5; }
+.vol-or { display: flex; align-items: center; gap: 14px; margin: 24px 0 18px; color: var(--text-muted); font-weight: 600; }
+.vol-or[hidden] { display: none; }
+.vol-or::before, .vol-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+/* The way in, as three steps on one line: done, here, still to come. */
+.vol-steps { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 0.85rem; line-height: 1.3; color: var(--text-muted); }
+.vol-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: 7px; }
+.vol-steps li + li::before { content: ''; position: absolute; top: 21px; right: calc(50% + 28px); width: calc(100% - 56px); height: 2px; background: var(--border); }
+.vol-steps i { width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font-size: 1.05rem; border: 2px solid var(--border); background: var(--bg); }
+.vol-steps[data-at="1"] li:nth-child(1), .vol-steps[data-at="2"] li:nth-child(2) { color: var(--text); font-weight: 700; }
+.vol-steps[data-at="1"] li:nth-child(1) i, .vol-steps[data-at="2"] li:nth-child(2) i { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.vol-steps[data-at="2"] li:nth-child(1) i { border-color: var(--success-text); color: var(--success-text); }
+.vol-steps[data-at="2"] li:nth-child(2)::before { background: var(--success-text); }
+.vol-fields { display: grid; gap: 0 14px; }
+@media (min-width: 620px) { .vol-fields { grid-template-columns: 1fr 1fr; } }
+#volAskDone { text-align: center; }
+.vol-ask-tick { display: block; margin: 0 0 10px; font-size: 2.4rem; color: var(--success-text); }
+.vol-field { margin-bottom: 14px; min-width: 0; }
+.vol-field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+.vol-field input[aria-invalid="true"] { border-color: var(--danger-text); }
+.vol-field p { margin: 6px 0 0; }
+.vol-field-error { color: var(--danger-text); font-size: 0.9rem; }
+#volAskCheck { margin-bottom: 14px; }
+#volAskCheck:empty { display: none; }
+#volAskDoneText { overflow-wrap: anywhere; line-height: 1.5; }
+#volAskDoneText:focus { outline: none; }
+#volAskDoneText:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .vol-btn.quiet { background: none; color: var(--text); border: 1px solid var(--border); font-weight: 600; }
 .vol-card.vol-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 0; border: none; background: none; margin-bottom: 14px; }
 .vol-card.vol-id p { margin: 0; }
@@ -1436,6 +1479,7 @@
 }
 .vol-tabs [role="tab"][hidden] { display: none; }
 body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
+.vol-tabs [data-tile="people"] { --tile: var(--danger-text); }
 .vol-tabs [data-tile="meds"] { --tile: var(--stray-text); }
 .vol-tabs [data-tile="adopt"] { --tile: var(--success-text); }
 .vol-tabs [data-tile="admins"] { --tile: var(--warning-text); }
@@ -1461,6 +1505,13 @@ body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
     #volTabs { flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; }
     #volTabs [role="tab"] { min-width: 0; padding: 8px 2px; min-height: 66px; align-content: start; }
     #volTabs .vol-tab-name { font-size: 0.9rem; letter-spacing: 0; text-align: center; }
+    /* The owner has five: "Volunteers" is the longest word that must fit. */
+    #volTabs[data-count="5"] .vol-tab-name { font-size: min(0.8rem, 3.3vw); }
+}
+@media (max-width: 350px) {
+    #volTabs[data-count="5"] { flex-wrap: wrap; }
+    #volTabs[data-count="5"] [role="tab"] { flex-basis: 30%; }
+    #volTabs[data-count="5"] .vol-tab-name { font-size: 0.9rem; }
 }
 /* Inside Kennels: one line of plain tabs. */
 .ka-bar { display: flex; align-items: stretch; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
@@ -1484,8 +1535,8 @@ body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
     .vol-tabs [role="tab"]:active { transform: scale(0.97); }
 }
 
-/* Kennels and Admins sit on the page itself: their cards are the only boxes. */
-.vol-card#volKennels, .vol-card#volAdmins { padding: 0; border: none; background: none; border-radius: 0; }
+/* Kennels, Volunteers and Admins sit on the page itself: their cards are the only boxes. */
+.vol-card#volKennels, .vol-card#volPeople, .vol-card#volAdmins { padding: 0; border: none; background: none; border-radius: 0; }
 .vol-card#volAdmins h2 { margin: 0; font-size: 1.35rem; }
 .vol-card#volAdmins h2 { margin-bottom: 8px; }
 .ka-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -1687,6 +1738,66 @@ body.light-mode .vol-tabs [role="tab"] { --tint: 13%; }
 .ka-history .ka-actions { margin: 0; display: block; }
 .ka-history .ka-ask { grid-column: 1 / -1; }
 .ka-history .ka-ask .ka-actions { display: grid; margin-top: 10px; }
+
+/* Volunteers (partials/roster_admin.html). */
+#volPeople h3.ka-sub { margin: 24px 0 10px; font-size: 1.1rem; }
+#raCount { margin-left: 6px; }
+/* An icon and its words side by side, a button below: whether Cloudflare is up to date, what was just done. */
+.ra-copy, #raDone { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 9px; }
+.ra-copy > i, #raDone > i { line-height: inherit; margin-top: 0.22em; }
+.ra-copy .ka-actions, #raDone .ka-actions { grid-column: 1 / -1; }
+.ra-copy { margin: 0 0 14px; color: var(--text-muted); font-size: 0.9rem; }
+.ra-copy[data-state="done"] > i { color: var(--success-text); }
+.vol-card .ra-copy p { margin: 0; }
+.ra-copy.late { padding: 14px 16px; border: 1px solid var(--warning-border); border-radius: 10px; background: var(--warning-bg); color: var(--warning-text); font-size: 1rem; }
+.ra-copy p:focus, #raDone p:focus { outline: none; }
+.ra-copy p:focus-visible, #raDone p:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#raDone { margin: 0 0 16px; padding: 14px 16px; border: 1px solid currentColor; border-radius: 12px; background: var(--row); overflow-wrap: anywhere; }
+#raDone:empty { display: none; }
+.vol-card #raDone p { margin: 0; }
+.vol-card .ra-warn { position: relative; padding: 0 0 0 28px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+.ra-warn i { position: absolute; left: 2px; top: 0.3em; color: var(--accent); }
+
+/* Someone who asks: who, then the address to compare, set apart because it is what counts. */
+.ra-ask { border-radius: 18px; }
+.ra-head { display: flex; align-items: center; gap: 13px; }
+.vol-card .ra-head h3 { margin: 0; }
+.ka-face.ra-face { --face: var(--accent); width: 44px; height: 44px; font-size: 0.95rem; letter-spacing: 0.02em; background: color-mix(in srgb, var(--face) 24%, transparent); }
+.ka-face.ra-face.c1 { --face: var(--stray-text); }
+.ka-face.ra-face.c2 { --face: var(--success-text); }
+.ka-face.ra-face.c3 { --face: var(--warning-text); }
+.ka-face.ra-face.c4 { --face: var(--danger-text); }
+.ra-head .ka-face.ra-face { width: 52px; height: 52px; font-size: 1.1rem; }
+.ra-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ra-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; line-height: 1.3; }
+.ra-pill.before { color: var(--warning-text); background: var(--warning-bg); border: 1px solid var(--warning-border); }
+.ra-pill.role { padding: 2px 9px; font-size: 0.78rem; vertical-align: 0.1em; color: var(--text); background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.ra-address { margin-top: 14px; padding: 11px 14px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.vol-card .ka-card .ra-label { margin: 0 0 2px; font-size: 0.8rem; color: var(--text-muted); }
+.vol-card .ra-address .ka-email { margin: 0; font-size: min(1.15rem, 4.2vw); }
+#raWaiting .ka-actions .ka-btn { min-height: 52px; border-radius: 12px; }
+#volPeople .ka-btn.yes i, #volPeople .ka-btn.no i { margin-right: 8px; }
+.ka-btn.danger { background: var(--danger-text); border-color: var(--danger-text); color: var(--on-accent); }
+@media (hover: hover) { .ka-btn.danger:hover { background: color-mix(in srgb, var(--danger-text) 88%, var(--text)); } }
+
+/* Who is on the list: one box, a line each, and how full it is. */
+.ra-meter { height: 6px; margin: 0 0 14px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.ra-meter span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.ra-meter span.near { background: var(--warning-text); }
+#raList { gap: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--row); overflow: hidden; }
+#raList .ka-card { padding: 13px 16px; border: none; border-radius: 0; background: none; }
+#raList .ka-card + .ka-card { border-top: 1px solid var(--border); }
+#raList .ka-person { flex-wrap: nowrap; }
+#raList .ka-person:has(.ka-ask) { flex-wrap: wrap; }
+#raList .ka-muted { font-size: 0.85rem; }
+.ra-facts span + span::before { content: '· '; color: var(--text-muted); }
+@media (max-width: 460px) {
+    #volPeople .ra-face { display: inline-flex; }
+    .ra-facts span { display: block; }
+    .ra-facts span + span::before { content: none; }
+}
+.ra-email { overflow-wrap: anywhere; }
+#raNone[hidden], #raEmpty[hidden], #raPanels[hidden] { display: none; }
 
 /* Admins, and the person signed in. */
 #kaAdminForm { margin: 14px 0 12px; }
@@ -2319,7 +2430,7 @@ html {
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div class=vol-card id=volOut hidden><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><p class=vol-fine style=margin-top:12px>Only addresses on the volunteer list can sign in. If no code arrives, your address is not on the list yet: ask through <a href=feedback.html>Feedback</a>. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><p class=vol-who><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span></button></div><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They also need to be on the sign-in list. Adding them here doesn't do that.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div></div></div><div class=footer><span>Last Updated: December 28, 2026 06:17 AM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div id=volOut hidden><div class="vol-card vol-hero" id=volHero><span class=vol-badge aria-hidden=true><i class="fas fa-id-badge" id=volOutIcon></i></span><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><ul class=vol-inside id=volInside aria-label="What volunteers can use"><li><i class="fas fa-pills" aria-hidden=true></i> Med slips</li><li><i class="fas fa-house" aria-hidden=true></i> Adopt pending</li></ul><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><button type=button class="vol-btn quiet" id=volOutSignOut hidden>Sign out</button><p class=vol-fine id=volOutFine style=margin-top:12px>Codes go only to approved addresses. The next page always says a code was sent, even when it wasn't. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><p class=vol-or id=volOr><span>New here?</span></p><div class=vol-card id=volAsk><h2 id=volAskTitle>Ask for access</h2><p>For current CACC volunteers. A volunteer lead checks each request.</p><ol class=vol-steps id=volAskSteps data-at=1><li><i class="fas fa-paper-plane" aria-hidden=true></i> You ask</li><li><i class="fas fa-user-check" aria-hidden=true></i> A lead approves</li><li><i class="fas fa-right-to-bracket" aria-hidden=true></i> You sign in</li></ol><form id=volAskForm novalidate><div class=vol-fields><div class=vol-field><label for=volAskName>Your name</label><input class=ka-input type=text id=volAskName name=name autocomplete=name maxlength=60 required aria-describedby=volAskNameError><p class=vol-field-error id=volAskNameError hidden>Enter your name: letters, spaces, periods, commas, apostrophes and hyphens.</p></div><div class=vol-field><label for=volAskEmail>Your email address</label><input class=ka-input type=email id=volAskEmail name=email autocomplete=email autocapitalize=off spellcheck=false maxlength=254 required aria-describedby="volAskHint volAskEmailError"><p class=vol-fine id=volAskHint>Use the exact address you will sign in with.</p><p class=vol-field-error id=volAskEmailError hidden>Enter a full email address, like name@example.org.</p></div></div><p class=vol-fine>The site's maintainer and its volunteer administrators see both. See the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p><p class="vol-status err" id=volAskBlocked hidden>The security check didn't load, so a request can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then reload this page.</p><div id=volAskCheck></div><button type=submit class="vol-btn line" id=volAskSend><i class="fas fa-paper-plane" aria-hidden=true></i> Ask for access</button><div class=vol-status id=volAskStatus role=status></div></form><div id=volAskDone hidden><i class="fas fa-circle-check vol-ask-tick" aria-hidden=true></i><p id=volAskDoneText tabindex=-1></p><button type=button class="vol-btn quiet" id=volAskAgain>Wrong address?</button></div></div></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><p class=vol-who><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span></button><button type=button role=tab id=volTab-people data-tile=people aria-controls=volPeople aria-selected=false hidden><i class="fas fa-users" aria-hidden=true></i><span class=vol-tab-name>Volunteers</span> <span class=vol-tab-count id=volPeopleCount hidden></span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span></button></div><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volPeople role=tabpanel aria-labelledby=volTab-people hidden><h2 class=visually-hidden id=volPeopleTitle tabindex=-1>Volunteers</h2><div id=raStatus></div><div class=ka-line id=raDone></div><div id=raPanels hidden><div class=ra-copy id=raCopy></div><h3 class=ka-sub>Asking for access</h3><p class=ra-warn><i class="fas fa-phone" aria-hidden=true></i> Anyone can type any name. Reach the person the way you normally do, and have them tell you the exact email address they entered.</p><ul class=ka-list id=raWaiting></ul><p class=ka-muted id=raNone hidden>No requests right now.</p><h3 class=ka-sub>On the list <span class=ka-id id=raCount></span></h3><div class=ra-meter aria-hidden=true><span id=raMeter></span></div><ul class=ka-list id=raList></ul><p class=ka-muted id=raEmpty hidden>Nobody yet. The owner isn't listed.</p></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets. They also approve and remove volunteers, so they see volunteers' names and email addresses.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They must be an approved volunteer first: see Volunteers.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div></div></div><div class=footer><span>Last Updated: December 28, 2026 10:38 AM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2512,6 +2623,8 @@ html {
         //   volunteer_signout         "Sign out" on volunteer.html              {}
         //   volunteer_guidelines_accept guidelines accept button, after the Worker answered {ok}
         //   volunteer_reconnect       "Reconnect" on volunteer.html: the device was signed in, the session ended {}
+        //   volunteer_request_sent    "Ask for access" on volunteer.html, after the worker answered (no name, no email) {ok, reason?: full|rate_limited|invalid|region|security|unavailable|network}
+        //   volunteer_decided         an administrator approved, declined or removed someone, after the Worker answered (no name, email, id or count) {decision: approve|decline|remove, ok}
         //   adopt_pending_set         "Adopt pending" switch in the notes dialog, after the Worker answered (signed-in volunteers) {pending, ok, reason?}
         //   meds_badge_clicked        med-slip pill on a dog card (signed-in volunteers; no dog id) {}
         //   med_slip_scan_started     a med-slip photo was taken or chosen and sent {page: dashboard|volunteers, source: camera|library, via: empty|retake|rotate|again|retry|another}
@@ -3087,11 +3200,17 @@ html {
         // The Worker's fixed text for an upload over the day's quota (volunteer-worker/src/http.ts,
         // REFUSALS.quota): the one refusal a page tells apart from another 429 by its text.
         const DAILY_LIMIT = 'daily limit reached';
+        // Its fixed text for someone Cloudflare signed in who is not an approved volunteer
+        // (REFUSALS.not_member): never asked, still waiting, or removed. Pages treat it as signed
+        // out, so everything volunteer-only goes; only volunteer.html says more.
+        const NOT_MEMBER = 'not on the volunteer list';
+        let outsider = false;              // the latest answer said so
         function fail(code, status, data) {
             const err = new Error(code);
             err.code = code;               // signed_out | refused | unavailable | network
             err.status = status || 0;
             err.daily = !!(data && data.error === DAILY_LIMIT);
+            err.notMember = !!(data && data.error === NOT_MEMBER);
             return err;
         }
 
@@ -3101,12 +3220,13 @@ html {
         //   unavailable    not the Worker's JSON, and the status is 500 or more, or
         //                  429: an outage or a rate limit in front of the Worker.
         //                  The device flag and anything already drawn are kept.
-        //   signed_out     everything else: a 401, a redirect to the sign-in page,
+        //   signed_out     the Worker's own "not on the volunteer list", and
+        //                  everything else: a 401, a redirect to the sign-in page,
         //                  any other answer that is not the Worker's JSON. This is
         //                  an allow-list on purpose: an answer nobody recognises
         //                  must fail closed (the flag is cleared).
         function answerKind(resType, status, data) {
-            if (data && typeof data === 'object' && typeof data.ok === 'boolean') return data.ok ? 'ok' : 'refused';
+            if (data && typeof data === 'object' && typeof data.ok === 'boolean') return data.ok ? 'ok' : data.error === NOT_MEMBER ? 'signed_out' : 'refused';
             if (resType !== 'opaqueredirect' && typeof status === 'number' && (status >= 500 || status === 429)) return 'unavailable';
             return 'signed_out';
         }
@@ -3141,9 +3261,10 @@ html {
                 try { data = await res.json(); } catch (e) { data = null; }
             }
             const kind = answerKind(res.type, res.status, data);
+            outsider = !!data && data.error === NOT_MEMBER;
             if (kind === 'signed_out') {
                 setFlag(false);
-                throw fail('signed_out', res.status);
+                throw fail('signed_out', res.status, data);
             }
             if (kind !== 'ok') throw fail(kind, res.status, data);
             return data.result;
@@ -3297,6 +3418,7 @@ html {
 
         return {
             me: me, call: call, upload: upload, signIn: signIn, signOut: signOut, flagged: flagged, takeReturnPath: takeReturnPath, safePath: safePath,
+            notMember: () => outsider,
             answerKind: answerKind, adoptPendingMarks: adoptPendingMarks, adoptPendingMatch: adoptPendingMatch, medSlips: medSlips,
         };
     })();
@@ -3312,9 +3434,10 @@ html {
 
         function show(id) {
             sections.forEach((s) => { $(s).hidden = s !== id; });
-            // Signed in, the header already names the page: the tiles come first.
-            $('volIntro').hidden = id === 'volIn';
-            $('volTitle').classList.toggle('visually-hidden', id === 'volIn');
+            // The header already names the page, so the tiles, or the sign-in card, come first.
+            const named = id === 'volIn' || id === 'volOut';
+            $('volIntro').hidden = named;
+            $('volTitle').classList.toggle('visually-hidden', named);
         }
         function clearPrivate() {
             $('volEmail').textContent = '';
@@ -3328,6 +3451,8 @@ html {
             setPending('', '', false);
             medsForget();
             kaForget();
+            raForget();
+            askForget();
             role = 'volunteer';
             tile = null;
             backTo = null;
@@ -3538,7 +3663,7 @@ html {
         // --- tiles ---
         // One section at a time under the tiles; the guidelines stay below them all. An
         // administrator starts on Kennels, anyone else on Med slips. The last one is not remembered.
-        const TILES = { kennels: 'volKennels', meds: 'volMeds', adopt: 'volPending', admins: 'volAdmins' };
+        const TILES = { kennels: 'volKennels', people: 'volPeople', meds: 'volMeds', adopt: 'volPending', admins: 'volAdmins' };
         let role = 'volunteer';   // as the Worker said: 'volunteer' | 'admin' | 'owner'
         let tile = null;
         let backTo = null;        // where to return once the guidelines are accepted
@@ -3553,7 +3678,7 @@ html {
             $('volNotice').hidden = !text;
         }
         function mayOpen(key) {
-            return key === 'kennels' ? role === 'admin' || role === 'owner' : key === 'admins' ? role === 'owner' : true;
+            return key === 'kennels' || key === 'people' ? role === 'admin' || role === 'owner' : key === 'admins' ? role === 'owner' : true;
         }
         function drawTiles() {
             $('volTabs').dataset.count = String(Object.keys(TILES).filter(mayOpen).length);
@@ -3571,6 +3696,7 @@ html {
             tile = mayOpen(key) ? key : 'meds';
             drawTiles();
             if (tile === 'kennels') kaOpen();
+            if (tile === 'people') { raEl('raDone').replaceChildren(); raOpen(false); }
             if (tile === 'admins') kaLoadAdmins();
             medsSyncHold();
         }
@@ -3584,6 +3710,7 @@ html {
         function setRole(value) {
             role = value === 'admin' || value === 'owner' ? value : 'volunteer';
             showTile(role === 'volunteer' ? 'meds' : 'kennels');
+            if (role !== 'volunteer') raOpen(true);   // the number of requests on the tile
         }
         // The one way to the guidelines: opens the fold, moves there, and remembers the way back.
         function toGuidelines(back) {
@@ -4869,7 +4996,9 @@ html {
             kennelHost.needGuidelines();
             kaAdminSay('To change administrators, read and accept the volunteer guidelines first.', 'err');
             kaEl('kaAdminStatus').append(kaRow(kaButton('Go to the guidelines', '', () => kennelHost.toGuidelines(() => kaEl('volAdminsTitle')))));
-        } else if (f.reason === 'invalid') kaAdminSay('Enter a full email address. Your own can\'t be added: you are the owner.', 'err');
+        } else if (e && e.status === 404) kaAdminSay('That address isn\'t an approved volunteer. Approve them under Volunteers first, then add them here.', 'err');
+        else if (f.reason === 'stale') kaAdminSay('The volunteer list changed meanwhile, so nothing was saved. Check it, then try again.', 'err');
+        else if (f.reason === 'invalid') kaAdminSay('Enter a full email address. Your own can\'t be added: you are the owner.', 'err');
         else kaAdminSay(what && f.reason !== 'rate_limited' ? what : f.text, 'err');
         return f;
     }
@@ -4941,7 +5070,7 @@ html {
         buttons().forEach((b) => { b.setAttribute('aria-disabled', 'false'); });
         if (error) { kaAdminFailed(error); return; }
         if (admin) kaEl('kaAdminEmail').value = '';
-        kaAdminSay(admin ? 'Added. They also need to be on the sign-in list.' : 'Removed. This counts from their next request.', 'ok');
+        kaAdminSay(admin ? 'Added. This counts from their next request.' : 'Removed. This counts from their next request.', 'ok');
         kaEl(admin ? 'kaAdminEmail' : 'volAdminsTitle').focus();
         kaLoadAdmins();
     }
@@ -5026,11 +5155,376 @@ html {
         kennelHost.count(null);
     }
 
+        const rosterHost = {
+            call: (name, body) => Volunteer.call(name, body),
+            owner: () => role === 'owner',
+            count: (n) => {
+                const el = $('volPeopleCount');
+                el.textContent = n ? String(n) : '';
+                el.hidden = !n;
+                $('volTab-people').classList.toggle('has-count', !!n);
+            },
+            signedOut: () => renderSignedOut(true),
+            lostRole: () => lostRole(),
+            needGuidelines: () => needGuidelines(),
+            toGuidelines: (back) => toGuidelines(back),
+            announce: (text) => announce(text),
+        };
+            // The volunteer list on the Volunteers page (docs/plans/volunteer-signup.md): who asks for access,
+    // who has it, and whether Cloudflare's sign-in list is up to date. Plain JavaScript, included inside
+    // volunteer.html's own script right after partials/kennel_admin.html, whose small helpers it uses
+    // (kaNode, kaButton, kaRow, kaSync, kaKeep, kaWithin, kaFailure). No script tag, no Jinja.
+    // For administrators and the owner. The Worker decides who may do what; this only draws.
+    // The page around it is reached through one object the page defines, `rosterHost`:
+    //   call(name, body)   the page's Worker caller
+    //   owner()            true for the owner, who may also remove administrators
+    //   count(n)           the number on the Volunteers tile (null: not known)
+    //   signedOut(), lostRole(), needGuidelines(), toGuidelines(back), announce(text)   as kennelHost
+    // Rules: createElement and textContent only; nothing in browser storage; no event carries a name,
+    // an email, an id or a count. What people typed about themselves is untrusted text.
+
+    const RA_CHECKS = [4000, 8000, 15000, 40000];   // while Cloudflare is being updated: longer than the Worker's 60-second lease
+    let raList = null;          // the last answer of volunteers.list
+    let raEpoch = 0;            // counts wipes: a late answer from before one is dropped
+    let raSeq = 0;
+    let raTimer = 0;
+    let raChecks = 0;           // how many times "sending" was looked at again
+    let raBusy = false;         // one change at a time
+    // One entry per person drawn: { key, el, state, facts }, as kaKeep wants. state: 'idle', 'form' (a question
+    // is open) or 'busy' (sent).
+    let raWaitingEntries = [];
+    let raListEntries = [];
+
+    function raEl(id) { return document.getElementById(id); }
+    // An address breaks before the @ when it is long.
+    function raEmail(email, cls) {
+        const p = kaNode('p', cls);
+        const cut = email.lastIndexOf('@');
+        p.append(email.slice(0, cut), kaNode('wbr'), email.slice(cut));
+        return p;
+    }
+
+    // ---- loading ----
+
+    // `quiet`: in the background. It keeps what is drawn when it fails, and says nothing.
+    async function raLoad(quiet) {
+        const epoch = raEpoch;
+        const seq = ++raSeq;
+        clearTimeout(raTimer);
+        if (!raList && !quiet) raStatus('Loading…');
+        let got;
+        try {
+            got = await kaWithin(rosterHost.call('volunteers.list', {}));
+        } catch (e) {
+            if (epoch !== raEpoch || seq !== raSeq) return;
+            const f = kaFailure(e);
+            if (f.reason === 'signed_out') { rosterHost.signedOut(); return; }
+            if (f.reason === 'role') { rosterHost.lostRole(); return; }
+            if (raList) return;
+            if (f.reason === 'guidelines') raAskGuidelines();
+            else raStatus(f.reason === 'rate_limited' ? f.text : 'The volunteer list didn\'t load. Check your connection and try again.', 'err',
+                kaButton('Try again', '', () => { raEl('volPeopleTitle').focus({ preventScroll: true }); raLoad(false); }));
+            return;
+        }
+        if (epoch !== raEpoch || seq !== raSeq) return;
+        raList = got;
+        raStatus('');
+        raDraw();
+        if (got.signin !== 'sending') raChecks = 0;
+        else if (raChecks < RA_CHECKS.length) raTimer = setTimeout(() => raLoad(true), RA_CHECKS[raChecks++]);
+    }
+    // The Volunteers tile was opened, or the page wants the number on it.
+    function raOpen(quiet) { raChecks = 0; return raLoad(quiet); }
+
+    function raStatus(text, kind, button) {
+        const box = raEl('raStatus');
+        box.replaceChildren();
+        if (!text) return;
+        box.append(kaNode('p', kind === 'err' ? 'ka-error' : 'ka-muted', text));
+        if (button) box.append(kaRow(button));
+    }
+    function raAskGuidelines() {
+        rosterHost.needGuidelines();
+        raStatus('To see and approve volunteers, read and accept the volunteer guidelines first.', 'err',
+            kaButton('Go to the guidelines', '', () => rosterHost.toGuidelines(() => { raOpen(false); return raEl('volPeopleTitle'); })));
+    }
+
+    // ---- drawing ----
+
+    function raDraw() {
+        const { waiting, approved, max } = raList;
+        const owner = rosterHost.owner();
+        rosterHost.count(waiting.length);
+        raEl('raPanels').hidden = false;
+        raDrawCopy();
+        raWaitingEntries = kaKeep(raWaitingEntries, waiting.map((w) => ({ key: w.id, person: w })), (w) => raWaitingCard(w.person));
+        kaSync(raEl('raWaiting'), raWaitingEntries.map((e) => e.el));
+        raEl('raNone').hidden = waiting.length > 0;
+        raEl('raCount').textContent = `${approved.length} of ${max}`;
+        raEl('raMeter').style.width = `${Math.min(100, (approved.length / max) * 100)}%`;
+        raEl('raMeter').className = approved.length >= max - 5 ? 'near' : '';
+        raListEntries = kaKeep(raListEntries, approved.map((v) => ({ key: v.id, person: v, owner })), (v) => raPersonRow(v.person, owner));
+        kaSync(raEl('raList'), raListEntries.map((e) => e.el));
+        raEl('raEmpty').hidden = approved.length > 0;
+    }
+
+    // Whether Cloudflare, which sends the sign-in codes, has the list as it is here.
+    function raDrawCopy() {
+        const box = raEl('raCopy');
+        const state = raList.signin;
+        if (box.dataset.state === state) return;   // a redraw leaves the button and its focus alone
+        box.dataset.state = state;
+        box.className = 'ra-copy' + (state === 'failed' ? ' late' : '');
+        const text = { done: 'The sign-in list is up to date.', sending: 'Updating the sign-in list…', failed: 'Cloudflare doesn\'t have the latest list yet. Until it does, someone just approved gets no sign-in code.' }[state];
+        const icon = { done: 'fa-circle-check', sending: 'fa-rotate', failed: 'fa-triangle-exclamation' }[state];
+        box.replaceChildren(kaIcon(icon), kaNode('p', '', text));
+        if (state === 'failed') box.append(kaRow(kaButton('Update the sign-in list', 'primary', raPublish)));
+    }
+    async function raPublish(button) {
+        if (raBusy) return;
+        const epoch = raEpoch;
+        raBusy = true;
+        button.setAttribute('aria-disabled', 'true');
+        rosterHost.announce('Updating the sign-in list…');
+        let got = null;
+        let failure = null;
+        try {
+            got = await kaWithin(rosterHost.call('volunteers.publish', {}));
+        } catch (e) {
+            failure = kaFailure(e);
+        }
+        if (epoch !== raEpoch) return;
+        raBusy = false;
+        button.setAttribute('aria-disabled', 'false');
+        if (failure && raGone(failure)) return;
+        raSignin(got ? got.signin : 'failed');
+        const box = raEl('raCopy');
+        if (raList.signin === 'failed') {
+            box.querySelector('p').textContent = failure && failure.reason === 'rate_limited' ? failure.text
+                : 'That didn\'t work: Cloudflare still has an older list. Try again in a minute. If it keeps failing, tell the site\'s maintainer.';
+        }
+        const line = box.querySelector('p');
+        line.tabIndex = -1;
+        line.focus();
+        raOpen(true);
+    }
+    function raSignin(state) {
+        if (!raList || !state) return;
+        raList.signin = state;
+        raDrawCopy();
+    }
+
+    // A person's initials on one of five colors, picked from their row's id so it stays the same.
+    function raFace(p) {
+        const words = p.name.split(/\s+/).filter((w) => /^\p{L}/u.test(w));
+        const letters = [words[0], words.length > 1 ? words[words.length - 1] : ''].map((w) => (w ? [...w][0] : '')).join('');
+        const face = kaNode('span', `ka-face ra-face c${parseInt(p.id.slice(-2), 16) % 5}`, letters.toUpperCase());
+        face.setAttribute('aria-hidden', 'true');
+        return face;
+    }
+    function raPill(icon, text, kind) {
+        const pill = kaNode('span', `ra-pill ${kind}`);
+        pill.append(kaIcon(icon), text);
+        return pill;
+    }
+    function raIconButton(icon, label, kind, onClick) {
+        const b = kaButton(label, kind, onClick);
+        b.prepend(kaIcon(icon));
+        return b;
+    }
+
+    // Someone who asks. The approver compares the address with what the person tells them.
+    function raWaitingCard(w) {
+        const el = kaNode('li', 'ka-card ra-ask');
+        const entry = { key: w.id, el, state: 'idle' };
+        const head = kaNode('div', 'ra-head');
+        const who = kaNode('div', 'ka-who');
+        who.append(kaNode('h3', '', w.name), kaNode('p', 'ka-muted', `Asked on ${formatSiteDate(w.requested)}`));
+        head.append(raFace(w), who);
+        el.append(head);
+        const before = kaNode('div', 'ra-pills');
+        if (w.removed) before.append(raPill('fa-clock-rotate-left', `Removed on ${formatSiteDate(w.removed)}`, 'before'));
+        if (w.askedName && w.askedName !== w.name) before.append(raPill('fa-signature', `Now asks as ${w.askedName}`, 'before'));
+        if (before.children.length) el.append(before);
+        const address = kaNode('div', 'ra-address');
+        address.append(kaNode('p', 'ra-label', 'They must tell you this address'), raEmail(w.email, 'ka-email'));
+        el.append(address);
+        const row = kaRow(
+            raIconButton('fa-xmark', 'Decline', 'no', (b) => raAsk(entry, row, b, w.removed ? 'Decline this request? They stay removed.' : 'Decline this request? It is deleted at once.', 'Decline', () => raDecide(entry, w, false))),
+            raIconButton('fa-check', 'Approve', 'yes', (b) => {
+                if (raList.approved.length >= raList.max) { raSay(entry, `The list is full: ${raList.max} volunteers. Remove someone first.`); return; }
+                raAsk(entry, row, b, `Give ${w.email} access?`, 'Approve', () => raDecide(entry, w, true));
+            }));
+        el.append(row);
+        return entry;
+    }
+
+    // Someone on the list. Only the owner can remove an administrator.
+    function raPersonRow(v, owner) {
+        const el = kaNode('li', 'ka-card ka-person');
+        const entry = { key: v.id, el, state: 'idle' };
+        const who = kaNode('div', 'ka-who');
+        const name = kaNode('p', 'ka-email', v.name);
+        if (v.admin) name.append(' ', raPill('fa-user-shield', 'Administrator', 'role'));
+        const facts = kaNode('p', 'ka-muted ra-facts');
+        facts.append(kaNode('span', v.seen ? '' : 'ka-waiting', v.seen ? `Last signed in ${formatSiteDate(v.seen)}` : 'Hasn\'t signed in yet'), ' ',
+            kaNode('span', '', `Approved ${formatSiteDate(v.since)}${v.by ? ` by ${v.by}` : ''}`));
+        who.append(name, raEmail(v.email, 'ra-email'), facts);
+        el.append(raFace(v), who);
+        if (!v.admin || owner) {
+            const row = kaRow(kaButton('Remove', 'small', (b) => raAsk(entry, row, b,
+                `Remove ${v.email}? It counts from their next click.${v.admin ? ' They stop being an administrator too.' : ''}`, 'Remove', () => raRemove(entry, v))));
+            el.append(row);
+        }
+        return entry;
+    }
+
+    // ---- asking, sending, and what came of it ----
+
+    // Swaps an entry's buttons for a question, and back.
+    function raAsk(entry, row, opener, question, label, go) {
+        if (raBusy) return;
+        raUnsay(entry);
+        const ask = kaNode('div', 'ka-ask');
+        const yes = label === 'Approve' ? raIconButton('fa-check', label, 'yes', go) : kaButton(label, 'danger', go);
+        ask.append(kaNode('p', '', question), kaRow(kaButton('Cancel', '', () => { entry.state = 'idle'; ask.replaceWith(row); opener.focus(); }), yes));
+        // The answer lands about where the first button was: a double tap must not answer the question.
+        ask.addEventListener('click', (e) => { if (e.detail > 1) e.stopPropagation(); }, true);
+        entry.state = 'form';
+        row.replaceWith(ask);
+        rosterHost.announce(question);
+        yes.focus();
+    }
+    function raUnsay(entry) { if (entry.line) entry.line.remove(); entry.line = null; }
+    // A line under an entry's buttons. It takes the focus, which also reads it out.
+    function raSay(entry, text) {
+        raUnsay(entry);
+        entry.line = kaNode('div', 'ka-line err');
+        const p = kaNode('p', '', text);
+        p.tabIndex = -1;
+        entry.line.append(p);
+        entry.el.append(entry.line);
+        p.focus();
+    }
+    // The sign-in or the role ended: the page takes over and wipes this screen.
+    function raGone(f) {
+        if (f.reason === 'signed_out') { rosterHost.signedOut(); return true; }
+        if (f.reason === 'role') { rosterHost.lostRole(); return true; }
+        if (f.reason === 'guidelines') { raAskGuidelines(); return true; }
+        return false;
+    }
+    // Sends one change. Resolves with the answer, or null when it did not go through (already said).
+    async function raSend(entry, name, body, decision) {
+        if (raBusy) return null;
+        const epoch = raEpoch;
+        const buttons = () => entry.el.querySelectorAll('button');
+        raBusy = true;
+        entry.state = 'busy';
+        entry.el.setAttribute('aria-busy', 'true');
+        buttons().forEach((b) => { b.setAttribute('aria-disabled', 'true'); });
+        let got = null;
+        let failure = null;
+        try {
+            got = await kaWithin(rosterHost.call(name, body));
+        } catch (e) {
+            failure = kaFailure(e);
+        }
+        track('volunteer_decided', { decision: decision, ok: !failure });
+        if (epoch !== raEpoch) return null;
+        raBusy = false;
+        entry.el.removeAttribute('aria-busy');
+        buttons().forEach((b) => { b.setAttribute('aria-disabled', 'false'); });
+        if (!failure) { entry.state = 'idle'; entry.facts = null; return got; }
+        entry.state = 'form';
+        if (raGone(failure)) return null;
+        if (failure.reason === 'stale') {
+            // Someone else was faster: draw the latest and say so where it can be seen.
+            entry.state = 'idle';
+            entry.facts = null;
+            await raOpen(true);
+            if (epoch !== raEpoch) return null;
+            raDone('Someone else has decided or changed this meanwhile, so nothing was done. Here is the latest list.', 'err');
+            return null;
+        }
+        raSay(entry, failure.text);
+        if (failure.maybe) raOpen(true);
+        return null;
+    }
+    async function raDecide(entry, w, approve) {
+        const got = await raSend(entry, 'volunteers.decide', { id: w.id, approve: approve }, approve ? 'approve' : 'decline');
+        if (!got) return;
+        raDrop(raList.waiting, w.id);
+        if (!approve) {
+            raDraw();
+            raDone(`Declined ${w.email}.`, 'ok');
+        } else {
+            const signin = got.signin;
+            raList.approved.push({ id: w.id, name: w.name, email: w.email, since: siteToday(), seen: null, admin: false, by: null });
+            raSignin(signin);
+            raDraw();
+            if (signin !== 'done') raDone(`Approved ${w.email}, but no sign-in code reaches them until the sign-in list below is up to date.`, 'err');
+            else if (raList.mail) raDone(`Approved ${w.email}. They've been emailed.`, 'ok');
+            else raDone(`Approved ${w.email}. Tell them they can sign in now.`, 'ok', raCopyButton(w.email));
+        }
+        raOpen(true);
+    }
+    async function raRemove(entry, v) {
+        const got = await raSend(entry, 'volunteers.remove', { id: v.id }, 'remove');
+        if (!got) return;
+        raDrop(raList.approved, v.id);
+        raSignin(got.signin);
+        raDraw();
+        raDone(`Removed ${v.email}. This counts from their next click.`, 'ok');
+        raOpen(true);
+    }
+    function raDrop(people, id) {
+        const i = people.findIndex((p) => p.id === id);
+        if (i >= 0) people.splice(i, 1);
+    }
+    // What was just done, above the lists, with the focus on it.
+    function raDone(text, kind, button) {
+        const box = raEl('raDone');
+        box.className = 'ka-line ' + kind;
+        const p = kaNode('p', '', text);
+        p.tabIndex = -1;
+        box.replaceChildren(kaIcon(kind === 'ok' ? 'fa-circle-check' : 'fa-circle-exclamation'), p);
+        if (button) box.append(kaRow(button));
+        p.focus();
+    }
+    function raCopyButton(email) {
+        return kaButton('Copy address', '', async (b) => {
+            let ok = false;
+            try { await navigator.clipboard.writeText(email); ok = true; } catch (e) { /* not allowed here */ }
+            b.textContent = ok ? 'Copied' : 'Couldn\'t copy: select it above';
+            rosterHost.announce(b.textContent);
+        });
+    }
+
+    // Wipes everything an administrator saw here, and drops answers still on their way.
+    function raForget() {
+        raEpoch++;
+        raSeq++;
+        clearTimeout(raTimer);
+        raChecks = 0;
+        raList = null;
+        raBusy = false;
+        raWaitingEntries = [];
+        raListEntries = [];
+        ['raStatus', 'raCopy', 'raDone', 'raWaiting', 'raList', 'raCount'].forEach((id) => { raEl(id).replaceChildren(); });
+        delete raEl('raCopy').dataset.state;
+        raEl('raCopy').className = 'ra-copy';
+        raEl('raDone').className = 'ka-line';
+        raEl('raMeter').style.width = '0';
+        raEl('raPanels').hidden = true;
+        rosterHost.count(null);
+    }
+
         // The Worker refused (403): wipe the administrator's parts, ask who this is now, and draw
         // the tiles again. It is not a sign-out.
         async function lostRole() {
             const before = role;
             kaForget();
+            raForget();
             const epoch = kaEpoch;
             role = 'volunteer';
             if (!mayOpen(tile)) showTile('meds');
@@ -5051,7 +5545,7 @@ html {
             if (now === 'admin' || now === 'owner') { role = now; drawTiles(); }
             const text = now === before ? 'That was refused. Reload the page and try again.'
                 : now === 'admin' ? 'You can no longer change the administrators. You can still use the rest of this page.'
-                    : 'You\'re no longer an administrator, so kennel changes are off. You can still use the rest of this page.';
+                    : 'You\'re no longer an administrator, so kennel changes and the volunteer list are off. You can still use the rest of this page.';
             setNotice(text);
             $('volNotice').focus();
         }
@@ -6627,16 +7121,142 @@ html {
             }
         }
 
+        // Also for someone Cloudflare signed in who isn't an approved volunteer (the Worker's
+        // latest answer said so): signing in again would change nothing, so there is a Sign out
+        // and the request form instead.
         function renderSignedOut(reconnect) {
+            const notMember = Volunteer.notMember();
             clearPrivate();
-            $('volOutTitle').textContent = reconnect ? 'You were signed out' : 'Volunteer sign-in';
-            $('volOutText').textContent = reconnect
-                ? 'Your volunteer sign-in on this device has ended. Reconnect to carry on.'
-                : 'For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.';
+            $('volOutTitle').textContent = notMember ? 'Not on the volunteer list' : reconnect ? 'You were signed out' : 'Volunteer sign-in';
+            $('volOutText').textContent = notMember
+                ? 'You\'re signed in, but this address isn\'t on the volunteer list. If you already asked for access, it isn\'t approved yet. If you asked with another address, sign out and use that one.'
+                : reconnect ? 'Your volunteer sign-in on this device has ended. Reconnect to carry on.'
+                    : 'For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.';
             $('volSignInLabel').textContent = reconnect ? 'Reconnect' : 'Sign in';
             $('volSignIn').dataset.reconnect = reconnect ? '1' : '';
+            $('volSignIn').hidden = notMember;
+            $('volOutFine').hidden = notMember;
+            $('volOutSignOut').hidden = !notMember;
+            $('volHero').classList.toggle('outsider', notMember);
+            $('volOutIcon').className = 'fas ' + (notMember ? 'fa-user-clock' : 'fa-id-badge');
+            $('volInside').hidden = notMember || !!reconnect;
+            if (askForm) $('volOr').hidden = notMember;
             show('volOut');
+            askStart();
         }
+
+        // --- ask for access ---
+        // The one thing on this page that needs no sign-in. It goes to pavilion-worker's public
+        // POST /volunteer-request, never to /v/, and the answer never says whether an address is known.
+        // Turnstile's script is fetched only when the form is shown, so it never runs on a page where
+        // someone is signed in. Nothing typed here is stored on the device or sent to analytics.
+        const ASK_API = "https://pavilion-worker.caccdog.workers.dev";
+        // Public Turnstile site key (safe to expose).
+        const ASK_SITE_KEY = "0x4AAAAAADg9jPJwIBGf1aqy";
+        const askForm = $('volAskForm');   // null in a build without those two
+        let askScript = null;
+        let askWidget = null;
+        let askSeq = 0;                    // counts wipes: a late answer from before one is dropped
+
+        function askStart() {
+            if (!askForm || askScript) return;
+            askScript = document.createElement('script');
+            askScript.async = true;
+            askScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            askScript.onload = askDrawCheck;
+            askScript.onerror = () => { $('volAskBlocked').hidden = false; };
+            document.head.append(askScript);
+        }
+        function askDrawCheck() {
+            if (!window.turnstile || askWidget !== null) return;
+            // `action` must match what the worker expects (verifyTurnstile).
+            askWidget = window.turnstile.render($('volAskCheck'), { sitekey: ASK_SITE_KEY, action: 'volunteer' });
+        }
+        function askStatus(text, kind) {
+            $('volAskStatus').textContent = text;
+            $('volAskStatus').className = 'vol-status' + (kind ? ' ' + kind : '');
+        }
+        function askMark(id, bad) {
+            if (bad) $(id).setAttribute('aria-invalid', 'true');
+            else $(id).removeAttribute('aria-invalid');
+            $(id + 'Error').hidden = !bad;
+        }
+        function askStep(n) { $('volAskSteps').dataset.at = String(n); }
+        // Empties the form, for the next person on this device.
+        function askForget() {
+            askSeq++;
+            if (!askForm) return;
+            askStep(1);
+            askForm.reset();
+            askForm.hidden = false;
+            $('volAskSend').disabled = false;
+            $('volAskDone').hidden = true;
+            $('volAskDoneText').textContent = '';
+            ['volAskName', 'volAskEmail'].forEach((id) => askMark(id, false));
+            askStatus('', '');
+        }
+        // What went wrong, as [a fixed word for analytics, the sentence for the person].
+        function askFailure(status, error) {
+            if (status === 429 && error === 'full') return ['full', 'Not sent: too many requests right now. Try again tomorrow.'];
+            if (status === 429) return ['rate_limited', 'Not sent: too many tries in a row. Wait a minute, then try again.'];
+            if (status === 400) return ['invalid', 'Not sent. Check your name and email address, then try again.'];
+            if (status === 403 && error.includes('outside the US')) return ['region', 'Not sent. Requests can only be made from inside the US.'];
+            if (status === 403) return ['security', 'Not sent: the security check expired. Do it again, then send.'];
+            return ['unavailable', 'Not sent: something went wrong here. Try again in a few minutes.'];
+        }
+        async function askSend() {
+            const name = $('volAskName').value.trim();
+            const email = $('volAskEmail').value.trim();
+            const badName = !/^(?=.*\p{L})[\p{L}\p{M} .,'’-]{1,60}$/u.test(name);
+            const badEmail = !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email);
+            askMark('volAskName', badName);
+            askMark('volAskEmail', badEmail);
+            askStatus('', '');
+            if (badName || badEmail) { $(badName ? 'volAskName' : 'volAskEmail').focus(); return; }
+            const token = (window.turnstile && askWidget !== null && window.turnstile.getResponse(askWidget)) || '';
+            if (!token) { askStatus($('volAskBlocked').hidden ? 'Finish the security check, then send.' : 'The security check didn\'t load, so this can\'t be sent.', 'err'); return; }
+            const seq = askSeq;
+            $('volAskSend').disabled = true;
+            askStatus('Sending…', '');
+            let failure = null;
+            try {
+                const res = await fetch(`${ASK_API}/volunteer-request`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, email: email, 'cf-turnstile-response': token }),
+                    signal: AbortSignal.timeout(30000),
+                });
+                const data = await res.json().catch(() => null);
+                if (res.status !== 200 || !data || data.ok !== true) failure = askFailure(res.status, String((data && data.error) || ''));
+            } catch (e) {
+                failure = ['network', 'No answer, so it may not have been sent. Check your connection and try again.'];
+            }
+            track('volunteer_request_sent', failure ? { ok: false, reason: failure[0] } : { ok: true });
+            if (window.turnstile) window.turnstile.reset(askWidget);   // a token works once
+            if (seq !== askSeq) return;
+            $('volAskSend').disabled = false;
+            if (failure) { askStatus(failure[1], 'err'); return; }
+            askStatus('', '');
+            askForm.hidden = true;
+            $('volAskDone').hidden = false;
+            askStep(2);
+            const address = document.createElement('strong');
+            address.textContent = email.toLowerCase();
+            $('volAskDoneText').replaceChildren('Request sent for ', address, `. A volunteer lead has to approve it. We won't email you, so try signing in again in a day or two. No code means it isn't approved yet. After 30 days, ask again.`);
+            $('volAskDoneText').focus();
+        }
+        if (askForm) {
+            askForm.addEventListener('submit', (e) => { e.preventDefault(); if (!$('volAskSend').disabled) askSend(); });
+            ['volAskName', 'volAskEmail'].forEach((id) => { $(id).addEventListener('input', () => askMark(id, false)); });
+            $('volAskAgain').addEventListener('click', () => {
+                askStep(1);
+                $('volAskDone').hidden = true;
+                askForm.hidden = false;
+                $('volAskEmail').focus();
+                $('volAskEmail').select();
+            });
+        }
+        // --- end ask for access ---
 
         function renderSignedIn(who) {
             $('volEmail').textContent = typeof who.email === 'string' ? who.email : '';
@@ -6681,6 +7301,7 @@ html {
             else track('volunteer_signin_click', {}, TRACK_LEAVING);
             Volunteer.signIn();
         });
+        $('volOutSignOut').addEventListener('click', () => $('volSignOut').click());
         $('volSignOut').addEventListener('click', function () {
             medsLeave(async function () {
                 // A kennel change still waiting goes out first; it needs the sign-in. When one did not
@@ -6706,7 +7327,10 @@ html {
                 const result = await Volunteer.call('guidelines.accept', { version: GUIDELINES_VERSION });
                 track('volunteer_guidelines_accept', { ok: true });
                 renderGuidelines({ current: GUIDELINES_VERSION, accepted: result && result.accepted === true });
-                if (result && result.accepted === true) medsUnlock();
+                if (result && result.accepted === true) {
+                    medsUnlock();
+                    if (role !== 'volunteer') raOpen(true);   // the volunteer list waits for the guidelines
+                }
             } catch (e) {
                 track('volunteer_guidelines_accept', { ok: false });
                 if (e && e.code === 'signed_out') { renderSignedOut(true); return; }
@@ -6736,6 +7360,7 @@ html {
         document.addEventListener('visibilitychange', function () {
             if (document.visibilityState !== 'visible' || $('volIn').hidden || !lists) return;
             if (tile === 'kennels') kaOpen();
+            if (tile === 'people') raOpen(true);
             if (listState === 'ready' && Date.now() - lists.at > REFRESH_MS) loadLists(true);
         });
 
