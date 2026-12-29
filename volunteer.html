@@ -1430,7 +1430,10 @@
 .vol-card.vol-id p { margin: 0; }
 .vol-id .vol-btn { width: auto; min-height: 48px; padding: 8px 0 8px 14px; border: none; color: var(--accent); }
 .vol-id .vol-btn:hover { text-decoration: underline; }
-.vol-who { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.vol-who { flex: 1 1 0; min-width: 0; }
+.vol-card .vol-who h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.vol-who h2[hidden] { display: none; }
+.vol-who h2:not([hidden]) + p strong { font-weight: 400; color: var(--text-muted); }
 .vol-id p:has(> .vol-back[hidden]) { display: none; }
 #volNotice { margin: 0 0 18px; padding: 12px 14px; background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); border-radius: 8px; }
 #volNotice[hidden] { display: none; }
@@ -1474,6 +1477,23 @@
 #uploadJobs { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
 #uploadJobs h3 { font-size: 1rem; margin: 0 0 4px; }
 #volSheets .vol-sheets-more { margin-top: 14px; }
+#sheetBoardPanel { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+#sheetBoardPanel h3 { font-size: 1rem; margin: 0 0 4px; }
+#sheetBoardPanel[hidden] { display: none; }
+/* On the welcome: which walk sheets are due. The whole notice is one button. */
+#volSheetsDue {
+    width: 100%; min-height: 52px; margin: 0 0 12px; padding: 8px 14px; box-sizing: border-box; cursor: pointer;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; text-align: left;
+    font: inherit; font-weight: 700; line-height: 1.3; text-wrap: pretty;
+    background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); border-radius: 12px;
+}
+#volSheetsDue[hidden] { display: none; }
+#volSheetsDue > i:first-child { font-size: 1.25rem; }
+#volSheetsDue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) { #volSheetsDue:hover { border-color: currentColor; } }
+/* The way back to the welcome, above the tiles while a tool is open. */
+.vol-btn#volHome { width: auto; margin: -8px 0 4px; padding: 8px 14px 8px 0; border: none; color: var(--accent); }
+.vol-btn#volHome:hover { text-decoration: underline; }
 
 /* "Your uploads" (partials/sheet_jobs.html), on upload.html and volunteer.html. Plain CSS. */
 .ghost-btn {
@@ -1513,6 +1533,46 @@
 .job-row.ask .job-state { font-weight: 600; }
 .job-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .job-actions .ghost-btn { min-height: 48px; }
+/* "Pavilion sheets" (partials/sheet_board.html), on upload.html and volunteer.html. Plain CSS.
+   Five fixed rows, never interactive. The
+   meaning is in the words and the dot's shape (filled = a sheet from today,
+   ring = an earlier one, dashed ring = none), never in colour alone. */
+.board { list-style: none; margin: 0; padding: 0; }
+.board-row {
+    display: grid; grid-template-columns: 14px 1.4em 1fr; column-gap: 10px; align-items: start;
+    padding: 10px 0; min-height: 2.9em; box-sizing: border-box; line-height: 1.4;
+}
+.board-row + .board-row { border-top: 1px solid var(--border); }
+/* Centred on the FIRST line (letter and primary words), not on the whole
+   row: rows with a second line would otherwise push the dot down. The
+   first line box is 1.4em tall (the row's line-height), so its middle is
+   0.7em down; the 12px dot starts 6px above that. */
+.board-dot { width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; margin-top: calc(0.7em - 6px); border: 2px solid var(--text-muted); }
+.board-row[data-state="today"] .board-dot { background: var(--success-text); border-color: var(--success-text); }
+.board-row[data-state="stale"] .board-dot { border-color: var(--warning-text); }
+.board-row[data-state="none"] .board-dot,
+.board-row[data-state="loading"] .board-dot { border-style: dashed; }
+.board-letter { font-weight: 700; }
+.board-text { min-width: 0; }
+.board-primary { display: block; }
+.board-row[data-state="today"] .board-primary { color: var(--success-text); }
+.board-row[data-state="stale"] .board-primary { color: var(--warning-text); }
+.board-row[data-state="loading"] .board-primary,
+.board-row[data-state="none"] .board-primary { color: var(--text-muted); }
+.board-second, .board-note { display: block; color: var(--text-muted); font-size: 0.85rem; }
+.board-note[hidden], .board-second:empty { display: none; }
+.board-msg { margin: 10px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.85rem; }
+.board-msg[hidden] { display: none; }
+.board-msg .ghost-btn { min-height: 44px; }
+/* A sheet that just landed flashes its row. */
+.row-flash-success { animation: row-flash-success-anim 1.5s ease-out; }
+@keyframes row-flash-success-anim {
+    0% { background-color: var(--success-bg); outline: 2px solid var(--success-border); }
+    100% { background-color: transparent; outline: 2px solid transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .row-flash-success { animation: none; }
+}
 /* The Volunteers page's color tiles, and the Kennels and Admins screens (partials/kennel_admin.html
    draws the nodes). Plain CSS, included in volunteer.html's styles block. The tiles look like the
    notes pop-up's tabs (.notes-tabs in index.html). Controls are 48px with 16px text at every
@@ -1969,27 +2029,64 @@ html {
 /* Short screens (landscape, or the keyboard is open): the bar would cover the field being filled. */
 .keyboard .meds-bar.sticky { position: static; }
 @media (max-height: 480px) { .meds-bar.sticky { position: static; } }
-/* The welcome: the video's picture is 9:16. On a phone, before play, it is a window on Dorothy's
-   face, so the tools below are on the first screen. */
-.vol-card.vol-hero.vol-tour { padding: 20px; margin-bottom: 16px; }
-.vol-tour[hidden], .tour-play[hidden], .tour-stage video[hidden] { display: none; }
-.vol-card.vol-tour h2 { margin-bottom: 12px; }
-.tour-stage { margin: 0 auto; border-radius: 14px; overflow: hidden; background: #0d1117; aspect-ratio: 4 / 3; }
-.tour-play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: none; cursor: pointer; font-family: inherit; }
-.tour-play img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 47%; }
+/* The tools on the welcome: large cards with a line on what each is for. Two or three to a row; a
+   volunteer's three are full-width rows on a phone. Once one is open they are the slim tabs of
+   partials/kennel_admin_css.html again. */
+.vol-tab-about { display: none; }
+#volTabs.home { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 18px; }
+#volTabs.home [role="tab"] {
+    grid-column: span 2; min-width: 0; min-height: 0; padding: 14px;
+    grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; justify-content: stretch; justify-items: start; align-content: start; gap: 0 10px;
+    text-align: left; border: 1px solid color-mix(in srgb, var(--tile) 32%, transparent); border-radius: 16px;
+}
+#volTabs.home[data-count="5"] [role="tab"]:nth-child(-n+2) { grid-column: span 3; }
+#volTabs.home [role="tab"] > i {
+    display: grid; place-items: center; width: 42px; height: 42px; grid-area: 1 / 1; justify-self: start;
+    border-radius: 12px; font-size: 1.2rem; line-height: 1; background: color-mix(in srgb, var(--tile) 24%, transparent);
+}
+#volTabs.home .vol-tab-name { grid-area: 2 / 1 / auto / -1; margin-top: 10px; font-size: 1.25rem; line-height: 1.1; text-align: left; }
+#volTabs.home .vol-tab-about { display: block; grid-area: 3 / 1 / auto / -1; margin-top: 4px; font-size: 0.85rem; line-height: 1.3; color: color-mix(in srgb, var(--text) 60%, var(--text-muted)); }
+#volTabs.home .vol-tab-count {
+    grid-area: 1 / 2; align-self: start; justify-self: end; min-width: 28px; box-sizing: border-box; padding: 4px 8px;
+    border-radius: 999px; font-size: 1rem; line-height: 1.25; text-align: center; background: var(--accent); color: var(--on-accent);
+}
+@media (hover: hover) { #volTabs.home [role="tab"]:hover { border-color: var(--tile); } }
+@media (max-width: 460px) {
+    #volTabs.home [role="tab"], #volTabs.home[data-count="5"] [role="tab"] { grid-column: span 3; padding: 11px 12px; }
+    #volTabs.home[data-count="5"] [role="tab"]:first-child { grid-column: 1 / -1; }
+    #volTabs.home [role="tab"] > i { width: 36px; height: 36px; border-radius: 10px; font-size: 1.05rem; }
+    #volTabs.home .vol-tab-name { margin-top: 7px; font-size: 1.2rem; }
+    #volTabs.home .vol-tab-about { margin-top: 2px; font-size: 0.8rem; }
+    #volTabs.home[data-count="3"] [role="tab"] { grid-column: 1 / -1; grid-template-rows: auto auto; column-gap: 14px; padding: 14px; }
+    #volTabs.home[data-count="3"] [role="tab"] > i { grid-area: 1 / 1 / 3 / 2; align-self: center; width: 46px; height: 46px; font-size: 1.3rem; }
+    #volTabs.home[data-count="3"] .vol-tab-name { grid-area: 1 / 2; margin: 0; font-size: 1.35rem; }
+    #volTabs.home[data-count="3"] .vol-tab-about { grid-area: 2 / 2; font-size: 0.9rem; }
+    #volTabs.home[data-count="3"] .vol-tab-count { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+}
+/* The tour: a strip with a small picture of Dorothy. All of it plays the video, but for "Read it
+   instead". The video's picture is 9:16. */
+.vol-card.vol-tour { position: relative; display: grid; grid-template-columns: 100px 1fr; gap: 0 16px; padding: 14px; }
+.vol-tour[hidden], .vol-card.vol-tour[hidden], .tour-play[hidden], .tour-stage video[hidden] { display: none; }
+.vol-card.vol-tour h2 { margin: 0 0 4px; }
+.vol-card.vol-tour p { margin: 0 0 4px; line-height: 1.4; }
+.tour-stage { grid-row: 1 / 3; height: 116px; border-radius: 12px; overflow: hidden; background: #0d1117; }
+.tour-play { display: grid; place-items: center; place-content: center; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; font-family: inherit; }
+.tour-play::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.tour-play img { grid-area: 1 / 1; display: block; width: 142px; max-width: none; height: 116px; object-fit: cover; object-position: 50% 55%; }
 /* The same in both themes: it sits on the picture. */
-.tour-label { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: rgba(13, 17, 23, 0.88); color: #fff; font-size: 1rem; font-weight: 700; white-space: nowrap; }
-.tour-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-.tour-play:focus-visible .tour-label { outline: 2px solid #fff; }
-@media (hover: hover) { .tour-play:hover .tour-label { background: #0d1117; } }
+.tour-label { grid-area: 1 / 1; align-self: end; margin-bottom: 6px; display: grid; place-items: center; width: 34px; height: 34px; font-size: 0.85rem; border-radius: 50%; background: rgba(13, 17, 23, 0.88); color: #fff; }
+.tour-play:focus-visible { outline: none; }
+.tour-play:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) { .tour-play:hover .tour-label { background: var(--accent); color: var(--on-accent); } }
 .tour-stage video { display: block; width: 100%; height: 100%; background: #0d1117; }
 /* At most 640px or 80% of the screen tall, set through the width so the picture keeps its shape. */
-.vol-tour.open .tour-stage { aspect-ratio: 9 / 16; width: min(100%, 360px, 45vh); width: min(100%, 360px, 45svh); }
-.vol-card .tour-lead { display: none; margin-bottom: 10px; line-height: 1.5; }
-.vol-tour .vol-fine { margin: 8px 0 0; }
-.tour-status { margin: 8px 0 0; color: var(--danger-text); }
+.vol-card.vol-tour.open:not([hidden]) { display: block; }
+.vol-tour.open .tour-stage { height: auto; margin: 0 auto 12px; aspect-ratio: 9 / 16; width: min(100%, 360px, 45vh); width: min(100%, 360px, 45svh); }
+.tour-status { color: var(--danger-text); }
 .tour-status:empty { display: none; }
-.tour-read > summary { display: inline-flex; align-items: center; min-height: 48px; margin-bottom: -10px; color: var(--accent); font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+.tour-read { position: relative; z-index: 1; grid-column: 2; justify-self: start; }
+.tour-read[open] { grid-column: 1 / -1; }
+.tour-read > summary { display: inline-flex; align-items: center; min-height: 48px; margin: -8px 0 -12px; color: var(--accent); font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
 .tour-read > summary::-webkit-details-marker { display: none; }
 .tour-read > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .tour-read[open] { text-align: left; }
@@ -1997,15 +2094,6 @@ html {
 .tour-script { margin: 0; padding-left: 1.4em; line-height: 1.5; }
 .tour-script li { margin-bottom: 8px; }
 .tour-script span { display: block; color: var(--text-muted); font-size: 0.9rem; }
-@media (min-width: 620px) {
-    .vol-tour:not(.open) { display: grid; grid-template-columns: 230px 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 26px; text-align: left; }
-    .vol-tour[hidden] { display: none; }
-    .vol-tour:not(.open) .tour-stage { grid-area: 1 / 1 / -1 / 2; width: 100%; aspect-ratio: 9 / 16; align-self: start; }
-    .vol-tour:not(.open) h2 { grid-area: 2 / 2; }
-    .vol-tour:not(.open) .tour-words { grid-area: 3 / 2; }
-    .vol-card .tour-lead { display: block; }
-    .vol-tour:not(.open) .vol-fine { margin-left: 0; }
-}
 
     </style></head><body><a class=skip-link href=#main-content>Skip to main content</a><style>
     @font-face {
@@ -2519,7 +2607,7 @@ html {
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div id=volOut hidden><div class="vol-card vol-hero" id=volHero><span class=vol-badge aria-hidden=true><i class="fas fa-id-badge" id=volOutIcon></i></span><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><ul class=vol-inside id=volInside aria-label="What volunteers can use"><li><i class="fas fa-pills" aria-hidden=true></i> Med slips</li><li><i class="fas fa-clipboard-list" aria-hidden=true></i> Walk sheets</li><li><i class="fas fa-house" aria-hidden=true></i> Adopt pending</li></ul><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><button type=button class="vol-btn quiet" id=volOutSignOut hidden>Sign out</button><p class=vol-fine id=volOutFine style=margin-top:12px>Codes go only to approved addresses. The next page always says a code was sent, even when it wasn't. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><p class=vol-or id=volOr><span>New here?</span></p><div class=vol-card id=volAsk><h2 id=volAskTitle>Ask for access</h2><p>For current CACC volunteers. A volunteer lead checks each request.</p><ol class=vol-steps id=volAskSteps data-at=1><li><i class="fas fa-paper-plane" aria-hidden=true></i> You ask</li><li><i class="fas fa-user-check" aria-hidden=true></i> A lead approves</li><li><i class="fas fa-right-to-bracket" aria-hidden=true></i> You sign in</li></ol><form id=volAskForm novalidate><div class=vol-fields><div class=vol-field><label for=volAskName>Your name</label><input class=ka-input type=text id=volAskName name=name autocomplete=name maxlength=60 required aria-describedby=volAskNameError><p class=vol-field-error id=volAskNameError hidden>Enter your name: letters, spaces, periods, commas, apostrophes and hyphens.</p></div><div class=vol-field><label for=volAskEmail>Your email address</label><input class=ka-input type=email id=volAskEmail name=email autocomplete=email autocapitalize=off spellcheck=false maxlength=254 required aria-describedby="volAskHint volAskEmailError"><p class=vol-fine id=volAskHint>Use the exact address you will sign in with.</p><p class=vol-field-error id=volAskEmailError hidden>Enter a full email address, like name@example.org.</p></div></div><p class=vol-fine>The site's maintainer and its volunteer administrators see both. See the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p><p class="vol-status err" id=volAskBlocked hidden>The security check didn't load, so a request can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then reload this page.</p><div id=volAskCheck></div><button type=submit class="vol-btn line" id=volAskSend><i class="fas fa-paper-plane" aria-hidden=true></i> Ask for access</button><div class=vol-status id=volAskStatus role=status></div></form><div id=volAskDone hidden><i class="fas fa-circle-check vol-ask-tick" aria-hidden=true></i><p id=volAskDoneText tabindex=-1></p><button type=button class="vol-btn quiet" id=volAskAgain>Wrong address?</button></div></div></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><p class=vol-who><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><section class="vol-card vol-hero vol-tour" id=volTour aria-labelledby=volTourTitle hidden><h2 id=volTourTitle tabindex=-1>Welcome, volunteer</h2><div class=tour-stage id=tourStage><button type=button class=tour-play id=tourPlay><img id=tourPoster width=720 height=1280 alt><span class=tour-label><i class="fas fa-play" aria-hidden=true></i> Watch the tour, 2:09</span></button><video id=tourVideo aria-label="A tour of the volunteer area with Dorothy" controls playsinline preload=none hidden><track kind=captions srclang=en label=English src=assets/video/volunteer-intro-2026-12-28b.vtt></video></div><div class=tour-words><p class=tour-lead>Dorothy, our cartoon guide, shows you around in about two minutes. Then pick a tool below.</p><p class=vol-fine>Music, no speech. 15 MB.</p><p class=tour-status id=tourStatus role=status></p><details class=tour-read id=tourRead><summary>Read it instead</summary><p>What the video says, and what it shows. The dogs' records, meds and kennels in it are made up.</p><ol class=tour-script><li>Hi, volunteer! I'm Dorothy. Come on, I'll show you around. <span>Dorothy, a gray cartoon dog with a Chicago flag bandana, sits at the shelter's front door.</span></li><li>Open the menu and tap Volunteers. New here? Ask for access. A volunteer lead checks each request. <span>A phone shows the menu, then the form: a name, an email address and a button.</span></li><li>Approved? Tap Sign in. Enter your email to get a one-time code. Save a passkey. Next time is one tap. <span>A finger taps the Sign in button. A card asks for the email address, then shows an example code.</span></li><li>Read and accept the guidelines. What you see here stays with the team. <span>A finger taps the accept button under the guidelines.</span></li><li>Now you have three tools. Med slips show which meds a dog is on. <span>The tiles Med slips, Walk sheets and Adopt pending. Waffles, a tan dog, sits in a kennel with a purple med slip on the gate.</span></li><li>Scan the slip on the kennel. Reading it takes about 10 seconds. The number on the slip finds the dog. <span>The phone's camera photographs the slip, and the page says it is for Waffles.</span></li><li>Check every line against the photo. Flagged? Tick it if it's right, or fix it. All good? Put it on file. <span>The photo sits above the medicines read from it. One dose is marked to check, and a finger ticks it.</span></li><li>Now every signed-in volunteer sees it. On the dashboard, tap the meds pill. Go by the kennel slip, not this site. <span>The pill on Waffles's card names the kinds of medicine. Then a light falls on the paper slip.</span></li><li>Photograph a pavilion's whole walk sheet. All there and readable? Upload it. It reads the pavilion, kennels and names. <span>A phone photographs an example walk sheet for Pavilion B, with handwritten dogs' names. The page then says how many kennels it read.</span></li><li>The dashboard badges update in a few minutes. Wrong kennel? Tap the flag on the badge. More rows filled in? Upload it again. <span>A badge that says B-43 appears on a dog's card, and a finger taps its flag. Then more names are written on the sheet, and it is photographed again.</span></li><li>Adopter committed? Open the dog's notes. Switch on Adopt pending. The green strip shows for volunteers only. <span>Waffles's card gets a green strip that says Adopt pending.</span></li><li>See them all under Adopt pending. It clears when the dog leaves, or after 30 days. <span>The list of dogs. Then Waffles walks out of the shelter into the sunset.</span></li><li>Admins OK kennel moves and new volunteers. Right means yes. Left means no. <span>A card with a suggested kennel is swiped.</span></li><li>Shared phone? Sign out when you're done. CACC staff and records always come first. Thanks for showing up! <span>Dorothy at the front door at dusk. The end card says this is an independent project by a CACC volunteer, not officially affiliated with CACC.</span></li></ol></details></div></section><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span></button><button type=button role=tab id=volTab-people data-tile=people aria-controls=volPeople aria-selected=false hidden><i class="fas fa-users" aria-hidden=true></i><span class=vol-tab-name>Volunteers</span> <span class=vol-tab-count id=volPeopleCount hidden></span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span></button><button type=button role=tab id=volTab-sheets data-tile=sheets aria-controls=volSheets aria-selected=false><i class="fas fa-clipboard-list" aria-hidden=true></i><span class=vol-tab-name>Walk sheets</span> <span class=vol-tab-count id=volSheetCount hidden></span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span></button></div><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volPeople role=tabpanel aria-labelledby=volTab-people hidden><h2 class=visually-hidden id=volPeopleTitle tabindex=-1>Volunteers</h2><div id=raStatus></div><div class=ka-line id=raDone></div><div id=raPanels hidden><div class=ra-copy id=raCopy></div><h3 class=ka-sub>Asking for access</h3><p class=ra-warn><i class="fas fa-phone" aria-hidden=true></i> Anyone can type any name. Reach the person the way you normally do, and have them tell you the exact email address they entered.</p><ul class=ka-list id=raWaiting></ul><p class=ka-muted id=raNone hidden>No requests right now.</p><h3 class=ka-sub>On the list <span class=ka-id id=raCount></span></h3><div class=ra-meter aria-hidden=true><span id=raMeter></span></div><ul class=ka-list id=raList></ul><p class=ka-muted id=raEmpty hidden>Nobody yet. The owner isn't listed.</p></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volSheets role=tabpanel aria-labelledby=volTab-sheets hidden><h2 id=volSheetsTitle tabindex=-1>Walk sheets</h2><p id=suOff hidden>Uploading from here isn't available yet.</p><div id=suGate hidden><p>To upload walk sheets, read and accept the volunteer guidelines first.</p><button type=button class=vol-btn id=suToGuidelines>Go to the guidelines</button></div><div id=suForm hidden><p>Photograph a pavilion's walk sheet. We read the pavilion, the kennels and the names, then update the location badges on the dashboard. Upload again whenever more rows are filled in.</p><input type=file accept=image/* id=suFile hidden><div id=suPick><button type=button class=vol-btn id=suSnap><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet</button><button type=button class="vol-btn quiet" id=suChoose><i class="fas fa-image" aria-hidden=true></i> Choose from library</button></div><div id=suCheck hidden><img id=suPhoto alt="The photo you're about to upload"><p>Check the whole sheet is in the photo and readable.</p><button type=button class=vol-btn id=suSend><i class="fas fa-upload" aria-hidden=true></i> Upload sheet</button><button type=button class="vol-btn quiet" id=suAgain>Choose another photo</button></div><div class=vol-status id=suStatus></div><p id=suElsewhere hidden><a href=upload.html>Open the public upload page</a></p><p class="vol-fine vol-sheets-more">Uploads are logged with your account. By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</p></div><section id=uploadJobs aria-labelledby=uploadJobsTitle hidden><h3 id=uploadJobsTitle>Your uploads</h3><div id=uploadJobsList></div></section><p class="vol-fine vol-sheets-more"><a href=upload.html#sheetBoardPanel>When was each pavilion's sheet last uploaded?</a></p></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets. They also approve and remove volunteers, so they see volunteers' names and email addresses.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They must be an approved volunteer first: see Volunteers.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div><button type=button class="vol-btn quiet" id=volTourBack hidden><i class="fas fa-play" aria-hidden=true></i> Watch the tour</button></div></div><div class=footer><span>Last Updated: December 28, 2026 08:22 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class="vol-wrap ph-no-capture" id=volRoot><p class=visually-hidden id=volLive role=status></p><h1 class=vol-title id=volTitle><i class="fas fa-id-badge" aria-hidden=true></i> Volunteers</h1><p class=vol-intro id=volIntro>Sign in to see what is shared with the volunteer team only.</p><div class=vol-card id=volLoading role=status>Checking whether you are signed in…</div><div id=volOut hidden><div class="vol-card vol-hero" id=volHero><span class=vol-badge aria-hidden=true><i class="fas fa-id-badge" id=volOutIcon></i></span><h2 id=volOutTitle>Volunteer sign-in</h2><p id=volOutText>For current CACC volunteers. You sign in with your email address: a one-time code is sent to it, and you can save a passkey so the next sign-in is a tap.</p><ul class=vol-inside id=volInside aria-label="What volunteers can use"><li><i class="fas fa-pills" aria-hidden=true></i> Med slips</li><li><i class="fas fa-clipboard-list" aria-hidden=true></i> Walk sheets</li><li><i class="fas fa-house" aria-hidden=true></i> Adopt pending</li></ul><button type=button class=vol-btn id=volSignIn><i class="fas fa-right-to-bracket" aria-hidden=true></i> <span id=volSignInLabel>Sign in</span></button><button type=button class="vol-btn quiet" id=volOutSignOut hidden>Sign out</button><p class=vol-fine id=volOutFine style=margin-top:12px>Codes go only to approved addresses. The next page always says a code was sent, even when it wasn't. Sign-in is handled by Cloudflare; see the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p></div><p class=vol-or id=volOr><span>New here?</span></p><div class=vol-card id=volAsk><h2 id=volAskTitle>Ask for access</h2><p>For current CACC volunteers. A volunteer lead checks each request.</p><ol class=vol-steps id=volAskSteps data-at=1><li><i class="fas fa-paper-plane" aria-hidden=true></i> You ask</li><li><i class="fas fa-user-check" aria-hidden=true></i> A lead approves</li><li><i class="fas fa-right-to-bracket" aria-hidden=true></i> You sign in</li></ol><form id=volAskForm novalidate><div class=vol-fields><div class=vol-field><label for=volAskName>Your name</label><input class=ka-input type=text id=volAskName name=name autocomplete=name maxlength=60 required aria-describedby=volAskNameError><p class=vol-field-error id=volAskNameError hidden>Enter your name: letters, spaces, periods, commas, apostrophes and hyphens.</p></div><div class=vol-field><label for=volAskEmail>Your email address</label><input class=ka-input type=email id=volAskEmail name=email autocomplete=email autocapitalize=off spellcheck=false maxlength=254 required aria-describedby="volAskHint volAskEmailError"><p class=vol-fine id=volAskHint>Use the exact address you will sign in with.</p><p class=vol-field-error id=volAskEmailError hidden>Enter a full email address, like name@example.org.</p></div></div><p class=vol-fine>The site's maintainer and its volunteer administrators see both. See the <a href=privacy.html#volunteer-accounts>Privacy Policy</a>.</p><p class="vol-status err" id=volAskBlocked hidden>The security check didn't load, so a request can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then reload this page.</p><div id=volAskCheck></div><button type=submit class="vol-btn line" id=volAskSend><i class="fas fa-paper-plane" aria-hidden=true></i> Ask for access</button><div class=vol-status id=volAskStatus role=status></div></form><div id=volAskDone hidden><i class="fas fa-circle-check vol-ask-tick" aria-hidden=true></i><p id=volAskDoneText tabindex=-1></p><button type=button class="vol-btn quiet" id=volAskAgain>Wrong address?</button></div></div></div><div class=vol-card id=volError hidden><h2>Couldn't check your sign-in</h2><p id=volErrorText>The volunteer service did not answer. Check your connection and try again.</p><button type=button class="vol-btn quiet" id=volRetry>Try again</button></div><div id=volIn hidden><div class="vol-card vol-id"><span class=ka-face aria-hidden=true><i class="fas fa-user"></i></span><div class=vol-who><h2 id=volWelcome tabindex=-1>Welcome, volunteer</h2><p><span class=visually-hidden>Signed in as</span> <strong id=volEmail></strong></p></div><button type=button class="vol-btn quiet" id=volSignOut>Sign out</button><p><a class=vol-back id=volBack href=./ hidden>Back to where you were</a></p></div><p id=volNotice tabindex=-1 hidden></p><button type=button id=volSheetsDue hidden><i class="fas fa-clipboard-list" aria-hidden=true></i> <span id=volSheetsDueText></span> <i class="fas fa-chevron-right" aria-hidden=true></i></button><button type=button class="vol-btn quiet" id=volHome hidden><i class="fas fa-chevron-left" aria-hidden=true></i> Volunteer home</button><div class=vol-tabs id=volTabs role=tablist aria-label="Volunteer tools"><button type=button role=tab id=volTab-kennels data-tile=kennels aria-controls=volKennels aria-selected=false hidden><i class="fas fa-warehouse" aria-hidden=true></i><span class=vol-tab-name>Kennels</span> <span class=vol-tab-count id=volKennelCount hidden></span> <span class=vol-tab-about>Check reported moves</span></button><button type=button role=tab id=volTab-people data-tile=people aria-controls=volPeople aria-selected=false hidden><i class="fas fa-users" aria-hidden=true></i><span class=vol-tab-name>Volunteers</span> <span class=vol-tab-count id=volPeopleCount hidden></span> <span class=vol-tab-about>Approve new people</span></button><button type=button role=tab id=volTab-meds data-tile=meds aria-controls=volMeds aria-selected=false><i class="fas fa-pills" aria-hidden=true></i><span class=vol-tab-name>Med slips</span> <span class=vol-tab-about>Scan a kennel's slip</span></button><button type=button role=tab id=volTab-sheets data-tile=sheets aria-controls=volSheets aria-selected=false><i class="fas fa-clipboard-list" aria-hidden=true></i><span class=vol-tab-name>Walk sheets</span> <span class=vol-tab-count id=volSheetCount hidden></span> <span class=vol-tab-about>Photograph a sheet</span></button><button type=button role=tab id=volTab-adopt data-tile=adopt aria-controls=volPending aria-selected=false><i class="fas fa-house" aria-hidden=true></i><span class=vol-tab-name>Adopt pending</span> <span class=vol-tab-about>Dogs with an adopter</span></button><button type=button role=tab id=volTab-admins data-tile=admins aria-controls=volAdmins aria-selected=false hidden><i class="fas fa-user-shield" aria-hidden=true></i><span class=vol-tab-name>Admins</span> <span class=vol-tab-about>Add or remove one</span></button></div><section class="vol-card vol-tour" id=volTour aria-labelledby=volTourTitle hidden><div class=tour-stage id=tourStage><button type=button class=tour-play id=tourPlay aria-label="Watch the tour, 2:09"><img id=tourPoster width=720 height=1280 alt><span class=tour-label><i class="fas fa-play" aria-hidden=true></i></span></button><video id=tourVideo aria-label="A tour of the volunteer area with Dorothy" controls playsinline preload=none hidden><track kind=captions srclang=en label=English src=assets/video/volunteer-intro-2026-12-28b.vtt></video></div><div class=tour-words><h2 id=volTourTitle>Watch the tour</h2><p>New here? Dorothy shows you around.</p><p class=vol-fine>2:09, music only, 15 MB</p><p class=tour-status id=tourStatus role=status></p></div><details class=tour-read id=tourRead><summary>Read it instead</summary><p>What the video says, and what it shows. The dogs' records, meds and kennels in it are made up.</p><ol class=tour-script><li>Hi, volunteer! I'm Dorothy. Come on, I'll show you around. <span>Dorothy, a gray cartoon dog with a Chicago flag bandana, sits at the shelter's front door.</span></li><li>Open the menu and tap Volunteers. New here? Ask for access. A volunteer lead checks each request. <span>A phone shows the menu, then the form: a name, an email address and a button.</span></li><li>Approved? Tap Sign in. Enter your email to get a one-time code. Save a passkey. Next time is one tap. <span>A finger taps the Sign in button. A card asks for the email address, then shows an example code.</span></li><li>Read and accept the guidelines. What you see here stays with the team. <span>A finger taps the accept button under the guidelines.</span></li><li>Now you have three tools. Med slips show which meds a dog is on. <span>The tiles Med slips, Walk sheets and Adopt pending. Waffles, a tan dog, sits in a kennel with a purple med slip on the gate.</span></li><li>Scan the slip on the kennel. Reading it takes about 10 seconds. The number on the slip finds the dog. <span>The phone's camera photographs the slip, and the page says it is for Waffles.</span></li><li>Check every line against the photo. Flagged? Tick it if it's right, or fix it. All good? Put it on file. <span>The photo sits above the medicines read from it. One dose is marked to check, and a finger ticks it.</span></li><li>Now every signed-in volunteer sees it. On the dashboard, tap the meds pill. Go by the kennel slip, not this site. <span>The pill on Waffles's card names the kinds of medicine. Then a light falls on the paper slip.</span></li><li>Photograph a pavilion's whole walk sheet. All there and readable? Upload it. It reads the pavilion, kennels and names. <span>A phone photographs an example walk sheet for Pavilion B, with handwritten dogs' names. The page then says how many kennels it read.</span></li><li>The dashboard badges update in a few minutes. Wrong kennel? Tap the flag on the badge. More rows filled in? Upload it again. <span>A badge that says B-43 appears on a dog's card, and a finger taps its flag. Then more names are written on the sheet, and it is photographed again.</span></li><li>Adopter committed? Open the dog's notes. Switch on Adopt pending. The green strip shows for volunteers only. <span>Waffles's card gets a green strip that says Adopt pending.</span></li><li>See them all under Adopt pending. It clears when the dog leaves, or after 30 days. <span>The list of dogs. Then Waffles walks out of the shelter into the sunset.</span></li><li>Admins OK kennel moves and new volunteers. Right means yes. Left means no. <span>A card with a suggested kennel is swiped.</span></li><li>Shared phone? Sign out when you're done. CACC staff and records always come first. Thanks for showing up! <span>Dorothy at the front door at dusk. The end card says this is an independent project by a CACC volunteer, not officially affiliated with CACC.</span></li></ol></details></section><div class=vol-card id=volKennels role=tabpanel aria-labelledby=volTab-kennels hidden><h2 class=visually-hidden id=volKennelsTitle tabindex=-1>Kennels</h2><p class="ka-line err" id=kaNote tabindex=-1></p><div id=kaStatus></div><div id=kaPanels hidden><div class=ka-bar><div class="vol-tabs sub" id=kaTabs role=tablist aria-label=Kennels><button type=button role=tab id=kaTab-review aria-controls=kaPanel-review aria-selected=true><span class=vol-tab-name>To review</span></button><button type=button role=tab id=kaTab-find aria-controls=kaPanel-find aria-selected=false tabindex=-1><span class=vol-tab-name>Find a dog</span></button><button type=button role=tab id=kaTab-sheets aria-controls=kaPanel-sheets aria-selected=false tabindex=-1><span class=vol-tab-name>Sheets</span></button></div><button type=button class=ka-refresh id=kaRefresh aria-label=Refresh title=Refresh><i class="fas fa-rotate-right" aria-hidden=true></i></button></div><div class=ka-panel id=kaPanel-review role=tabpanel aria-labelledby=kaTab-review><div class=ka-pile-head id=kaPileHead hidden><p id=kaPile></p><p id=kaSwipeHint hidden>Swipe right for yes, left for no</p></div><div class=ka-deck><div class=ka-under id=kaUnder aria-hidden=true hidden></div><ul class=ka-list id=kaCards></ul></div><button type=button class="ka-btn plain ka-skip" id=kaSkip hidden><i class="fas fa-forward-step" aria-hidden=true></i> Skip for now</button><p class=ka-empty id=kaEmpty hidden><i class="fas fa-circle-check" aria-hidden=true></i> Nothing to review. New reports show up here.</p><div id=kaDoneBox hidden><h3 class=ka-sub>Just done</h3><ul class=ka-list id=kaDone></ul></div></div><div class=ka-panel id=kaPanel-find role=tabpanel aria-labelledby=kaTab-find hidden><label class=ka-label for=kaSearch>Search by name or ID.</label><div class=ka-searchbox><i class="fas fa-magnifying-glass" aria-hidden=true></i><input class=ka-input type=search id=kaSearch autocomplete=off autocapitalize=off spellcheck=false></div><h3 class=ka-sub id=kaFindTitle>Corrections in effect</h3><ul class=ka-list id=kaFound></ul><p class=ka-line id=kaFindNote></p></div><div class=ka-panel id=kaPanel-sheets role=tabpanel aria-labelledby=kaTab-sheets hidden><ul class=ka-list id=kaSheetList></ul></div></div></div><div class=vol-card id=volPeople role=tabpanel aria-labelledby=volTab-people hidden><h2 class=visually-hidden id=volPeopleTitle tabindex=-1>Volunteers</h2><div id=raStatus></div><div class=ka-line id=raDone></div><div id=raPanels hidden><div class=ra-copy id=raCopy></div><h3 class=ka-sub>Asking for access</h3><p class=ra-warn><i class="fas fa-phone" aria-hidden=true></i> Anyone can type any name. Reach the person the way you normally do, and have them tell you the exact email address they entered.</p><ul class=ka-list id=raWaiting></ul><p class=ka-muted id=raNone hidden>No requests right now.</p><h3 class=ka-sub>On the list <span class=ka-id id=raCount></span></h3><div class=ra-meter aria-hidden=true><span id=raMeter></span></div><ul class=ka-list id=raList></ul><p class=ka-muted id=raEmpty hidden>Nobody yet. The owner isn't listed.</p></div></div><div class=vol-card id=volMeds role=tabpanel aria-labelledby=volTab-meds><h2 id=volMedsTitle tabindex=-1>Med slips</h2><div class=meds-panel id=medsPanel></div><div class=meds-bar id=medsBar hidden></div><p class=visually-hidden id=medsLive role=status></p><input type=file accept=image/* id=medsFile hidden></div><div class=vol-card id=volSheets role=tabpanel aria-labelledby=volTab-sheets hidden><h2 id=volSheetsTitle tabindex=-1>Walk sheets</h2><p id=suOff hidden>Uploading from here isn't available yet.</p><div id=suGate hidden><p>To upload walk sheets, read and accept the volunteer guidelines first.</p><button type=button class=vol-btn id=suToGuidelines>Go to the guidelines</button></div><div id=suForm hidden><p>Photograph a pavilion's walk sheet. We read the pavilion, the kennels and the names, then update the location badges on the dashboard. Upload again whenever more rows are filled in.</p><input type=file accept=image/* id=suFile hidden><div id=suPick><button type=button class=vol-btn id=suSnap><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet</button><button type=button class="vol-btn quiet" id=suChoose><i class="fas fa-image" aria-hidden=true></i> Choose from library</button></div><div id=suCheck hidden><img id=suPhoto alt="The photo you're about to upload"><p>Check the whole sheet is in the photo and readable.</p><button type=button class=vol-btn id=suSend><i class="fas fa-upload" aria-hidden=true></i> Upload sheet</button><button type=button class="vol-btn quiet" id=suAgain>Choose another photo</button></div><div class=vol-status id=suStatus></div><p id=suElsewhere hidden><a href=upload.html>Open the public upload page</a></p><p class="vol-fine vol-sheets-more">Uploads are logged with your account. By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</p></div><section id=uploadJobs aria-labelledby=uploadJobsTitle hidden><h3 id=uploadJobsTitle>Your uploads</h3><div id=uploadJobsList></div></section><section id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h3 id=sheetBoardTitle>Pavilion sheets</h3><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class=board-msg id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section></div><div class=vol-card id=volPending role=tabpanel aria-labelledby=volTab-adopt hidden><h2>Adopt pending now</h2><p class=vol-fine>Dogs a volunteer marked because an adopter has committed and is waiting on pickup or spay/neuter. Set or clear it from a dog's notes on the <a href=./ >dashboard</a>. A mark clears when the dog leaves, or after 30 days.</p><ul class=vol-pending id=volPendingList></ul><div class=vol-status id=volPendingStatus role=status aria-live=polite></div><button type=button class="vol-btn quiet" id=volPendingRetry hidden>Try again</button></div><div class=vol-card id=volAdmins role=tabpanel aria-labelledby=volTab-admins hidden><h2 id=volAdminsTitle tabindex=-1>Administrators</h2><p>Administrators approve reported kennel changes, correct kennels and put back earlier walk sheets. They also approve and remove volunteers, so they see volunteers' names and email addresses.</p><form id=kaAdminForm novalidate><label class=ka-label for=kaAdminEmail>Their sign-in email</label><input class=ka-input type=email id=kaAdminEmail autocomplete=off autocapitalize=off spellcheck=false maxlength=254><div class=ka-actions><button type=submit class="ka-btn primary">Add administrator</button></div></form><p class=vol-fine>They must be an approved volunteer first: see Volunteers.</p><div class=ka-line id=kaAdminStatus></div><p id=kaAdminNote></p><ul class=ka-list id=kaAdminList></ul></div><div class=vol-card id=volGuidelines><details class=vol-fold id=volFold open><summary id=volFoldSummary><h2 id=volGuidelinesTitle>Volunteer guidelines</h2></summary><ol class=vol-rules><li>This area is for current CACC volunteers. Use your own sign-in and do not share it.</li><li>Some of what you see here is not public. Do not post it, screenshot it for others, or pass it on outside the volunteer team.</li><li>Enter only what you saw or did yourself, as accurately as you can. No personal information about staff, adopters or other volunteers.</li><li>This site is unofficial. CACC staff and the shelter's own records always come first; when they differ, the shelter is right.</li><li>Changes you make here are logged with your account (who, what, when) for about 90 days, so a mistake can be traced and fixed.</li><li>Access can be removed at any time, and ends when you stop volunteering.</li></ol><button type=button class=vol-btn id=volAccept hidden>I have read these and will follow them</button><div class=vol-status id=volAcceptStatus role=status aria-live=polite></div></details></div></div></div><div class=footer><span>Last Updated: December 28, 2026 10:16 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2696,6 +2784,7 @@ html {
         //   sheet_upload_blocked      upload stopped by the security check      {reason, code, via?}
         //   sheet_upload_result       background sheet OCR finished or gave up  {pavilion, state, auto?, merged?, carried?, resolve?, kennels?, highlights?, matched?, low_rows?, throttled?, overlap?, kept?, city?, rejected?, detected?, range?, model?, poll_ms, legacy?, via?, page?}
         //   sheet_question_answered   "Which pavilion?" answered or dismissed   {choice, detected, range, via?, page?}
+        //   sheet_notice_opened       "walk sheets need new uploads" on volunteer.html's welcome tapped {due: how many pavilions it named, page}
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
         //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
@@ -3550,6 +3639,7 @@ html {
             askForget();
             tourForget();
             suForget();
+            sbForget();
             sjForget();   // what this tab follows stays stored until a sign-out (sjForgetStored)
             role = 'volunteer';
             tile = null;
@@ -3781,7 +3871,9 @@ html {
         function drawTiles() {
             const open = Object.keys(TILES).filter(mayOpen);
             $('volTabs').dataset.count = String(open.length);
-            $('volTourBack').hidden = !tile;
+            $('volTabs').classList.toggle('home', !tile);
+            $('volHome').hidden = !tile;
+            $('volWelcome').hidden = !!tile;
             Object.keys(TILES).forEach((key) => {
                 const tab = $('volTab-' + key);
                 const on = key === tile;
@@ -3790,6 +3882,15 @@ html {
                 tab.tabIndex = on || (!tile && key === open[0]) ? 0 : -1;   // the keyboard's way in
                 $(TILES[key]).hidden = !on;
             });
+            drawDue();
+        }
+        // The notice about walk sheets that are due, on the welcome only. Drawn again whenever the
+        // board is (sheetHost.boardChanged), so a sheet that was just read leaves it.
+        function drawDue() {
+            const due = tile ? [] : sbDue();
+            const focused = document.activeElement === $('volSheetsDue');
+            suDue(due);
+            if (focused && !due.length && !tile) $('volWelcome').focus({ preventScroll: true });
         }
         // Shows a section, no questions asked.
         function showTile(key) {
@@ -3799,6 +3900,7 @@ html {
             if (tile === 'kennels') kaOpen();
             if (tile === 'people') { raEl('raDone').replaceChildren(); raOpen(false); }
             if (tile === 'admins') kaLoadAdmins();
+            if (tile === 'sheets') sbRefresh(60000);
             medsSyncHold();
         }
         // The welcome, with no section open.
@@ -3809,7 +3911,7 @@ html {
             tourShow();
             medsSyncHold();
         }
-        // A tap on a tile, or (null) on "Watch the tour". An open med-slip reading or review asks first, and one being taken off
+        // A tap on a tile, or (null) on "Volunteer home". An open med-slip reading or review asks first, and one being taken off
         // a dog is waited for.
         function selectTile(key) {
             if (key === tile) return;
@@ -3817,7 +3919,7 @@ html {
             medsLeave(() => {
                 if (key) { showTile(key); return; }
                 showTour();
-                $('volTourTitle').focus({ preventScroll: true });
+                $('volWelcome').focus({ preventScroll: true });
                 window.scrollTo(0, 0);
             });
         }
@@ -7298,7 +7400,7 @@ html {
             ready: !!SHEETS_API,
             api: SHEETS_API,
             storageKey: 'caccVolunteerSheets',
-            sheetTimes: 'on the public upload page',
+            sheetTimes: 'below',
             say: (text) => announce(text),
             headers: () => ({}),
             props: (props) => Object.assign(props, { page: 'volunteers' }),
@@ -7309,11 +7411,17 @@ html {
                 $('volTab-sheets').classList.toggle('has-count', !!n);
             },
             freeFocus: (el) => el === $('suSnap'),
-            landed: () => {},
+            landed: (letter, data) => sbLanded(letter, data),
+            boardChanged: () => drawDue(),
             send: (blob, signal) => Volunteer.upload('walksheet.upload', {}, blob, signal),
             signedOut: () => renderSignedOut(true),
             needGuidelines: () => needGuidelines(),
             toGuidelines: () => toGuidelines(() => $('volSheetsTitle')),
+            openSheets: () => {
+                selectTile('sheets');
+                $('volSheetsTitle').focus({ preventScroll: true });
+                window.scrollTo(0, 0);
+            },
         };
             // ---- "Your uploads" -------------------------------------------------------
     // Follows the walk sheets sent from this tab. Shared by the public upload page (upload.html) and
@@ -7807,6 +7915,176 @@ html {
         try { sessionStorage.removeItem(sheetHost.storageKey); } catch (e) {}
     }
     // ---- end "Your uploads" ----------------------------------------------------
+            // ---- "Pavilion sheets" ----------------------------------------------------
+    // When each pavilion's sheet was last uploaded, from pavilion-worker's public /sheet-status
+    // (timestamps and counts only, never kennel data). Shared by the public upload page (upload.html)
+    // and the Volunteers page (volunteer.html): plain JavaScript, inlined in the page's own script,
+    // with no Jinja and no script tag. The five fixed rows are partials/sheet_board_rows.html; this
+    // fills in words with textContent only. Wording is by Chicago calendar day of captured_at.
+    // Needs sjClock (partials/sheet_jobs.html) and base.html's date helpers.
+    //
+    // It names its page only through `sheetHost`:
+    //   api             pavilion-worker's address
+    //   boardChanged()  the rows were drawn again: sbDue() may answer differently
+    //
+    // sbStart() binds the timer and listeners, once per page. They do nothing until sbLoad() turns the
+    // board on, and again after sbForget().
+    const SB_PAVILIONS = ['A', 'B', 'C', 'D', 'E'];
+    const SB_LOCAL_MS = 5 * 60000;    // /sheet-status lags, so a sheet that landed here wins for this long
+    const SB_REFRESH_MS = 5 * 60000;  // a tab that comes back after this asks again
+    let sbOn = false;
+    let sbTimes = null;      // pavilion -> what /sheet-status says of its sheet; null until loaded
+    let sbFailed = false;    // the latest answer was no answer
+    let sbAsked = 0;         // when the latest request left
+    let sbSeq = 0;           // numbers the requests
+    let sbShown = 0;         // the request whose answer is drawn: an earlier one is dropped
+    let sbMine = {};         // pavilion -> { info, at }: sheets this page saw land
+
+    const sbEl = (id) => document.getElementById(id);
+    const sbRow = (pav) => sbEl('sheetBoard').querySelector(`[data-pav="${pav}"]`);
+
+    function sbDayOf(ts) {
+        return isFinite(ts) ? new Date(ts).toLocaleDateString('en-CA', { timeZone: SITE_TZ }) : null;
+    }
+
+    function sbWords(info) {
+        const ts = info && info.captured_at ? Date.parse(info.captured_at) : NaN;
+        if (!isFinite(ts)) return { state: 'none', primary: 'No sheet yet', second: null };
+        const diff = siteDayDiff(sbDayOf(ts), siteToday());
+        let state = 'earlier', primary;
+        if (diff === null || diff <= 0) { state = 'today'; primary = `Today, ${sjClock(ts)}`; }
+        else if (diff === 1) primary = 'Yesterday';
+        else if (diff > PK_STALE_DAYS) { state = 'stale'; primary = `${diff} days ago, needs a new sheet`; }
+        else primary = `${diff} days ago`;
+        const carried = Number(info.carried) > 0 ? Number(info.carried) : 0;
+        const rows = Number(info.rows) > 0 ? Number(info.rows) : 0;
+        let second = null;
+        if (carried && rows > carried) {
+            const fresh = rows - carried;
+            second = { text: `${fresh} kennel${fresh === 1 ? '' : 's'} from this sheet, ${carried} carried over` };
+        } else if (carried) {
+            second = { text: `${carried} kennel${carried === 1 ? '' : 's'} carried over from an earlier sheet` };
+        } else if (/^\d{4}-\d{2}-\d{2}$/.test(info.sheet_date || '')) {
+            second = { date: info.sheet_date };
+        }
+        return { state, primary, second };
+    }
+
+    function sbInfo(pav) { return sbMine[pav] ? sbMine[pav].info : sbTimes ? sbTimes[pav] : null; }
+
+    // The pavilions that need a new sheet: 3 days old or more, or none on file. Empty until the
+    // times have loaded, so nobody is asked for a sheet on a guess.
+    function sbDue() {
+        if (!sbTimes) return [];
+        return SB_PAVILIONS.filter((pav) => ['stale', 'none'].includes(sbWords(sbInfo(pav)).state));
+    }
+
+    function sbDraw() {
+        SB_PAVILIONS.forEach((pav) => {
+            const row = sbRow(pav);
+            const w = sbTimes || sbMine[pav] ? sbWords(sbInfo(pav))
+                : sbFailed ? { state: 'none', primary: 'Not loaded', second: null }
+                    : { state: 'loading', primary: 'Loading…', second: null };
+            row.dataset.state = w.state;
+            row.querySelector('.board-primary').textContent = w.primary;
+            const second = row.querySelector('.board-second');
+            second.replaceChildren();
+            if (w.second && w.second.text) second.textContent = w.second.text;
+            else if (w.second && w.second.date) {
+                const t = document.createElement('time');
+                t.dateTime = w.second.date;
+                t.textContent = formatSiteDate(w.second.date, { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+                second.append('Sheet dated ', t);
+            }
+            const note = row.querySelector('.board-note');
+            note.textContent = sbMine[pav] ? 'From your upload' : '';
+            note.hidden = !sbMine[pav];
+        });
+        // Keep showing what we had; only an empty board says that loading failed.
+        const lost = sbFailed && !sbTimes;
+        if (lost) {
+            sbEl('boardMsgText').textContent = navigator.onLine === false
+                ? "Couldn't load sheet times while offline."
+                : "Couldn't load sheet times.";
+        }
+        sbEl('boardMsg').hidden = !lost;
+        sheetHost.boardChanged();
+    }
+
+    // Resolves to the times as drawn, or null when they didn't load. noStore bypasses the endpoint's
+    // 60 s private cache.
+    function sbLoad(noStore) {
+        if (!sheetHost.api) return Promise.resolve(null);
+        sbOn = true;
+        const seq = ++sbSeq;
+        const asked = sbAsked = Date.now();
+        return fetch(`${sheetHost.api}/sheet-status`, Object.assign({ signal: AbortSignal.timeout(15000) }, noStore ? { cache: 'no-store' } : {}))
+            .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then((data) => {
+                const pavs = data && typeof data.pavilions === 'object' && data.pavilions && !Array.isArray(data.pavilions)
+                    ? data.pavilions : null;
+                if (!pavs) throw new Error('shape');
+                if (seq > sbShown) {
+                    sbShown = seq;
+                    sbFailed = false;
+                    sbTimes = pavs;
+                    SB_PAVILIONS.forEach((pav) => {
+                        if (sbMine[pav] && asked - sbMine[pav].at >= SB_LOCAL_MS) delete sbMine[pav];
+                    });
+                    sbDraw();
+                }
+                return Object.fromEntries(SB_PAVILIONS.map((pav) => [pav, sbInfo(pav)]));
+            })
+            .catch(() => {
+                if (seq > sbShown) {
+                    sbShown = seq;
+                    sbFailed = true;
+                    sbDraw();
+                }
+                return null;
+            });
+    }
+
+    // Asks again when the last try failed or is older than `age`.
+    function sbRefresh(age) {
+        if (!sbOn) return;
+        if (sbFailed || Date.now() - sbAsked > age) sbLoad(true);
+        else sbDraw();
+    }
+
+    // A sheet this page followed was saved: show it at once, then briefly highlight its row.
+    function sbLanded(pav, data) {
+        if (!SB_PAVILIONS.includes(pav)) return;
+        const fresh = typeof data.kennels === 'number' ? data.kennels : 0;
+        const carried = typeof data.carried === 'number' ? data.carried : 0;
+        const at = Date.now();
+        sbMine[pav] = { at, info: { captured_at: new Date(at).toISOString(), sheet_date: null, carried, rows: fresh + carried } };
+        sbDraw();
+        const row = sbRow(pav);
+        row.classList.remove('row-flash-success');
+        void row.offsetWidth;  // restart the animation
+        row.classList.add('row-flash-success');
+    }
+
+    // Turns the board off and empties it. An answer still on its way is dropped.
+    function sbForget() {
+        sbOn = false;
+        sbShown = sbSeq;
+        sbTimes = null;
+        sbFailed = false;
+        sbMine = {};
+        SB_PAVILIONS.forEach((pav) => sbRow(pav).classList.remove('row-flash-success'));
+        sbDraw();
+    }
+
+    function sbStart() {
+        sbEl('boardRetry').addEventListener('click', () => { sbEl('boardMsg').hidden = true; sbLoad(true); });
+        // Words like "Today, 2:41 pm" and "Yesterday" go out of date.
+        setInterval(() => { if (sbOn && sbTimes) sbDraw(); }, 60000);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sbRefresh(SB_REFRESH_MS); });
+        window.addEventListener('online', () => { if (sbOn && sbFailed) sbLoad(true); });
+    }
+    // ---- end "Pavilion sheets" -------------------------------------------------
                 // --- walk sheet upload ---
         // The Walk sheets tile of volunteer.html: choose a photo, check it, send it with the
         // volunteer's sign-in. partials/sheet_jobs.html then follows it. Plain JavaScript with no
@@ -7815,6 +8093,7 @@ html {
         //   ready            false in a build without pavilion-worker
         //   send(blob, signal)  resolves to { job }, rejects like Volunteer.upload
         //   signedOut(), needGuidelines(), toGuidelines()
+        //   openSheets()     shows this tile, from the notice on the welcome
         // Text only, nothing stored here, and no Turnstile: the sign-in is the check.
         const SU_ABORT_MS = 120000;
         const suEl = (id) => document.getElementById(id);
@@ -7951,7 +8230,26 @@ html {
             suFail(...suReason(failure));
         }
 
+        // The welcome's notice: which pavilions need a new sheet (sbDue, partials/sheet_board.html).
+        let suDueCount = 0;
+        function suDue(letters) {
+            suDueCount = letters.length;
+            suEl('volSheetsDue').hidden = !letters.length;
+            suEl('volSheetsDueText').textContent = !letters.length ? '' : suDueWords(letters);
+        }
+        function suDueWords(letters) {
+            if (letters.length === 5) return 'All five pavilion walk sheets need new uploads!';
+            if (letters.length === 1) return `Pavilion walk sheet ${letters[0]} needs a new upload!`;
+            const last = letters[letters.length - 1];
+            const rest = letters.slice(0, -1);
+            return `Pavilion walk sheets ${rest.join(', ')}${rest.length > 1 ? ',' : ''} and ${last} need new uploads!`;
+        }
+
         function suStart() {
+            suEl('volSheetsDue').addEventListener('click', () => {
+                track('sheet_notice_opened', sheetHost.props({ due: suDueCount }));
+                sheetHost.openSheets();
+            });
             suEl('suSnap').addEventListener('click', () => suPick(true));
             suEl('suChoose').addEventListener('click', () => suPick(false));
             suEl('suAgain').addEventListener('click', () => suPick(false));
@@ -8147,13 +8445,26 @@ html {
             loadLists(false);
         }
 
+        let loadSeq = 0;   // counts loads: only the latest one draws
         async function load() {
+            const seq = ++loadSeq;
             hadFlag = Volunteer.flagged();
             clearPrivate();
             show('volLoading');
+            // Public, and only for a device that signed in before: a visitor's browser asks nothing.
+            const early = hadFlag ? sbLoad(false) : null;
             try {
-                renderSignedIn(await Volunteer.me());
+                const who = await Volunteer.me();
+                if (seq !== loadSeq) return;
+                // A moment for the sheet times, so that their notice rarely pushes the tiles down
+                // under a finger. They may also come later, or not at all.
+                const flagged = Volunteer.flagged();
+                await Promise.race([early || sbLoad(false), new Promise((resolve) => { setTimeout(resolve, 500); })]);
+                if (seq !== loadSeq) return;
+                if (flagged && !Volunteer.flagged()) { renderSignedOut(true); return; }   // signed out in another tab meanwhile
+                renderSignedIn(who);
             } catch (e) {
+                if (seq !== loadSeq) return;
                 if (e && e.code === 'signed_out') renderSignedOut(hadFlag);
                 else {
                     $('volErrorText').textContent = e && e.code === 'refused' && e.status === 429
@@ -8235,10 +8546,11 @@ html {
 
         $('volTabs').addEventListener('keydown', kaTabKeys);
         Object.keys(TILES).forEach((key) => { $('volTab-' + key).addEventListener('click', () => selectTile(key)); });
-        $('volTourBack').addEventListener('click', () => selectTile(null));
+        $('volHome').addEventListener('click', () => selectTile(null));
         tourStart();
         kaStart();
         suStart();
+        sbStart();
 
         load();
     })();

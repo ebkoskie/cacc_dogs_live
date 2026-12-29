@@ -1457,7 +1457,8 @@
 .pick-area { margin-top: 12px; }
 .pick-area p { margin: 0 0 8px; font-size: 0.9rem; }
 .letter-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-/* "Pavilion sheets" status board: five fixed rows, never interactive. The
+/* "Pavilion sheets" (partials/sheet_board.html), on upload.html and volunteer.html. Plain CSS.
+   Five fixed rows, never interactive. The
    meaning is in the words and the dot's shape (filled = a sheet from today,
    ring = an earlier one, dashed ring = none), never in colour alone. */
 .board { list-style: none; margin: 0; padding: 0; }
@@ -1484,21 +1485,24 @@
 .board-row[data-state="none"] .board-primary { color: var(--text-muted); }
 .board-second, .board-note { display: block; color: var(--text-muted); font-size: 0.85rem; }
 .board-note[hidden], .board-second:empty { display: none; }
-.board-msg { margin: 10px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.board-msg { margin: 10px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.85rem; }
 .board-msg[hidden] { display: none; }
 .board-msg .ghost-btn { min-height: 44px; }
+/* A sheet that just landed flashes its row. */
+.row-flash-success { animation: row-flash-success-anim 1.5s ease-out; }
+@keyframes row-flash-success-anim {
+    0% { background-color: var(--success-bg); outline: 2px solid var(--success-border); }
+    100% { background-color: transparent; outline: 2px solid transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .row-flash-success { animation: none; }
+}
 .tip { display: flex; align-items: center; gap: 10px; }
 .tip span { flex: 1; }
 .tip .ghost-btn { min-height: 44px; flex: 0 0 auto; }
 .notice {
     background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border);
     border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 0.9rem;
-}
-/* A sheet that just landed flashes its row on the board. */
-.row-flash-success { animation: row-flash-success-anim 1.5s ease-out; }
-@keyframes row-flash-success-anim {
-    0% { background-color: var(--success-bg); outline: 2px solid var(--success-border); }
-    100% { background-color: transparent; outline: 2px solid transparent; }
 }
 .muted { color: var(--text-muted); font-size: 0.85rem; }
 .agree { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; line-height: 1.45; }
@@ -1510,9 +1514,6 @@
 .linklike { background: none; border: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 /* The flex rules above override the UA [hidden] rule, so restore it explicitly. */
 .agree[hidden], .agreed-note[hidden], .field[hidden], .primary-btn[hidden], .secondary-btn[hidden], .pick-area[hidden], .ask-line[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) {
-    .row-flash-success { animation: none; }
-}
 .password-wrapper { position: relative; display: flex; align-items: center; width: 100%; }
 .password-wrapper input { padding-right: 42px; }
 .password-toggle {
@@ -2069,7 +2070,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class="board-msg muted" id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 28, 2026 08:22 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class=board-msg id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 28, 2026 10:16 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2246,6 +2247,7 @@
         //   sheet_upload_blocked      upload stopped by the security check      {reason, code, via?}
         //   sheet_upload_result       background sheet OCR finished or gave up  {pavilion, state, auto?, merged?, carried?, resolve?, kennels?, highlights?, matched?, low_rows?, throttled?, overlap?, kept?, city?, rejected?, detected?, range?, model?, poll_ms, legacy?, via?, page?}
         //   sheet_question_answered   "Which pavilion?" answered or dismissed   {choice, detected, range, via?, page?}
+        //   sheet_notice_opened       "walk sheets need new uploads" on volunteer.html's welcome tapped {due: how many pavilions it named, page}
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
         //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
@@ -3287,152 +3289,12 @@
         announce(msg);
     }
 
-    // Chicago-clock helpers (the shelter's clock, like every date on the site).
-    function siteDayOf(ts) {
-        return isFinite(ts) ? new Date(ts).toLocaleDateString('en-CA', { timeZone: SITE_TZ }) : null;
-    }
-
-    // ---- "Pavilion sheets" status board --------------------------------------
-    // When each pavilion's sheet was last uploaded, from the worker's public
-    // /sheet-status (timestamps and counts only, never kennel data). Five
-    // fixed rows in the HTML; this only fills in words (DOM APIs and
-    // textContent only). Wording is by Chicago calendar day of captured_at.
-    const boardPanel = document.getElementById('sheetBoardPanel');
-    const boardEl = document.getElementById('sheetBoard');
-    const boardMsg = document.getElementById('boardMsg');
-    const boardMsgText = document.getElementById('boardMsgText');
-    const boardNotes = {};  // pavilion -> note line ("From your upload just now")
-    let sheetStatusData = null;  // kept for local updates
-    let boardLoadFailed = false;
-
-    function boardWords(info) {
-        const ts = info && info.captured_at ? Date.parse(info.captured_at) : NaN;
-        if (!isFinite(ts)) return { state: 'none', primary: 'No sheet yet', second: null };
-        const diff = siteDayDiff(siteDayOf(ts), siteToday());
-        let state = 'earlier', primary;
-        if (diff === null || diff <= 0) { state = 'today'; primary = `Today, ${sjClock(ts)}`; }
-        else if (diff === 1) primary = 'Yesterday';
-        else if (diff > PK_STALE_DAYS) { state = 'stale'; primary = `${diff} days ago, needs a new sheet`; }
-        else primary = `${diff} days ago`;
-        const carried = Number(info.carried) > 0 ? Number(info.carried) : 0;
-        const rows = Number(info.rows) > 0 ? Number(info.rows) : 0;
-        let second = null;
-        if (carried && rows > carried) {
-            const fresh = rows - carried;
-            second = { text: `${fresh} kennel${fresh === 1 ? '' : 's'} from this sheet, ${carried} carried over` };
-        } else if (carried) {
-            second = { text: `${carried} kennel${carried === 1 ? '' : 's'} carried over from an earlier sheet` };
-        } else if (/^\d{4}-\d{2}-\d{2}$/.test(info.sheet_date || '')) {
-            second = { date: info.sheet_date };
-        }
-        return { state, primary, second };
-    }
-
-    function renderBoard() {
-        PAVILIONS.forEach(pav => {
-            const row = boardEl.querySelector(`[data-pav="${pav}"]`);
-            if (!row) return;
-            const w = sheetStatusData ? boardWords(sheetStatusData[pav]) : { state: 'loading', primary: 'Loading…', second: null };
-            row.dataset.state = w.state;
-            row.querySelector('.board-primary').textContent = w.primary;
-            const second = row.querySelector('.board-second');
-            second.replaceChildren();
-            if (w.second && w.second.text) second.textContent = w.second.text;
-            else if (w.second && w.second.date) {
-                const t = document.createElement('time');
-                t.dateTime = w.second.date;
-                t.textContent = formatSiteDate(w.second.date, { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
-                second.append('Sheet dated ', t);
-            }
-            const note = row.querySelector('.board-note');
-            note.textContent = boardNotes[pav] || '';
-            note.hidden = !boardNotes[pav];
-        });
-    }
-
-    function showBoardMessage(msg) {
-        boardMsgText.textContent = msg;
-        boardMsg.hidden = false;
-    }
-
-    // noStore bypasses the endpoint's 60 s private cache: on a retry, and for the
-    // all-five check when this device's sheet lands.
-    function loadSheetStatus(noStore) {
-        if (!PAVILION_API_BASE) return Promise.resolve(null);
-        return fetch(`${PAVILION_API_BASE}/sheet-status`, noStore ? { cache: 'no-store' } : undefined)
-            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(data => {
-                const pavs = data && typeof data.pavilions === 'object' && data.pavilions && !Array.isArray(data.pavilions)
-                    ? data.pavilions : null;
-                if (!pavs) throw new Error('shape');
-                sheetStatusData = pavs;
-                boardLoadFailed = false;
-                boardMsg.hidden = true;
-                renderBoard();
-                return pavs;
-            })
-            .catch(() => {
-                boardLoadFailed = true;
-                // Keep showing what we had; only an empty board says so.
-                if (!sheetStatusData) {
-                    showBoardMessage(navigator.onLine === false
-                        ? "Couldn't load sheet times while offline."
-                        : "Couldn't load sheet times.");
-                    PAVILIONS.forEach(pav => {
-                        const row = boardEl.querySelector(`[data-pav="${pav}"]`);
-                        if (row) { row.dataset.state = 'none'; row.querySelector('.board-primary').textContent = 'Not loaded'; }
-                    });
-                }
-                return null;
-            });
-    }
-    if (PAVILION_API_BASE) {
-        loadSheetStatus(false);
-        document.getElementById('boardRetry').addEventListener('click', () => {
-            boardMsg.hidden = true;
-            loadSheetStatus(true);
-        });
-        // Words like "Today, 2:41 pm" and "Yesterday" go out of date.
-        setInterval(() => { if (sheetStatusData) renderBoard(); }, 60000);
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState !== 'visible') return;
-            if (boardLoadFailed) loadSheetStatus(true); else renderBoard();
-        });
-    } else {
-        boardPanel.hidden = true;
-    }
-
-    // Offline notice; on reconnect, retry what failed.
+    // Offline notice (the sheet board asks again by itself on reconnect).
     const offlineNotice = document.getElementById('offlineNotice');
     function syncOnline() { offlineNotice.hidden = navigator.onLine !== false; }
     window.addEventListener('offline', syncOnline);
-    window.addEventListener('online', () => {
-        syncOnline();
-        if (boardLoadFailed) { boardMsg.hidden = true; loadSheetStatus(true); }
-    });
+    window.addEventListener('online', syncOnline);
     syncOnline();
-
-    // Reflect a landed upload at once (a refetch within 60 s would hit the
-    // endpoint's cache anyway), then briefly highlight the row.
-    function markSheetUploaded(pav, data) {
-        if (!/^[A-E]$/.test(pav || '')) return;
-        boardNotes[pav] = 'From your upload';
-        if (sheetStatusData) {
-            const fresh = typeof data.kennels === 'number' ? data.kennels : 0;
-            const carried = typeof data.carried === 'number' ? data.carried : 0;
-            sheetStatusData[pav] = {
-                captured_at: new Date().toISOString(), sheet_date: null,
-                carried: carried, rows: fresh + carried
-            };
-        }
-        renderBoard();
-        const row = boardEl.querySelector(`[data-pav="${pav}"]`);
-        if (row) {
-            row.classList.remove('row-flash-success');
-            void row.offsetWidth;  // restart the animation
-            row.classList.add('row-flash-success');
-        }
-    }
 
     // ---- "Your uploads" (partials/sheet_jobs.html) -----------------------------
     const askLine = document.getElementById('askLine');
@@ -3463,9 +3325,10 @@
         },
         freeFocus: (el) => el === submitBtn,
         landed: (letter, data) => {
-            markSheetUploaded(letter, data);
+            sbLanded(letter, data);
             checkAllFive();
         },
+        boardChanged: () => {},
     };
     // ---- "Your uploads" -------------------------------------------------------
     // Follows the walk sheets sent from this tab. Shared by the public upload page (upload.html) and
@@ -3959,7 +3822,183 @@
         try { sessionStorage.removeItem(sheetHost.storageKey); } catch (e) {}
     }
     // ---- end "Your uploads" ----------------------------------------------------
-    if (PAVILION_API_BASE) sjStart();
+    // ---- "Pavilion sheets" ----------------------------------------------------
+    // When each pavilion's sheet was last uploaded, from pavilion-worker's public /sheet-status
+    // (timestamps and counts only, never kennel data). Shared by the public upload page (upload.html)
+    // and the Volunteers page (volunteer.html): plain JavaScript, inlined in the page's own script,
+    // with no Jinja and no script tag. The five fixed rows are partials/sheet_board_rows.html; this
+    // fills in words with textContent only. Wording is by Chicago calendar day of captured_at.
+    // Needs sjClock (partials/sheet_jobs.html) and base.html's date helpers.
+    //
+    // It names its page only through `sheetHost`:
+    //   api             pavilion-worker's address
+    //   boardChanged()  the rows were drawn again: sbDue() may answer differently
+    //
+    // sbStart() binds the timer and listeners, once per page. They do nothing until sbLoad() turns the
+    // board on, and again after sbForget().
+    const SB_PAVILIONS = ['A', 'B', 'C', 'D', 'E'];
+    const SB_LOCAL_MS = 5 * 60000;    // /sheet-status lags, so a sheet that landed here wins for this long
+    const SB_REFRESH_MS = 5 * 60000;  // a tab that comes back after this asks again
+    let sbOn = false;
+    let sbTimes = null;      // pavilion -> what /sheet-status says of its sheet; null until loaded
+    let sbFailed = false;    // the latest answer was no answer
+    let sbAsked = 0;         // when the latest request left
+    let sbSeq = 0;           // numbers the requests
+    let sbShown = 0;         // the request whose answer is drawn: an earlier one is dropped
+    let sbMine = {};         // pavilion -> { info, at }: sheets this page saw land
+
+    const sbEl = (id) => document.getElementById(id);
+    const sbRow = (pav) => sbEl('sheetBoard').querySelector(`[data-pav="${pav}"]`);
+
+    function sbDayOf(ts) {
+        return isFinite(ts) ? new Date(ts).toLocaleDateString('en-CA', { timeZone: SITE_TZ }) : null;
+    }
+
+    function sbWords(info) {
+        const ts = info && info.captured_at ? Date.parse(info.captured_at) : NaN;
+        if (!isFinite(ts)) return { state: 'none', primary: 'No sheet yet', second: null };
+        const diff = siteDayDiff(sbDayOf(ts), siteToday());
+        let state = 'earlier', primary;
+        if (diff === null || diff <= 0) { state = 'today'; primary = `Today, ${sjClock(ts)}`; }
+        else if (diff === 1) primary = 'Yesterday';
+        else if (diff > PK_STALE_DAYS) { state = 'stale'; primary = `${diff} days ago, needs a new sheet`; }
+        else primary = `${diff} days ago`;
+        const carried = Number(info.carried) > 0 ? Number(info.carried) : 0;
+        const rows = Number(info.rows) > 0 ? Number(info.rows) : 0;
+        let second = null;
+        if (carried && rows > carried) {
+            const fresh = rows - carried;
+            second = { text: `${fresh} kennel${fresh === 1 ? '' : 's'} from this sheet, ${carried} carried over` };
+        } else if (carried) {
+            second = { text: `${carried} kennel${carried === 1 ? '' : 's'} carried over from an earlier sheet` };
+        } else if (/^\d{4}-\d{2}-\d{2}$/.test(info.sheet_date || '')) {
+            second = { date: info.sheet_date };
+        }
+        return { state, primary, second };
+    }
+
+    function sbInfo(pav) { return sbMine[pav] ? sbMine[pav].info : sbTimes ? sbTimes[pav] : null; }
+
+    // The pavilions that need a new sheet: 3 days old or more, or none on file. Empty until the
+    // times have loaded, so nobody is asked for a sheet on a guess.
+    function sbDue() {
+        if (!sbTimes) return [];
+        return SB_PAVILIONS.filter((pav) => ['stale', 'none'].includes(sbWords(sbInfo(pav)).state));
+    }
+
+    function sbDraw() {
+        SB_PAVILIONS.forEach((pav) => {
+            const row = sbRow(pav);
+            const w = sbTimes || sbMine[pav] ? sbWords(sbInfo(pav))
+                : sbFailed ? { state: 'none', primary: 'Not loaded', second: null }
+                    : { state: 'loading', primary: 'Loading…', second: null };
+            row.dataset.state = w.state;
+            row.querySelector('.board-primary').textContent = w.primary;
+            const second = row.querySelector('.board-second');
+            second.replaceChildren();
+            if (w.second && w.second.text) second.textContent = w.second.text;
+            else if (w.second && w.second.date) {
+                const t = document.createElement('time');
+                t.dateTime = w.second.date;
+                t.textContent = formatSiteDate(w.second.date, { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+                second.append('Sheet dated ', t);
+            }
+            const note = row.querySelector('.board-note');
+            note.textContent = sbMine[pav] ? 'From your upload' : '';
+            note.hidden = !sbMine[pav];
+        });
+        // Keep showing what we had; only an empty board says that loading failed.
+        const lost = sbFailed && !sbTimes;
+        if (lost) {
+            sbEl('boardMsgText').textContent = navigator.onLine === false
+                ? "Couldn't load sheet times while offline."
+                : "Couldn't load sheet times.";
+        }
+        sbEl('boardMsg').hidden = !lost;
+        sheetHost.boardChanged();
+    }
+
+    // Resolves to the times as drawn, or null when they didn't load. noStore bypasses the endpoint's
+    // 60 s private cache.
+    function sbLoad(noStore) {
+        if (!sheetHost.api) return Promise.resolve(null);
+        sbOn = true;
+        const seq = ++sbSeq;
+        const asked = sbAsked = Date.now();
+        return fetch(`${sheetHost.api}/sheet-status`, Object.assign({ signal: AbortSignal.timeout(15000) }, noStore ? { cache: 'no-store' } : {}))
+            .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then((data) => {
+                const pavs = data && typeof data.pavilions === 'object' && data.pavilions && !Array.isArray(data.pavilions)
+                    ? data.pavilions : null;
+                if (!pavs) throw new Error('shape');
+                if (seq > sbShown) {
+                    sbShown = seq;
+                    sbFailed = false;
+                    sbTimes = pavs;
+                    SB_PAVILIONS.forEach((pav) => {
+                        if (sbMine[pav] && asked - sbMine[pav].at >= SB_LOCAL_MS) delete sbMine[pav];
+                    });
+                    sbDraw();
+                }
+                return Object.fromEntries(SB_PAVILIONS.map((pav) => [pav, sbInfo(pav)]));
+            })
+            .catch(() => {
+                if (seq > sbShown) {
+                    sbShown = seq;
+                    sbFailed = true;
+                    sbDraw();
+                }
+                return null;
+            });
+    }
+
+    // Asks again when the last try failed or is older than `age`.
+    function sbRefresh(age) {
+        if (!sbOn) return;
+        if (sbFailed || Date.now() - sbAsked > age) sbLoad(true);
+        else sbDraw();
+    }
+
+    // A sheet this page followed was saved: show it at once, then briefly highlight its row.
+    function sbLanded(pav, data) {
+        if (!SB_PAVILIONS.includes(pav)) return;
+        const fresh = typeof data.kennels === 'number' ? data.kennels : 0;
+        const carried = typeof data.carried === 'number' ? data.carried : 0;
+        const at = Date.now();
+        sbMine[pav] = { at, info: { captured_at: new Date(at).toISOString(), sheet_date: null, carried, rows: fresh + carried } };
+        sbDraw();
+        const row = sbRow(pav);
+        row.classList.remove('row-flash-success');
+        void row.offsetWidth;  // restart the animation
+        row.classList.add('row-flash-success');
+    }
+
+    // Turns the board off and empties it. An answer still on its way is dropped.
+    function sbForget() {
+        sbOn = false;
+        sbShown = sbSeq;
+        sbTimes = null;
+        sbFailed = false;
+        sbMine = {};
+        SB_PAVILIONS.forEach((pav) => sbRow(pav).classList.remove('row-flash-success'));
+        sbDraw();
+    }
+
+    function sbStart() {
+        sbEl('boardRetry').addEventListener('click', () => { sbEl('boardMsg').hidden = true; sbLoad(true); });
+        // Words like "Today, 2:41 pm" and "Yesterday" go out of date.
+        setInterval(() => { if (sbOn && sbTimes) sbDraw(); }, 60000);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sbRefresh(SB_REFRESH_MS); });
+        window.addEventListener('online', () => { if (sbOn && sbFailed) sbLoad(true); });
+    }
+    // ---- end "Pavilion sheets" -------------------------------------------------
+    if (PAVILION_API_BASE) {
+        sjStart();
+        sbStart();
+        sbLoad(false);
+    } else {
+        document.getElementById('sheetBoardPanel').hidden = true;
+    }
 
     passInput.value = localStorage.getItem(PASS_KEY) || '';
     passInput.addEventListener('change', () => {
@@ -4204,11 +4243,11 @@
         let shown = null;
         try { shown = localStorage.getItem(ALL_FIVE_KEY); } catch (e) {}
         if (shown === siteToday()) return;
-        loadSheetStatus(true).then(pavs => {
+        sbLoad(true).then(pavs => {
             if (!pavs) return;
             const today = siteToday();
             const allToday = PAVILIONS.every(p =>
-                pavs[p] && siteDayOf(Date.parse(pavs[p].captured_at)) === today);
+                pavs[p] && sbDayOf(Date.parse(pavs[p].captured_at)) === today);
             if (!allToday) return;
             try { localStorage.setItem(ALL_FIVE_KEY, today); } catch (e) {}
             queueMilestone('all_five');
