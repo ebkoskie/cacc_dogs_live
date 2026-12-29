@@ -1386,11 +1386,44 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
 .primary-btn:disabled { opacity: 0.6; cursor: progress; }
+/* "Your uploads" (partials/sheet_jobs.html), on upload.html and volunteer.html. Plain CSS. */
 .ghost-btn {
     padding: 8px 12px; font-size: 0.85rem; cursor: pointer; border-radius: 6px;
     background: transparent; color: var(--text); border: 1px solid var(--border);
 }
 .ghost-btn.danger { color: var(--danger-text); border-color: var(--danger-border); }
+.ghost-btn:disabled {
+    opacity: 0.5; cursor: not-allowed;
+    border-color: var(--border); color: var(--text-muted);
+}
+.letter-btn {
+    min-width: 52px; min-height: 52px; padding: 8px 14px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    background: var(--input-bg); color: var(--text); border: 2px solid var(--accent); border-radius: 10px;
+    font-family: inherit;
+}
+.letter-btn:hover { background: var(--row-hover); }
+.letter-btn:disabled { opacity: 0.5; cursor: progress; }
+.letter-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* One row per sheet sent from this tab, updated by the /upload-status poll.
+   [thumbnail] [state text + actions]. The rows are not a live region: the
+   page announces short sentences instead. */
+.job-row { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 10px 0; font-size: 0.9rem; }
+.job-row + .job-row { border-top: 1px solid var(--border); }
+.job-thumb {
+    width: 40px; height: 40px; border-radius: 6px; object-fit: cover; box-sizing: border-box;
+    background: var(--input-bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: var(--text-muted);
+}
+.job-body { min-width: 0; }
+.job-state { display: block; overflow-wrap: anywhere; }
+.job-state i { margin-right: 6px; }
+.job-hint { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.85rem; }
+.job-row.done .job-state { color: var(--success-text); }
+.job-row.failed .job-state { color: var(--danger-text); }
+.job-row.timeout .job-state { color: var(--text-muted); }
+.job-row.ask .job-state { font-weight: 600; }
+.job-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.job-actions .ghost-btn { min-height: 48px; }
 .field input.visually-hidden {
     position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%);
@@ -1424,34 +1457,6 @@
 .pick-area { margin-top: 12px; }
 .pick-area p { margin: 0 0 8px; font-size: 0.9rem; }
 .letter-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.letter-btn {
-    min-width: 52px; min-height: 52px; padding: 8px 14px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
-    background: var(--input-bg); color: var(--text); border: 2px solid var(--accent); border-radius: 10px;
-    font-family: inherit;
-}
-.letter-btn:hover { background: var(--row-hover); }
-.letter-btn:disabled { opacity: 0.5; cursor: progress; }
-.letter-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-/* "Your uploads": one row per sheet sent from this tab, updated by the
-   /upload-status poll. [thumbnail] [state text + actions]. The rows are not
-   a live region; #srStatus announces short sentences instead. */
-.job-row { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 10px 0; font-size: 0.9rem; }
-.job-row + .job-row { border-top: 1px solid var(--border); }
-.job-thumb {
-    width: 40px; height: 40px; border-radius: 6px; object-fit: cover; box-sizing: border-box;
-    background: var(--input-bg); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center; color: var(--text-muted);
-}
-.job-body { min-width: 0; }
-.job-state { display: block; overflow-wrap: anywhere; }
-.job-state i { margin-right: 6px; }
-.job-hint { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.85rem; }
-.job-row.done .job-state { color: var(--success-text); }
-.job-row.failed .job-state { color: var(--danger-text); }
-.job-row.timeout .job-state { color: var(--text-muted); }
-.job-row.ask .job-state { font-weight: 600; }
-.job-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.job-actions .ghost-btn { min-height: 48px; }
 /* "Pavilion sheets" status board: five fixed rows, never interactive. The
    meaning is in the words and the dot's shape (filled = a sheet from today,
    ring = an earlier one, dashed ring = none), never in colour alone. */
@@ -1488,10 +1493,6 @@
 .notice {
     background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border);
     border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 0.9rem;
-}
-.ghost-btn:disabled {
-    opacity: 0.5; cursor: not-allowed;
-    border-color: var(--border); color: var(--text-muted);
 }
 /* A sheet that just landed flashes its row on the board. */
 .row-flash-success { animation: row-flash-success-anim 1.5s ease-out; }
@@ -2068,7 +2069,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class="board-msg muted" id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 28, 2026 06:31 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class="board-msg muted" id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 28, 2026 08:04 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2241,10 +2242,10 @@
         //   walksheet_guide_opened    Walk Sheet Upload tutorial dialog opened  {source: announcement|legend}
         //   walksheet_guide_clicked   tutorial CTA followed to upload.html      {source}
         //   walksheet_guide_dismissed tutorial closed without the CTA          {source, method: not_now|x|light_dismiss}
-        //   sheet_upload_queued       walk sheet accepted for background OCR    {pavilion, auto?, ts_ms?, ts_wait_ms?, send_ms?, legacy?, via?}
+        //   sheet_upload_queued       walk sheet accepted for background OCR    {pavilion, auto?, ts_ms?, ts_wait_ms?, send_ms?, legacy?, via?, page?}
         //   sheet_upload_blocked      upload stopped by the security check      {reason, code, via?}
-        //   sheet_upload_result       background sheet OCR finished or gave up  {pavilion, state, auto?, merged?, carried?, resolve?, kennels?, highlights?, matched?, low_rows?, throttled?, overlap?, kept?, city?, rejected?, detected?, range?, model?, poll_ms, legacy?, via?}
-        //   sheet_question_answered   "Which pavilion?" answered or dismissed   {choice, detected, range, via?}
+        //   sheet_upload_result       background sheet OCR finished or gave up  {pavilion, state, auto?, merged?, carried?, resolve?, kennels?, highlights?, matched?, low_rows?, throttled?, overlap?, kept?, city?, rejected?, detected?, range?, model?, poll_ms, legacy?, via?, page?}
+        //   sheet_question_answered   "Which pavilion?" answered or dismissed   {choice, detected, range, via?, page?}
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
         //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
@@ -3197,7 +3198,7 @@
     // suppress the checkbox until the Terms' effective date changes. Keep
     // TERMS_VERSION in sync with the "Effective date" in templates/terms.html and
     // templates/privacy.html so a Terms change automatically re-prompts everyone.
-    const TERMS_VERSION = '2026-12-27';
+    const TERMS_VERSION = '2026-12-28';
     const TERMS_KEY = 'pavilionTermsAccepted';  // localStorage: {v, ts, page?}
     function readTermsAccepted() {
         try { return JSON.parse(localStorage.getItem(TERMS_KEY) || 'null'); }
@@ -3238,26 +3239,6 @@
         btn.addEventListener('click', () => togglePassword(btn)));
 
     // setStatus comes from base.html (shared by every page).
-
-    // Downscale + re-encode to keep uploads small for cellular data and the
-    // serverless payload limit. (This strips EXIF — intentional; we timestamp
-    // server-side on receipt.)
-    async function compressImage(file, maxDim, quality) {
-        // 'from-image' is the spec default; pinned so EXIF rotation stays explicit.
-        const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-        let { width, height } = bitmap;
-        const scale = Math.min(1, maxDim / Math.max(width, height));
-        width = Math.round(width * scale);
-        height = Math.round(height * scale);
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext('2d').drawImage(bitmap, 0, 0, width, height);
-        bitmap.close && bitmap.close();
-        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
-        if (!blob) throw new Error('encode failed');  // toBlob resolves null on failure
-        return blob;
-    }
 
     // ---- Volunteer upload --------------------------------------------------
     const form = document.getElementById('uploadForm');
@@ -3307,10 +3288,6 @@
     function siteDayOf(ts) {
         return isFinite(ts) ? new Date(ts).toLocaleDateString('en-CA', { timeZone: SITE_TZ }) : null;
     }
-    function siteClock(ts) {
-        return new Date(ts).toLocaleTimeString('en-US', { timeZone: SITE_TZ, hour: 'numeric', minute: '2-digit' })
-            .replace(/\s+/g, ' ').toLowerCase();
-    }
 
     // ---- "Pavilion sheets" status board --------------------------------------
     // When each pavilion's sheet was last uploaded, from the worker's public
@@ -3330,7 +3307,7 @@
         if (!isFinite(ts)) return { state: 'none', primary: 'No sheet yet', second: null };
         const diff = siteDayDiff(siteDayOf(ts), siteToday());
         let state = 'earlier', primary;
-        if (diff === null || diff <= 0) { state = 'today'; primary = `Today, ${siteClock(ts)}`; }
+        if (diff === null || diff <= 0) { state = 'today'; primary = `Today, ${sjClock(ts)}`; }
         else if (diff === 1) primary = 'Yesterday';
         else if (diff > PK_STALE_DAYS) { state = 'stale'; primary = `${diff} days ago, needs a new sheet`; }
         else primary = `${diff} days ago`;
@@ -3454,7 +3431,56 @@
         }
     }
 
+    // ---- "Your uploads" (partials/sheet_jobs.html) -----------------------------
+    const askLine = document.getElementById('askLine');
+    const BASE_TITLE = document.title;
+    // A milestone dialog waiting for its moment (never over a question or
+    // another dialog). Declared here: sjStart() below reads it.
+    let pendingMilestone = null;
+
+    const sheetHost = {
+        api: PAVILION_API_BASE,
+        storageKey: 'pavilionPendingJobs',
+        sheetTimes: 'below',
+        say: announce,
+        // No passcode is needed. A saved one still rides along so a
+        // pre-change worker keeps answering.
+        headers: () => {
+            const saved = localStorage.getItem(PASS_KEY) || '';
+            return saved ? { 'X-Volunteer-Passcode': saved } : {};
+        },
+        props: withVia,
+        // "1 sheet needs your answer below" by the Upload button and a "(1)" in
+        // the tab title, so a question isn't missed while photographing the next.
+        asking: (n) => {
+            document.title = n ? `(${n}) ${BASE_TITLE}` : BASE_TITLE;
+            askLine.textContent = n === 1 ? '1 sheet needs your answer below' : `${n} sheets need your answer below`;
+            askLine.hidden = n === 0;
+            if (n === 0) maybeShowMilestone();
+        },
+        freeFocus: (el) => el === submitBtn,
+        landed: (letter, data) => {
+            markSheetUploaded(letter, data);
+            checkAllFive();
+        },
+    };
     // ---- "Your uploads" -------------------------------------------------------
+    // Follows the walk sheets sent from this tab. Shared by the public upload page (upload.html) and
+    // the Volunteers page's Walk sheets tile (volunteer.html): plain JavaScript, inlined in the
+    // page's own script, with no Jinja and no script tag. It names its page only through
+    // `sheetHost`, writes with textContent only, and does nothing before sjStart().
+    //
+    // sheetHost:
+    //   api           pavilion-worker's address
+    //   storageKey    sessionStorage key for the jobs this tab follows
+    //   sheetTimes    where the page says to look for "Pavilion sheets", as words
+    //   say(text)     tells a screen reader one short sentence
+    //   headers()     extra headers for a status request
+    //   props(props)  adds what this page reports with every event
+    //   asking(n)     how many sheets wait for an answer now
+    //   freeFocus(el) true when a new question may take the focus from this element
+    //   landed(letter, data)  a sheet was saved
+    //
     // The worker stages each upload and reads it in a background workflow
     // (202 + job_id). Each job gets a row and a chained setTimeout poll of
     // /upload-status: 5 s for the first minute, then 10 s, giving up at a
@@ -3465,88 +3491,112 @@
     // worker couldn't place asks "Which pavilion?" and stays stored until
     // answered; the answer goes through /upload-resolve and the stored entry
     // swaps to the resolve job's id, so a reload never asks twice.
-    const JOBS_KEY = 'pavilionPendingJobs';   // sessionStorage: [{id, pavilion|null, t, p?, ask?, resolveOf?}]
+    // Stored: [{id, pavilion|null, t, p?, ask?, resolveOf?}]
     // t: when the photo was sent (labels the row). p: when polling started (a
     // resolve restarts it). ask: {candidates, range, detected, at} while
     // waiting for an answer. resolveOf: the job a resolve answers.
-    const POLL_FAST_MS = 5000, POLL_SLOW_MS = 10000, POLL_SLOW_AFTER_MS = 60000;
-    const POLL_WALL_MS = 9 * 60000;
-    const ASK_WINDOW_MS = 30 * 60000;  // the worker's /upload-resolve window
-    const JOB_ID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-    const uploadJobsPanel = document.getElementById('uploadJobs');
-    const uploadJobsList = document.getElementById('uploadJobsList');
-    const askLine = document.getElementById('askLine');
-    const jobThumbs = new Map();   // job id -> object URL of its photo (this page view only)
-    const askingJobs = new Set();  // job ids waiting for an answer
-    const BASE_TITLE = document.title;
-    // A milestone dialog waiting for its moment (never over a question or
-    // another dialog). Declared here: the resume block below reads it.
-    let pendingMilestone = null;
+    const SJ_POLL_FAST_MS = 5000, SJ_POLL_SLOW_MS = 10000, SJ_POLL_SLOW_AFTER_MS = 60000;
+    const SJ_POLL_WALL_MS = 9 * 60000;
+    const SJ_ASK_WINDOW_MS = 30 * 60000;  // the worker's /upload-resolve window
+    const SJ_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    const sjThumbs = new Map();   // job id -> object URL of its photo (this page view only)
+    const sjAsking = new Set();   // job ids waiting for an answer
+    let sjEpoch = 0;              // counts sjForget: an answer from before one is dropped
 
-    function readPendingJobs() {
+    const sjPanel = () => document.getElementById('uploadJobs');
+    const sjList = () => document.getElementById('uploadJobsList');
+
+    // The shelter's clock, like every date on the site.
+    function sjClock(ts) {
+        return new Date(ts).toLocaleTimeString('en-US', { timeZone: SITE_TZ, hour: 'numeric', minute: '2-digit' })
+            .replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    // Downscale + re-encode to keep uploads small for cellular data and the
+    // serverless payload limit. (This strips EXIF — intentional; we timestamp
+    // server-side on receipt.)
+    async function sjShrink(file, maxDim, quality) {
+        // 'from-image' is the spec default; pinned so EXIF rotation stays explicit.
+        const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        let { width, height } = bitmap;
+        const scale = Math.min(1, maxDim / Math.max(width, height));
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, width, height);
+        bitmap.close && bitmap.close();
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+        if (!blob) throw new Error('encode failed');  // toBlob resolves null on failure
+        return blob;
+    }
+
+    function sjReadStored() {
         // Must always return an array — a corrupted stored value throwing out
-        // of the resume block below would keep the rest of the page's script
-        // (including the submit handler) from ever binding.
+        // of sjStart would keep the rest of the page's script (including the
+        // submit handler) from ever binding.
         try {
-            const jobs = JSON.parse(sessionStorage.getItem(JOBS_KEY) || '[]');
+            const jobs = JSON.parse(sessionStorage.getItem(sheetHost.storageKey) || '[]');
             return Array.isArray(jobs) ? jobs : [];
         } catch (e) { return []; }
     }
-    function writePendingJobs(jobs) {
-        try { sessionStorage.setItem(JOBS_KEY, JSON.stringify(jobs)); } catch (e) {}
+    function sjWriteStored(jobs) {
+        try { sessionStorage.setItem(sheetHost.storageKey, JSON.stringify(jobs)); } catch (e) {}
     }
-    function removePendingJob(id) {
-        writePendingJobs(readPendingJobs().filter(j => !j || j.id !== id));
+    function sjRemoveStored(id) {
+        sjWriteStored(sjReadStored().filter(j => !j || j.id !== id));
     }
     // Store `job`, dropping any entry with its id or `replaceId` (the swap
     // from an answered question to its resolve job).
-    function savePendingJob(job, replaceId) {
-        const jobs = readPendingJobs().filter(j => j && j.id !== job.id && j.id !== replaceId);
+    function sjStore(job, replaceId) {
+        const jobs = sjReadStored().filter(j => j && j.id !== job.id && j.id !== replaceId);
         jobs.push(job);
-        writePendingJobs(jobs);
+        sjWriteStored(jobs);
     }
 
-    function photoWords(job) { return `your ${siteClock(job.t)} photo`; }
+    function sjPhotoWords(job) { return `your ${sjClock(job.t)} photo`; }
     // "Pavilion C: we couldn't…" once the letter is known; letterless before.
-    function withLead(letter, sentence) {
+    function sjWithLead(letter, sentence) {
         return letter ? `Pavilion ${letter}: ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}` : sentence;
     }
 
     // Plain-language copy per worker reject reason (pinned against the
     // worker's REJECT_REASONS by tests/test_pavilion_resolve.py).
     // pavilion_unclear normally becomes the question instead.
-    const REJECT_COPY = {
-        no_rows: c => withLead(c.letter, "We couldn't read any kennel rows in this photo, so nothing changed. Photograph the whole sheet, flat and in focus, and upload it again."),
-        stale_date: c => withLead(c.letter, "The sheet on file is dated later than this one, so nothing changed. If this is the sheet on the wall today, photograph it again and upload."),
-        pavilion_mismatch: c => withLead(c.letter, c.detected
+    const SJ_REJECT_COPY = {
+        no_rows: c => sjWithLead(c.letter, "We couldn't read any kennel rows in this photo, so nothing changed. Photograph the whole sheet, flat and in focus, and upload it again."),
+        stale_date: c => sjWithLead(c.letter, "The sheet on file is dated later than this one, so nothing changed. If this is the sheet on the wall today, photograph it again and upload."),
+        pavilion_mismatch: c => sjWithLead(c.letter, c.detected
             ? `This looks like Pavilion ${c.detected}'s sheet, so nothing changed. Upload it again and choose ${c.detected}.`
             : "This looks like a different pavilion's sheet, so nothing changed. Upload it again and choose the pavilion on the sheet."),
         unverified_names: c => (typeof c.kennels === 'number' && c.kennels < 5)
             ? 'We need at least five dogs written on a sheet to check it. Photograph it again once a few more are filled in.'
-            : withLead(c.letter, "We couldn't match enough names to dogs at CACC, so nothing changed. Photograph the whole sheet flat, in focus and well lit, then upload it again."),
-        verify_unavailable: c => withLead(c.letter, "We couldn't check the sheet against the list of dogs just now, so nothing changed. Please upload it again in a few minutes."),
+            : sjWithLead(c.letter, "We couldn't match enough names to dogs at CACC, so nothing changed. Photograph the whole sheet flat, in focus and well lit, then upload it again."),
+        verify_unavailable: c => sjWithLead(c.letter, "We couldn't check the sheet against the list of dogs just now, so nothing changed. Please upload it again in a few minutes."),
         pavilion_unclear: () => "We couldn't tell which pavilion this sheet is from, so nothing changed. Photograph it again with the top of the sheet in the photo."
     };
 
     // One row per job: [thumbnail] [state text, hint, actions]. The thumbnail
     // element is created once and kept, so its object URL can be revoked when
     // the job ends without blanking the picture. DOM APIs only.
-    const JOB_ICONS = {
+    const SJ_ICONS = {
         processing: 'fas fa-spinner fa-spin',
         done: 'fas fa-circle-check',
         failed: 'fas fa-triangle-exclamation',
         timeout: 'fas fa-clock',
         ask: 'fas fa-circle-question'
     };
-    function jobRow(id) {
-        let row = uploadJobsList.querySelector(`[data-job="${CSS.escape(id)}"]`);
+    function sjFindRow(id) { return sjList().querySelector(`[data-job="${CSS.escape(id)}"]`); }
+    function sjRow(id) {
+        let row = sjFindRow(id);
         if (!row) {
             row = document.createElement('div');
             row.dataset.job = id;
             let thumb;
-            if (jobThumbs.has(id)) {
+            if (sjThumbs.has(id)) {
                 thumb = document.createElement('img');
-                thumb.src = jobThumbs.get(id);
+                thumb.src = sjThumbs.get(id);
                 thumb.alt = '';
             } else {
                 // After a reload the photo is gone: the capture time names it.
@@ -3560,18 +3610,18 @@
             const body = document.createElement('div');
             body.className = 'job-body';
             row.append(thumb, body);
-            uploadJobsList.prepend(row);  // newest first
+            sjList().prepend(row);  // newest first
         }
-        uploadJobsPanel.hidden = false;
+        sjPanel().hidden = false;
         return row;
     }
-    function renderJobRow(id, state, text, opts) {
-        const row = jobRow(id);
+    function sjRenderRow(id, state, text, opts) {
+        const row = sjRow(id);
         row.className = `job-row ${state}`;
         const msg = document.createElement('span');
         msg.className = 'job-state';
         const icon = document.createElement('i');
-        icon.className = JOB_ICONS[state] || JOB_ICONS.processing;
+        icon.className = SJ_ICONS[state] || SJ_ICONS.processing;
         icon.setAttribute('aria-hidden', 'true');
         msg.append(icon, text);
         const parts = [msg];
@@ -3590,82 +3640,73 @@
         row.querySelector('.job-body').replaceChildren(...parts);
         return row;
     }
-    function renameJobRow(oldId, newId) {
-        const row = uploadJobsList.querySelector(`[data-job="${CSS.escape(oldId)}"]`);
+    function sjRenameRow(oldId, newId) {
+        const row = sjFindRow(oldId);
         if (row) row.dataset.job = newId;
-        if (jobThumbs.has(oldId)) { jobThumbs.set(newId, jobThumbs.get(oldId)); jobThumbs.delete(oldId); }
+        if (sjThumbs.has(oldId)) { sjThumbs.set(newId, sjThumbs.get(oldId)); sjThumbs.delete(oldId); }
     }
-    function releaseThumb(id) {
-        const url = jobThumbs.get(id);
-        if (url) { URL.revokeObjectURL(url); jobThumbs.delete(id); }
-    }
-
-    // "1 sheet needs your answer below" by the Upload button and a "(1)" in
-    // the tab title, so a question isn't missed while photographing the next.
-    function updateAskIndicators() {
-        const n = askingJobs.size;
-        document.title = n ? `(${n}) ${BASE_TITLE}` : BASE_TITLE;
-        askLine.textContent = n === 1 ? '1 sheet needs your answer below' : `${n} sheets need your answer below`;
-        askLine.hidden = n === 0;
-        if (n === 0) maybeShowMilestone();
+    function sjReleaseThumb(id) {
+        const url = sjThumbs.get(id);
+        if (url) { URL.revokeObjectURL(url); sjThumbs.delete(id); }
     }
 
     // Terminal state: drop the stored entry and the photo URL, log it.
-    function finishJob(job, state, text, props, opts) {
-        removePendingJob(job.id);
-        askingJobs.delete(job.id);
-        renderJobRow(job.id, state, text, opts);
-        releaseThumb(job.id);
-        updateAskIndicators();
-        track('sheet_upload_result', withVia(Object.assign({ state: state }, props || {})));
+    function sjFinish(job, state, text, props, opts) {
+        sjRemoveStored(job.id);
+        sjAsking.delete(job.id);
+        sjRenderRow(job.id, state, text, opts);
+        sjReleaseThumb(job.id);
+        sheetHost.asking(sjAsking.size);
+        track('sheet_upload_result', sheetHost.props(Object.assign({ state: state }, props || {})));
     }
 
-    function schedulePoll(job) {
+    function sjSchedulePoll(job) {
         const started = typeof job.p === 'number' ? job.p : job.t;
-        const wait = (Date.now() - started) > POLL_SLOW_AFTER_MS ? POLL_SLOW_MS : POLL_FAST_MS;
-        setTimeout(() => pollJob(job), wait);
+        const wait = (Date.now() - started) > SJ_POLL_SLOW_AFTER_MS ? SJ_POLL_SLOW_MS : SJ_POLL_FAST_MS;
+        const epoch = sjEpoch;
+        setTimeout(() => { if (epoch === sjEpoch) sjPoll(job); }, wait);
     }
 
-    function pollJob(job) {
+    function sjPoll(job) {
+        const epoch = sjEpoch;
         const started = typeof job.p === 'number' ? job.p : job.t;
         const elapsed = Date.now() - started;
         const base = { pavilion: job.pavilion || null, resolve: !!job.resolveOf, poll_ms: elapsed };
-        if (elapsed > POLL_WALL_MS) {
+        if (elapsed > SJ_POLL_WALL_MS) {
             // The workflow may still finish server-side: neutral copy; the
             // board shows the sheet if it lands.
-            finishJob(job, 'timeout',
-                `Still reading ${photoWords(job)}. Badges will appear once it's done; no need to upload it again.`, base);
+            sjFinish(job, 'timeout',
+                `Still reading ${sjPhotoWords(job)}. Badges will appear once it's done; no need to upload it again.`, base);
             return;
         }
-        // No passcode: the unguessable job id is the capability. A saved
-        // passcode still rides along so a pre-change worker keeps answering.
-        const saved = localStorage.getItem(PASS_KEY) || '';
-        fetch(`${PAVILION_API_BASE}/upload-status?id=${encodeURIComponent(job.id)}`, {
-            headers: saved ? { 'X-Volunteer-Passcode': saved } : {},
+        // The unguessable job id is the capability.
+        fetch(`${sheetHost.api}/upload-status?id=${encodeURIComponent(job.id)}`, {
+            headers: sheetHost.headers(),
             signal: AbortSignal.timeout(15000)
         }).then(r => {
+            if (epoch !== sjEpoch) return null;
             if (r.status === 401) {
                 // Only a pre-change worker gates polling: it can never succeed.
-                finishJob(job, 'failed',
-                    "This upload can't be followed from here right now. Refresh the page and check Pavilion sheets below.", base);
+                sjFinish(job, 'failed',
+                    `This upload can't be followed from here right now. Refresh the page and check Pavilion sheets ${sheetHost.sheetTimes}.`, base);
                 return null;
             }
             if (!r.ok) throw new Error(r.status);
             return r.json();
         }).then(data => {
-            if (!data) return; // 401 handled above
-            if (data.state === 'done') landJob(job, data, elapsed);
+            if (!data || epoch !== sjEpoch) return; // 401 handled above
+            if (data.state === 'done') sjLand(job, data, elapsed);
             else if (data.state === 'failed') {
-                finishJob(job, 'failed',
-                    `We couldn't read ${photoWords(job)}. Try another photo with more light and less glare.`, base);
+                sjFinish(job, 'failed',
+                    `We couldn't read ${sjPhotoWords(job)}. Try another photo with more light and less glare.`, base);
             } else {
-                schedulePoll(job);  // processing / unknown (not queryable yet)
+                sjSchedulePoll(job);  // processing / unknown (not queryable yet)
             }
-        }).catch(() => { schedulePoll(job); }); // network blip: retry
+        }).catch(() => { if (epoch === sjEpoch) sjSchedulePoll(job); }); // network blip: retry
     }
 
     // A finished job: the question, a rejection, or a saved sheet.
-    function landJob(job, data, elapsed) {
+    function sjLand(job, data, elapsed) {
         const letter = /^[A-E]$/.test(data.pavilion || '') ? data.pavilion : (job.pavilion || null);
         const rejected = typeof data.rejected === 'string' ? data.rejected : null;
         const detected = /^[A-E]$/.test(data.detected || '') ? data.detected : null;
@@ -3681,21 +3722,21 @@
             const candidates = (Array.isArray(data.candidates) ? data.candidates : []).filter(p => /^[A-E]$/.test(p));
             const range = /^[A-E]$/.test(data.range || '') ? data.range : null;
             if (candidates.length) {
-                track('sheet_upload_result', withVia(Object.assign({}, props, {
+                track('sheet_upload_result', sheetHost.props(Object.assign({}, props, {
                     state: 'ask', rejected: rejected, detected: detected, range: range, kennels: n
                 })));
-                askJob(job, { candidates: candidates, range: range, detected: detected, at: Date.now() });
+                sjAsk(job, { candidates: candidates, range: range, detected: detected, at: Date.now() });
                 return;
             }
         }
         if (rejected === 'verify_unavailable' && job.resolveOf && job.ask) {
             // A roster hiccup while filing the answer: ask again. The worker
             // gives the next answer a fresh resolve.
-            track('sheet_upload_result', withVia(Object.assign({}, props, { state: 'ask', rejected: rejected })));
+            track('sheet_upload_result', sheetHost.props(Object.assign({}, props, { state: 'ask', rejected: rejected })));
             const original = { id: job.resolveOf, pavilion: null, t: job.t };
-            removePendingJob(job.id);
-            renameJobRow(job.id, original.id);
-            askJob(original, job.ask, "We couldn't check the sheet just now. Tap the pavilion again in a minute.");
+            sjRemoveStored(job.id);
+            sjRenameRow(job.id, original.id);
+            sjAsk(original, job.ask, "We couldn't check the sheet just now. Tap the pavilion again in a minute.");
             return;
         }
         if (rejected) {
@@ -3708,9 +3749,9 @@
                 ? (rejected === 'no_rows'
                     ? `None of the rows fit Pavilion ${letter}. If that was the wrong letter, upload the photo again.`
                     : `Too few rows fit Pavilion ${letter} to check the sheet. If that was the wrong letter, upload the photo again.`)
-                : (REJECT_COPY[rejected] || REJECT_COPY.no_rows)({ letter: letter, detected: detected, kennels: n });
-            finishJob(job, 'failed', copy, Object.assign(props, { rejected: rejected, detected: detected, kennels: n }));
-            announce(letter ? `Pavilion ${letter} sheet not saved. See Your uploads.` : 'Sheet not saved. See Your uploads.');
+                : (SJ_REJECT_COPY[rejected] || SJ_REJECT_COPY.no_rows)({ letter: letter, detected: detected, kennels: n });
+            sjFinish(job, 'failed', copy, Object.assign(props, { rejected: rejected, detected: detected, kennels: n }));
+            sheetHost.say(letter ? `Pavilion ${letter} sheet not saved. See Your uploads.` : 'Sheet not saved. See Your uploads.');
             return;
         }
         const h = typeof data.highlights === 'number' ? data.highlights : 0;
@@ -3723,17 +3764,17 @@
         // merged with nothing carried (every earlier row moved or aged out)
         // reads as a plain save, never "kept 0".
         if (merged && carried > 0 && n !== null) {
-            text = withLead(letter, `Updated ${n} kennel${s(n)}, kept ${carried} from the earlier sheet. Photograph it again anytime as more rows are filled in.`);
+            text = sjWithLead(letter, `Updated ${n} kennel${s(n)}, kept ${carried} from the earlier sheet. Photograph it again anytime as more rows are filled in.`);
         } else if (low && n !== null) {
             // low_rows now means "not merged because the sheet on file was
             // more than a week old": the photo was fine, so no retake prompt.
-            text = withLead(letter, `Saved ${n} kennel${s(n)}. The earlier sheet was more than a week old, so it was not carried over.`);
+            text = sjWithLead(letter, `Saved ${n} kennel${s(n)}. The earlier sheet was more than a week old, so it was not carried over.`);
         } else {
-            text = withLead(letter, n === null ? 'Sheet saved.'
+            text = sjWithLead(letter, n === null ? 'Sheet saved.'
                 : `Read ${n} kennel${s(n)}${h ? ` (${h} highlighted)` : ''}.`);
         }
         if (throttled) text += ' Saved; badges update at the next scheduled refresh.';
-        finishJob(job, 'done', text, Object.assign(props, {
+        sjFinish(job, 'done', text, Object.assign(props, {
             kennels: n, highlights: h, low_rows: low, throttled: throttled,
             // Log-only kennel continuity vs the replaced sheet, the upload's
             // network tag and the rows anchored to the roster.
@@ -3742,23 +3783,22 @@
             city: typeof data.city === 'boolean' ? data.city : null,
             matched: typeof data.matched === 'number' ? data.matched : null
         }));
-        markSheetUploaded(letter, data);
-        announce(letter ? `Pavilion ${letter} sheet saved.` : 'Sheet saved.');
-        checkAllFive();
+        sheetHost.say(letter ? `Pavilion ${letter} sheet saved.` : 'Sheet saved.');
+        sheetHost.landed(letter, data);
     }
 
     // ---- The one question: "Which pavilion is this sheet from?" ------------
-    function askJob(job, ask, note) {
+    function sjAsk(job, ask, note) {
         job.ask = ask;
         delete job.resolveOf;
-        savePendingJob({ id: job.id, pavilion: null, t: job.t, ask: ask });
-        askingJobs.add(job.id);
-        renderQuestion(job, note);
-        updateAskIndicators();
-        announce('A sheet needs your answer: which pavilion is it from?');
+        sjStore({ id: job.id, pavilion: null, t: job.t, ask: ask });
+        sjAsking.add(job.id);
+        sjRenderQuestion(job, note);
+        sheetHost.asking(sjAsking.size);
+        sheetHost.say('A sheet needs your answer: which pavilion is it from?');
     }
 
-    function renderQuestion(job, note) {
+    function sjRenderQuestion(job, note) {
         const ask = job.ask;
         const buttons = ask.candidates.map(p => {
             const b = document.createElement('button');
@@ -3766,40 +3806,41 @@
             b.className = 'letter-btn';
             b.textContent = p;
             b.setAttribute('aria-label', `Pavilion ${p}`);
-            b.addEventListener('click', () => answerJob(job, p, controls));
+            b.addEventListener('click', () => sjAnswer(job, p, controls));
             return b;
         });
         const dismiss = document.createElement('button');
         dismiss.type = 'button';
         dismiss.className = 'ghost-btn';
         dismiss.textContent = 'Dismiss';
-        dismiss.addEventListener('click', () => dismissJob(job));
+        dismiss.addEventListener('click', () => sjDismiss(job));
         // Disabled together while an answer is on its way, so a late reply
         // can't bring back a dismissed row.
         const controls = [...buttons, dismiss];
         const likely = [ask.detected, ask.range].filter((p, i, all) =>
             p && all.indexOf(p) === i && ask.candidates.includes(p));
         // The capture time names the photo (after a reload there's no thumbnail).
-        const hint = `Your ${siteClock(job.t)} photo. ` +
+        const hint = `Your ${sjClock(job.t)} photo. ` +
             (note || (likely.length ? `Looks like ${likely.join(' or ')}.` : ''));
-        renderJobRow(job.id, 'ask', "Which pavilion is this sheet from? We couldn't tell from the photo.",
+        sjRenderRow(job.id, 'ask', "Which pavilion is this sheet from? We couldn't tell from the photo.",
             { hint: hint, actions: [...buttons, dismiss] });
         // Move focus only when it isn't somewhere the volunteer put it.
         const active = document.activeElement;
-        if (!active || active === document.body || active === submitBtn) buttons[0].focus();
+        if (!active || active === document.body || sheetHost.freeFocus(active)) buttons[0].focus();
     }
 
     // Retryable answer failures (429, 5xx) allowed per question before the
     // page stops offering taps: the worker's own 429 also means it has run
     // out of fresh resolves for this photo, which no wait will fix.
-    const MAX_ANSWER_RETRIES = 3;
-    async function answerJob(job, letter, controls) {
+    const SJ_MAX_ANSWER_RETRIES = 3;
+    async function sjAnswer(job, letter, controls) {
+        const epoch = sjEpoch;
         controls.forEach(b => { b.disabled = true; });
         const answered = () => track('sheet_question_answered',
-            withVia({ choice: letter, detected: job.ask.detected || null, range: job.ask.range || null }));
+            sheetHost.props({ choice: letter, detected: job.ask.detected || null, range: job.ask.range || null }));
         let resp = null, data = {};
         try {
-            resp = await fetch(`${PAVILION_API_BASE}/upload-resolve`, {
+            resp = await fetch(`${sheetHost.api}/upload-resolve`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ job_id: job.id, pavilion: letter }),
@@ -3807,10 +3848,12 @@
             });
             data = await resp.json().catch(() => ({}));
         } catch (e) {
-            renderQuestion(job, "Couldn't send your answer. Check your connection and tap again.");
+            if (epoch !== sjEpoch) return;
+            sjRenderQuestion(job, "Couldn't send your answer. Check your connection and tap again.");
             return;
         }
-        if (resp.ok && typeof data.job_id === 'string' && JOB_ID_SHAPE.test(data.job_id)) {
+        if (epoch !== sjEpoch) return;
+        if (resp.ok && typeof data.job_id === 'string' && SJ_ID.test(data.job_id)) {
             answered();
             // Swap the stored entry to the resolve job so a reload follows the
             // answer and never asks again. The question info rides along in
@@ -3819,84 +3862,101 @@
             // answer (double tap, second tab) gets the first answer's job.
             const filed = /^[A-E]$/.test(data.pavilion || '') ? data.pavilion : null;
             const next = { id: data.job_id, pavilion: filed, t: job.t, p: Date.now(), resolveOf: job.id, ask: job.ask };
-            askingJobs.delete(job.id);
-            savePendingJob(next, job.id);
-            renameJobRow(job.id, next.id);
-            renderJobRow(next.id, 'processing', filed
-                ? `Filing ${photoWords(job)} under Pavilion ${filed}…`
-                : `Filing ${photoWords(job)}…`);
-            updateAskIndicators();
-            announce(filed ? `Thanks. Filing it under Pavilion ${filed}.` : 'Thanks. Filing it now.');
-            schedulePoll(next);
+            sjAsking.delete(job.id);
+            sjStore(next, job.id);
+            sjRenameRow(job.id, next.id);
+            sjRenderRow(next.id, 'processing', filed
+                ? `Filing ${sjPhotoWords(job)} under Pavilion ${filed}…`
+                : `Filing ${sjPhotoWords(job)}…`);
+            sheetHost.asking(sjAsking.size);
+            sheetHost.say(filed ? `Thanks. Filing it under Pavilion ${filed}.` : 'Thanks. Filing it now.');
+            sjSchedulePoll(next);
             return;
         }
         const props = { pavilion: null, auto: true, rejected: 'pavilion_unclear', poll_ms: null };
         const retryable = resp.status === 429 || resp.status >= 500;
         job.answerRetries = (job.answerRetries || 0) + (retryable ? 1 : 0);
-        if (retryable && job.answerRetries < MAX_ANSWER_RETRIES) {
+        if (retryable && job.answerRetries < SJ_MAX_ANSWER_RETRIES) {
             // Not an outcome yet: no event, the question stays.
-            renderQuestion(job, "Couldn't send your answer just now. Tap again in a moment.");
+            sjRenderQuestion(job, "Couldn't send your answer just now. Tap again in a moment.");
             return;
         }
         answered();
         if (resp.status === 410) {
-            finishJob(job, 'failed', `This question has expired. Please upload ${photoWords(job)} again.`, props);
+            sjFinish(job, 'failed', `This question has expired. Please upload ${sjPhotoWords(job)} again.`, props);
         } else {
-            finishJob(job, 'failed', `We couldn't file ${photoWords(job)}. Please upload it again.`, props);
+            sjFinish(job, 'failed', `We couldn't file ${sjPhotoWords(job)}. Please upload it again.`, props);
         }
     }
 
-    function dismissJob(job) {
-        removePendingJob(job.id);
-        askingJobs.delete(job.id);
-        const row = uploadJobsList.querySelector(`[data-job="${CSS.escape(job.id)}"]`);
+    function sjDismiss(job) {
+        sjRemoveStored(job.id);
+        sjAsking.delete(job.id);
+        const row = sjFindRow(job.id);
         if (row) row.remove();
-        releaseThumb(job.id);
-        if (!uploadJobsList.children.length) uploadJobsPanel.hidden = true;
-        updateAskIndicators();
-        track('sheet_question_answered', withVia({ choice: 'dismiss', detected: job.ask.detected || null, range: job.ask.range || null }));
+        sjReleaseThumb(job.id);
+        if (!sjList().children.length) sjPanel().hidden = true;
+        sheetHost.asking(sjAsking.size);
+        track('sheet_question_answered', sheetHost.props({ choice: 'dismiss', detected: job.ask.detected || null, range: job.ask.range || null }));
     }
 
     // Queue a fresh upload's job: persist, render its row, start polling.
     // `pavilion` is null for an auto upload (the letter arrives with the result).
-    function addJob(id, pavilion, thumbUrl) {
+    // The thumbnail's object URL is this script's from here on.
+    function sjAdd(id, pavilion, thumbUrl) {
         const job = { id: id, pavilion: pavilion || null, t: Date.now() };
-        if (thumbUrl) jobThumbs.set(id, thumbUrl);
-        savePendingJob(job);
-        renderJobRow(id, 'processing', `Reading ${photoWords(job)}…`);
-        schedulePoll(job);
+        if (thumbUrl) sjThumbs.set(id, thumbUrl);
+        sjStore(job);
+        sjRenderRow(id, 'processing', `Reading ${sjPhotoWords(job)}…`);
+        sjSchedulePoll(job);
     }
 
     // Resume jobs that were pending when the page was last closed or
     // reloaded: questions still inside the worker's window are asked again,
     // the rest resume polling. Expired and junk entries are pruned silently.
-    function validAsk(a) {
+    function sjValidAsk(a) {
         return !!a && typeof a === 'object' && Array.isArray(a.candidates) && a.candidates.length > 0 &&
             a.candidates.every(p => /^[A-E]$/.test(p)) && typeof a.at === 'number';
     }
-    if (PAVILION_API_BASE) {
+    function sjStart() {
         const now = Date.now();
-        const pending = readPendingJobs().filter(j =>
-            j && typeof j.id === 'string' && JOB_ID_SHAPE.test(j.id) &&
+        const pending = sjReadStored().filter(j =>
+            j && typeof j.id === 'string' && SJ_ID.test(j.id) &&
             (j.pavilion == null || /^[A-E]$/.test(j.pavilion)) && typeof j.t === 'number' &&
             (j.ask && !j.resolveOf
-                ? validAsk(j.ask) && now - j.ask.at < ASK_WINDOW_MS
-                : now - (typeof j.p === 'number' ? j.p : j.t) < POLL_WALL_MS));
-        writePendingJobs(pending);
+                ? sjValidAsk(j.ask) && now - j.ask.at < SJ_ASK_WINDOW_MS
+                : now - (typeof j.p === 'number' ? j.p : j.t) < SJ_POLL_WALL_MS));
+        sjWriteStored(pending);
         pending.forEach(j => {
             if (j.ask && !j.resolveOf) {
-                askingJobs.add(j.id);
-                renderQuestion(j);
+                sjAsking.add(j.id);
+                sjRenderQuestion(j);
             } else {
-                if (j.ask && !validAsk(j.ask)) delete j.ask;
-                renderJobRow(j.id, 'processing', j.resolveOf && j.pavilion
-                    ? `Filing ${photoWords(j)} under Pavilion ${j.pavilion}…`
-                    : `Reading ${photoWords(j)}…`);
-                pollJob(j);
+                if (j.ask && !sjValidAsk(j.ask)) delete j.ask;
+                sjRenderRow(j.id, 'processing', j.resolveOf && j.pavilion
+                    ? `Filing ${sjPhotoWords(j)} under Pavilion ${j.pavilion}…`
+                    : `Reading ${sjPhotoWords(j)}…`);
+                sjPoll(j);
             }
         });
-        updateAskIndicators();
+        sheetHost.asking(sjAsking.size);
     }
+
+    // Takes every row, photo and timer off the page. What this tab follows stays stored, so
+    // sjStart() picks it up again; sjForgetStored() drops that too.
+    function sjForget() {
+        sjEpoch++;
+        sjAsking.clear();
+        Array.from(sjThumbs.keys()).forEach(sjReleaseThumb);
+        sjList().replaceChildren();
+        sjPanel().hidden = true;
+        sheetHost.asking(0);
+    }
+    function sjForgetStored() {
+        try { sessionStorage.removeItem(sheetHost.storageKey); } catch (e) {}
+    }
+    // ---- end "Your uploads" ----------------------------------------------------
+    if (PAVILION_API_BASE) sjStart();
 
     passInput.value = localStorage.getItem(PASS_KEY) || '';
     passInput.addEventListener('change', () => {
@@ -4000,7 +4060,7 @@
         // resolution for handwriting OCR, and the resulting ~2 MB (~2.7 MB
         // base64) still sits far under Gemini's ~20 MB inline cap and KV's
         // 25 MiB value limit.
-        return compressImage(file, 2048, 0.8)
+        return sjShrink(file, 2048, 0.8)
             .then(blob => ({ blob: blob, filename: 'sheet.jpg' }))
             .catch(() => {
                 // Decode/encode failed (exotic format, low memory, …). The worker
@@ -4116,7 +4176,7 @@
         maybeShowMilestone();
     }
     function maybeShowMilestone() {
-        if (!pendingMilestone || askingJobs.size || !successModal || successModal.open) return;
+        if (!pendingMilestone || sjAsking.size || !successModal || successModal.open) return;
         const kind = pendingMilestone;
         pendingMilestone = null;
         const m = MILESTONES[kind];
@@ -4404,19 +4464,19 @@
                 // echoing it is safe).
                 const detail = typeof data.error === 'string' ? data.error.slice(0, 140) : '';
                 tryAgain(`Upload failed (HTTP ${res.status}${detail ? ': ' + detail : ''}). Please try again in a moment.`);
-            } else if (typeof data.job_id === 'string' && JOB_ID_SHAPE.test(data.job_id)) {
+            } else if (typeof data.job_id === 'string' && SJ_ID.test(data.job_id)) {
                 // Accepted: the sheet is staged and read in a background
                 // workflow. Track the job and free the volunteer.
                 const letter = /^[A-E]$/.test(data.pavilion || '') ? data.pavilion
                     : (pavilion !== 'auto' ? pavilion : null);
                 const thumbUrl = photo.url;
                 dropHeld(true);  // the URL is the row's thumbnail now
-                addJob(data.job_id, letter, thumbUrl);
+                sjAdd(data.job_id, letter, thumbUrl);
                 const uploads = bumpUploadCount();
                 // The milestone waits for any open question (maybeShowMilestone);
                 // the plain thank-you is skipped while one is waiting.
                 if (uploads === 3) queueMilestone('third_upload');
-                else if (!askingJobs.size) openSuccessModal("Got it! We're reading your sheet. You can photograph the next one.");
+                else if (!sjAsking.size) openSuccessModal("Got it! We're reading your sheet. You can photograph the next one.");
                 // ts_ms: how long the token in hand took to solve (null when
                 // Turnstile is off); ts_wait_ms: how long this tap waited on
                 // it; send_ms: from the first byte to the last one sent.
