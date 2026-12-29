@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang=en><head><link rel=preconnect href=https://basemaps.cartocdn.com><link rel=preconnect href=https://cdn.jsdelivr.net><link rel=preconnect href=https://cdnjs.cloudflare.com><link rel=preconnect href=https://cdnjs.cloudflare.com crossorigin><meta http-equiv=content-type content="text/html; charset=UTF-8"><script src=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js></script><script src=https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js></script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css><meta name=viewport content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><style>
-                #map_da76d44c1f116248134ade92c2816e68 {
+                #map_afb868a17928a5255f013600cd3621c9 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -242,6 +242,8 @@
                     return false;
                 }
                 track('pwa_refresh_clicked', { reason: reason, page: location.pathname });
+                // The pill keeps the view where the page can; Reload starts fresh.
+                if (reason === 'new_build') pwaAskToKeepView();
                 location.reload();
                 return true;
             });
@@ -253,12 +255,23 @@
     });
 
     // Resume check, standalone only: after 10+ minutes in the background, ask
-    // the server for this page's Last-Modified (the build time) and offer a
-    // refresh when it is newer than the loaded document. Never reloads by itself.
+    // the server for this page's Last-Modified (the build time). When it is newer
+    // than the loaded document, the dashboard on a phone refreshes by itself and
+    // keeps its view (pwaResumeCheck); everything else gets the pill. Never while
+    // someone is looking at the page: only on the way back in.
     // Plain named functions so they can be driven directly (the preview pane
     // always reports the page as hidden).
     const PWA_RESUME_CHECK_MS = 10 * 60 * 1000;
+    // Pages' servers can stamp copies of one deploy a few seconds apart.
+    const PWA_NEWER_BY_MS = 60 * 1000;
+    // A phone that just woke may have no network yet: one more try after this.
+    const PWA_CHECK_RETRY_MS = 2000;
+    // Later than this the visitor is reading: offer the pill instead.
+    const PWA_AUTO_WITHIN_MS = 5000;
+    // How long a notification tap (sw.js) keeps the page from refreshing itself.
+    const PWA_TAP_HOLD_MS = 10 * 1000;
     let pwaHiddenAt = null;
+    let pwaTapAt = null;
     function pwaShowUpdatedPill() {
         if (document.querySelector('.pwa-updated-pill')) return;
         const pill = document.createElement('button');
@@ -275,24 +288,88 @@
         return p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ' ' +
             p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
     }
+    // Resolves to whether a newer build is being served; shows nothing itself.
     function pwaCheckForNewBuild() {
         const loaded = Date.parse(document.lastModified);
         if (isNaN(loaded)) return Promise.resolve(false);
-        return fetch(location.href, { method: 'HEAD', cache: 'no-cache' }).then(function (res) {
+        const ask = function () { return fetch(location.href, { method: 'HEAD', cache: 'no-cache' }); };
+        return ask().catch(function () {
+            return new Promise(function (resolve) { setTimeout(resolve, PWA_CHECK_RETRY_MS); }).then(ask);
+        }).then(function (res) {
             const served = Date.parse(res.headers.get('Last-Modified') || '');
             // The string check keeps a build stamped in the repeated hour of the
             // autumn clock change (re-parsed an hour early) equal to itself.
-            const newer = res.ok && !isNaN(served) && served > loaded + 1000 &&
+            return res.ok && !isNaN(served) && served >= loaded + PWA_NEWER_BY_MS &&
                 pwaLocalStamp(served) !== document.lastModified;
-            if (newer) pwaShowUpdatedPill();
-            return newer;
         }).catch(function () { return false; });
     }
+    // Pages has answered 200 with empty files (docs/operations.md, "Pages serves
+    // empty files"), so a working page is only given up for one that arrives
+    // whole. The data file lands in the browser's cache for the reload.
+    function pwaNewBuildIsWhole() {
+        const ends = function (url, end) {
+            return fetch(url, { cache: 'no-cache', signal: pwaProbeSignal() }).then(function (res) {
+                return res.ok ? res.text() : '';
+            }).then(function (text) { return end.test(text.slice(-200)); });
+        };
+        return Promise.all([ends(location.href, /<\/html>\s*$/i), ends('dogs_packed.json', /\}\s*$/)])
+            .then(function (whole) { return whole[0] && whole[1]; }, function () { return false; });
+    }
+    // window.pwaKeepView is the page's promise to bring its view back after the
+    // next reload (only index.html has one). It answers false when it cannot.
+    function pwaAskToKeepView() {
+        try { return typeof window.pwaKeepView === 'function' && window.pwaKeepView() === true; }
+        catch (e) { return false; }
+    }
+    function pwaCanAutoRefresh() {
+        return pwaPlatform() !== 'other' && typeof window.pwaKeepView === 'function' &&
+            !document.querySelector('dialog[open], .mobile-nav-drawer.open, .announce-card');
+    }
+    function pwaResumeCheck() {
+        const started = Date.now();
+        const TOUCHES = ['pointerdown', 'keydown', 'wheel', 'click'];
+        let touched = false;
+        let leaving = false;
+        const onTouch = function () { touched = true; };
+        const onLeave = function () { leaving = true; };
+        TOUCHES.forEach(function (t) { window.addEventListener(t, onTouch, { capture: true, passive: true }); });
+        window.addEventListener('beforeunload', onLeave);
+        const stop = function () {
+            TOUCHES.forEach(function (t) { window.removeEventListener(t, onTouch, { capture: true }); });
+            window.removeEventListener('beforeunload', onLeave);
+        };
+        // Another navigation is under way: a reload would cancel it.
+        const goingElsewhere = function () {
+            return leaving || pwaReloadPending !== null || (pwaTapAt !== null && Date.now() - pwaTapAt < PWA_TAP_HOLD_MS);
+        };
+        const mayRefresh = function () {
+            return !touched && pwaHiddenAt === null && Date.now() - started <= PWA_AUTO_WITHIN_MS && pwaCanAutoRefresh();
+        };
+        return pwaCheckForNewBuild().then(function (newer) {
+            if (!newer || goingElsewhere()) return;
+            if (!mayRefresh()) { pwaShowUpdatedPill(); return; }
+            return pwaNewBuildIsWhole().then(function (whole) {
+                if (!whole || goingElsewhere()) return;
+                if (!mayRefresh() || !pwaAskToKeepView()) { pwaShowUpdatedPill(); return; }
+                track('pwa_auto_refreshed', { page: location.pathname });
+                location.reload();
+            });
+        }).then(stop, stop);
+    }
+    // sw.js says a notification was tapped before it brings this page forward
+    // and sends it to the dog. iOS has no beforeunload, so this is the only sign.
+    try {
+        if (navigator.serviceWorker) {
+            navigator.serviceWorker.addEventListener('message', function (e) {
+                if (e.data && e.data.type === 'cacc-tap') pwaTapAt = Date.now();
+            });
+        }
+    } catch (e) { /* no service workers here */ }
     function pwaOnHidden() { pwaHiddenAt = Date.now(); }
     function pwaOnVisible() {
         const away = pwaHiddenAt === null ? 0 : Date.now() - pwaHiddenAt;
         pwaHiddenAt = null;
-        if (away >= PWA_RESUME_CHECK_MS && pwaIsStandalone()) pwaCheckForNewBuild();
+        if (away >= PWA_RESUME_CHECK_MS && pwaIsStandalone()) pwaResumeCheck();
     }
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden') pwaOnHidden(); else pwaOnVisible();
@@ -2080,11 +2157,11 @@
         searchInput.setAttribute('aria-activedescendant', 'mapOption' + activeOption);
         options()[activeOption].scrollIntoView({ block: 'nearest' });
     });
-</script><div class=folium-map id=map_da76d44c1f116248134ade92c2816e68></div></body><script>
+</script><div class=folium-map id=map_afb868a17928a5255f013600cd3621c9></div></body><script>
     
     
-            var map_da76d44c1f116248134ade92c2816e68 = L.map(
-                "map_da76d44c1f116248134ade92c2816e68",
+            var map_afb868a17928a5255f013600cd3621c9 = L.map(
+                "map_afb868a17928a5255f013600cd3621c9",
                 {
                     center: [41.8781, -87.6298],
                     crs: L.CRS.EPSG3857,
@@ -2103,13 +2180,13 @@
 
         
     
-            map_da76d44c1f116248134ade92c2816e68.fitBounds(
+            map_afb868a17928a5255f013600cd3621c9.fitBounds(
                 [[41.64722, -87.80031], [41.96836, -87.54633]],
                 {"animate": false, "paddingBottomRight": [12, 36], "paddingTopLeft": [12, 76]}
             );
         
     
-            var tile_layer_ad4e1f371394545efd891e48e2f4c890 = L.tileLayer(
+            var tile_layer_8943c0b5d99021eca34549d38b6ea368 = L.tileLayer(
                 "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_2tly_1_6bcbb8be1de932b675db1a88",
                 {
   "minZoom": 0,
@@ -2126,6 +2203,6 @@
             );
         
     
-            tile_layer_ad4e1f371394545efd891e48e2f4c890.addTo(map_da76d44c1f116248134ade92c2816e68);
+            tile_layer_8943c0b5d99021eca34549d38b6ea368.addTo(map_afb868a17928a5255f013600cd3621c9);
         
 </script></html>

@@ -104,6 +104,13 @@ self.addEventListener('notificationclick', (event) => {
       const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       const dash = all.find((c) => swIsDashboard(c, self.registration.scope));
       if (dash) {
+        // Before focus(): coming forward makes the page look for a newer build,
+        // and its reload could cancel the navigation below (partials/pwa.html).
+        try {
+          dash.postMessage({ type: 'cacc-tap' });
+        } catch (e) {
+          /* the tap still opens its page */
+        }
         try {
           const focused = await dash.focus();
           const moved = await (focused || dash).navigate(target);
