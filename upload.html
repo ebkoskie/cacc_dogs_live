@@ -1445,9 +1445,34 @@
         .skip-link:focus { top: 8px; }
 
         
+/* One column on a phone; on a wide screen the board sits beside the form. */
 .upload-wrap { max-width: 640px; margin: 0 auto; }
-.upload-title { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.upload-intro { color: var(--text-muted); margin-top: 0; }
+@media (min-width: 900px) {
+    .upload-wrap { max-width: 980px; }
+    .upload-cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+    .upload-cols:has(> #sheetBoardPanel[hidden]) { grid-template-columns: minmax(0, 640px); justify-content: center; }
+}
+/* The form: the same tinted card, badge and pills as the Volunteers page's sign-in. */
+.card-panel.upload-card {
+    border-radius: 20px; padding: 28px 20px 20px;
+    background: radial-gradient(120% 260px at 50% 0, color-mix(in srgb, var(--accent) 16%, transparent), transparent) var(--row);
+}
+.upload-hero { text-align: center; }
+.upload-badge {
+    display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 20px; font-size: 1.8rem;
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.upload-title { font-size: 1.7rem; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+.upload-intro { max-width: 25em; margin: 0 auto 16px; line-height: 1.5; text-wrap: balance; }
+.upload-tips { list-style: none; max-width: 380px; margin: 0 auto 20px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.upload-tips li {
+    display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 2px; border-radius: 12px;
+    font-size: 0.82rem; font-weight: 600; line-height: 1.25;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.upload-tips i { color: var(--accent); font-size: 1.05rem; }
+.upload-again { margin: 4px 0 0; text-align: center; text-wrap: balance; }
 
 .card-panel { background: var(--row); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
 .field { position: relative; display: block; margin-bottom: 14px; }
@@ -1458,14 +1483,19 @@
     border: 1px solid var(--border); border-radius: 8px; appearance: none;
 }
 .primary-btn {
-    width: 100%; padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer;
-    background: var(--accent); color: var(--on-accent); border: none; border-radius: 8px;
+    width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    background: var(--accent); color: var(--on-accent); border: none; border-radius: 12px;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
 .primary-btn:disabled { opacity: 0.6; cursor: progress; }
-/* "Your uploads" (partials/sheet_jobs.html), on upload.html and volunteer.html. Plain CSS. */
+/* Sending a sheet and "Your uploads" (partials/sheet_jobs.html), on upload.html and volunteer.html. Plain CSS. */
+/* The Terms line right above each page's Upload button. Full-strength text and underlined links on
+   purpose: it only counts if people can see it. */
+.upload-terms { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
+.upload-terms[hidden] { display: none; }
+.upload-terms a { color: var(--accent); text-decoration: underline; }
 .ghost-btn {
-    padding: 8px 12px; font-size: 0.85rem; cursor: pointer; border-radius: 6px;
+    padding: 8px 12px; font-size: 0.85rem; cursor: pointer; border-radius: 6px; font-family: inherit;
     background: transparent; color: var(--text); border: 1px solid var(--border);
 }
 .ghost-btn.danger { color: var(--danger-text); border-color: var(--danger-border); }
@@ -1508,55 +1538,61 @@
 }
 /* Capture, preview, upload. The primary action is always one full-width
    button: "Take photo of sheet" before a photo, "Upload sheet" after. */
-.panel-title { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 700; margin: 0 0 12px; }
-.capture-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-.primary-btn { min-height: 52px; }
+.panel-title { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 700; margin: 0 0 12px; }
+.panel-title i { color: var(--accent); }
+.board-sum { margin: -6px 0 8px; color: var(--text-muted); font-size: 0.9rem; }
+.board-sum.due { color: var(--warning-text); font-weight: 600; }
+.capture-btns { display: flex; flex-direction: column; gap: 10px; }
+.primary-btn { min-height: 56px; }
 .secondary-btn {
     width: 100%; min-height: 48px; padding: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
-    background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 12px;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit;
 }
+#retakeBtn { margin-top: 10px; }
 .secondary-btn:hover { background: var(--row-hover); }
 .primary-btn:focus-visible, .secondary-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.preview { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+/* The whole photo, uncropped and as big as leaves the Upload button on a small phone's screen. */
+.preview { margin-bottom: 14px; text-align: center; }
+.preview h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.preview p { margin: 0 0 12px; line-height: 1.45; text-wrap: balance; }
 .preview img {
-    width: 120px; height: 160px; object-fit: cover; flex: 0 0 auto;
-    border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg);
+    display: block; max-width: 100%; max-height: min(38vh, 420px); margin: 0 auto; box-sizing: border-box;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg);
 }
-.preview-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.preview-side .muted { margin: 0; overflow-wrap: anywhere; }
 .preview[hidden], .capture-btns[hidden], .notice[hidden] { display: none; }
-.ask-line { margin: 10px 0 0; font-weight: 600; color: var(--warning-text); }
-.status { margin-top: 12px; font-size: 0.9rem; min-height: 1.2em; }
-.status.ok { color: var(--success-text); }
-.status.err { color: var(--danger-text); }
+.ask-line { margin: 12px 0 0; font-weight: 600; color: var(--warning-text); }
+.status { margin-top: 12px; font-size: 0.9rem; line-height: 1.45; scroll-margin: 12px; }
+.status:empty { display: none; }
+.status.ok, .status.err { padding: 10px 12px; border-radius: 10px; border: 1px solid; }
+.status.ok { color: var(--success-text); background: var(--success-bg); border-color: var(--success-border); }
+.status.err { color: var(--danger-text); background: var(--danger-bg); border-color: var(--danger-border); }
 /* Old-worker fallback picker (a 400 "invalid pavilion" for pavilion=auto). */
 .pick-area { margin-top: 12px; }
 .pick-area p { margin: 0 0 8px; font-size: 0.9rem; }
 .letter-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 /* "Pavilion sheets" (partials/sheet_board.html), on upload.html and volunteer.html. Plain CSS.
-   Five fixed rows, never interactive. The
-   meaning is in the words and the dot's shape (filled = a sheet from today,
-   ring = an earlier one, dashed ring = none), never in colour alone. */
+   Five fixed rows, never interactive. The meaning is in the words and the letter
+   tile's shape (filled = a sheet from today, outlined = an earlier one, dashed = none),
+   never in colour alone. */
 .board { list-style: none; margin: 0; padding: 0; }
 .board-row {
-    display: grid; grid-template-columns: 14px 1.4em 1fr; column-gap: 10px; align-items: start;
-    padding: 10px 0; min-height: 2.9em; box-sizing: border-box; line-height: 1.4;
+    display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; align-items: start;
+    padding: 8px 0; box-sizing: border-box; line-height: 1.4;
 }
 .board-row + .board-row { border-top: 1px solid var(--border); }
-/* Centred on the FIRST line (letter and primary words), not on the whole
-   row: rows with a second line would otherwise push the dot down. The
-   first line box is 1.4em tall (the row's line-height), so its middle is
-   0.7em down; the 12px dot starts 6px above that. */
-.board-dot { width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; margin-top: calc(0.7em - 6px); border: 2px solid var(--text-muted); }
-.board-row[data-state="today"] .board-dot { background: var(--success-text); border-color: var(--success-text); }
-.board-row[data-state="stale"] .board-dot { border-color: var(--warning-text); }
-.board-row[data-state="none"] .board-dot,
-.board-row[data-state="loading"] .board-dot { border-style: dashed; }
-.board-letter { font-weight: 700; }
-.board-text { min-width: 0; }
+.board-letter {
+    display: grid; place-items: center; width: 36px; height: 36px; box-sizing: border-box; border-radius: 10px;
+    font-weight: 700; border: 2px solid var(--border);
+}
+.board-row[data-state="today"] .board-letter { background: var(--success-text); border-color: var(--success-text); color: var(--row); }
+.board-row[data-state="stale"] .board-letter { background: var(--warning-bg); border-color: var(--warning-text); color: var(--warning-text); }
+.board-row[data-state="none"] .board-letter,
+.board-row[data-state="loading"] .board-letter { border-style: dashed; border-color: var(--text-muted); color: var(--text-muted); }
+/* The FIRST line sits level with the 36px tile, whether or not a second follows:
+   its middle is 0.7em down (the row's line-height is 1.4), the tile's is 18px down. */
+.board-text { min-width: 0; padding-top: calc(18px - 0.7em); }
 .board-primary { display: block; }
-.board-row[data-state="today"] .board-primary { color: var(--success-text); }
 .board-row[data-state="stale"] .board-primary { color: var(--warning-text); }
 .board-row[data-state="loading"] .board-primary,
 .board-row[data-state="none"] .board-primary { color: var(--text-muted); }
@@ -1574,23 +1610,14 @@
 @media (prefers-reduced-motion: reduce) {
     .row-flash-success { animation: none; }
 }
-.tip { display: flex; align-items: center; gap: 10px; }
-.tip span { flex: 1; }
-.tip .ghost-btn { min-height: 44px; flex: 0 0 auto; }
 .notice {
     background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border);
     border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 0.9rem;
 }
 .muted { color: var(--text-muted); font-size: 0.85rem; }
-.agree { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; line-height: 1.45; }
-.agree input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--accent); cursor: pointer; }
-.agree span { font-size: 0.9rem; color: var(--text); }
-.agree a { color: var(--accent); }
-.agreed-note { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
-.agreed-note a { color: var(--accent); }
-.linklike { background: none; border: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.muted a { color: var(--accent); }
 /* The flex rules above override the UA [hidden] rule, so restore it explicitly. */
-.agree[hidden], .agreed-note[hidden], .field[hidden], .primary-btn[hidden], .secondary-btn[hidden], .pick-area[hidden], .ask-line[hidden] { display: none; }
+.field[hidden], .primary-btn[hidden], .secondary-btn[hidden], .pick-area[hidden], .ask-line[hidden] { display: none; }
 .password-wrapper { position: relative; display: flex; align-items: center; width: 100%; }
 .password-wrapper input { padding-right: 42px; }
 .password-toggle {
@@ -1630,10 +1657,12 @@
 .close-modal-btn:hover { color: var(--text); }
 .success-modal-body { padding: 0 24px 24px; text-align: center; }
 .success-emoji { font-size: 3rem; line-height: 1; margin: 0 0 14px; }
+.success-modal-body p { text-wrap: balance; }
 .success-thanks { font-size: 1.15rem; font-weight: 700; line-height: 1.4; margin: 0 0 12px; }
 .success-detail { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 6px; }
 .success-timing { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 18px; }
-.success-modal .primary-btn { width: auto; padding: 12px 28px; }
+.success-modal .primary-btn { width: auto; min-width: 160px; padding: 12px 28px; }
+@media (prefers-reduced-motion: reduce) { .success-modal[open] { animation: none; } }
 
     </style></head><body><a class=skip-link href=#main-content>Skip to main content</a><style>
     @font-face {
@@ -2147,7 +2176,7 @@
         const btn = document.getElementById('mobileMenuBtn');
         if (btn) btn.focus();
     });
-</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><h1 class=upload-title><i class="fas fa-camera" aria-hidden=true></i> Pavilion Walk Sheet Upload</h1><p class=upload-intro> Photograph a pavilion's walk sheet and we'll read which pavilion it is, the kennel numbers and the dogs' names, then update the location badge on each dog's card. Upload again whenever more rows are filled in. </p><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. Photos can't be sent and sheet times can't load until the connection is back. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet: the processing service hasn't been deployed. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so uploads can't be sent from this browser yet. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page. </div><div id=regularsTip class="notice tip" hidden><span>New: no need to pick a pavilion. We read it from the sheet.</span><button type=button class=ghost-btn id=regularsTipClose>Got it</button></div><form id=uploadForm class=card-panel><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button></div><div class=preview id=preview hidden><img id=previewImg alt="The photo you're about to upload"><div class=preview-side><p class=muted id=photoName></p><button type=button id=retakeBtn class=secondary-btn><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button></div></div><label class=agree id=agreeRow for=agreeTerms><input type=checkbox id=agreeTerms name=agreeTerms required><span>I have read and agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</span></label><p class="agreed-note muted" id=agreedNote hidden><span>By uploading, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a> (accepted <span id=agreedWhen></span>).</span><button type=button class=linklike id=reviewTerms>Review</button></p><button type=submit class=primary-btn id=submitBtn hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-dot aria-hidden=true></span><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class=board-msg id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming>Badges can take ~5 minutes to appear on the dashboard.</p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Close </button></div></dialog></div><div class=footer><span>Last Updated: December 29, 2026 06:00 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
+</script><div class=container id=main-content tabindex=-1><div class=upload-wrap><div id=srStatus class=visually-hidden role=status aria-live=polite></div><div id=offlineNotice class=notice hidden> You're offline. You can send photos and see sheet times once you're connected again. </div><div id=notConfigured class=notice hidden> Uploads aren't switched on yet. Please check back soon. </div><div id=tsBlocked class=notice hidden> The security check didn't load, so this browser can't send photos yet. If you use an ad blocker, allow challenges.cloudflare.com, then refresh the page. </div><div class=upload-cols><div><form id=uploadForm class="card-panel upload-card"><div class=upload-hero id=uploadHero><div class=upload-badge aria-hidden=true><i class="fas fa-camera"></i></div><h1 class=upload-title>Upload a walk sheet</h1><p class=upload-intro>One photo updates the kennel badge for every dog on the sheet.</p><ul class=upload-tips aria-label="For a good photo"><li><i class="fas fa-expand" aria-hidden=true></i> Whole sheet</li><li><i class="fas fa-sun" aria-hidden=true></i> Good light</li><li><i class="fas fa-eye" aria-hidden=true></i> In focus</li></ul></div><label class=field for=passcode id=passcodeField hidden><span>Volunteer passcode <small class=muted>(temporarily required)</small></span><div class=password-wrapper><input type=password id=passcode name=passcode autocomplete=current-password><button type=button class=password-toggle aria-label="Show password"><i class="fas fa-eye" aria-hidden=true></i></button></div></label><input type=file id=photo name=photo accept=image/* class=visually-hidden tabindex=-1 aria-hidden=true><div class=capture-btns id=captureBtns><button type=button id=snapBtn class=primary-btn><i class="fas fa-camera" aria-hidden=true></i> Take photo of sheet </button><button type=button id=pickBtn class=secondary-btn><i class="fas fa-image" aria-hidden=true></i> Choose from library </button><p class="muted upload-again">More rows filled in since the last photo? Send a new one anytime.</p></div><div class=preview id=preview hidden><h2>Check your photo</h2><p>Is the whole sheet in the photo, and is it sharp?</p><img id=previewImg alt="The photo you're about to upload"></div><p class=upload-terms id=uploadTerms hidden>By tapping <strong>Upload sheet</strong>, you agree to the <a href=terms.html target=_blank rel=noopener>Terms of Use</a> and acknowledge the <a href=privacy.html target=_blank rel=noopener>Privacy Policy</a>.</p><button type=submit class=primary-btn id=submitBtn aria-describedby=uploadTerms hidden><i class="fas fa-upload" aria-hidden=true></i> <span id=submitLabel>Upload sheet</span></button><p class=ask-line id=askLine hidden></p><div id=uploadStatus class=status></div><button type=button id=retakeBtn class=secondary-btn hidden><i class="fas fa-camera-rotate" aria-hidden=true></i> Retake </button><div class=pick-area id=pickArea hidden><p>Which pavilion is this sheet from?</p><div class=letter-btns id=pickBtns></div></div><div id=ts-upload class=ts-widget></div></form><section id=uploadJobs class=card-panel hidden aria-labelledby=uploadJobsTitle><h2 class=panel-title id=uploadJobsTitle><i class="fas fa-list-check" aria-hidden=true></i> Your uploads</h2><div id=uploadJobsList></div></section></div><section class=card-panel id=sheetBoardPanel aria-labelledby=sheetBoardTitle><h2 class=panel-title id=sheetBoardTitle><i class="fas fa-clipboard-list" aria-hidden=true></i> Pavilion sheets</h2><p class=board-sum id=boardSum>When each pavilion's sheet was last uploaded.</p><ul class=board id=sheetBoard><li class=board-row data-pav=A data-state=loading><span class=board-letter>A<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=B data-state=loading><span class=board-letter>B<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=C data-state=loading><span class=board-letter>C<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=D data-state=loading><span class=board-letter>D<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li><li class=board-row data-pav=E data-state=loading><span class=board-letter>E<span class=visually-hidden>:</span></span><span class=board-text><span class=board-primary>Loading…</span><span class=board-second></span><span class=board-note hidden></span></span></li></ul><p class=board-msg id=boardMsg hidden><span id=boardMsgText>Couldn't load sheet times.</span><button type=button class=ghost-btn id=boardRetry>Retry</button></p></section></div><p class=muted>Administrators: kennel corrections are on the <a href=volunteer.html>Volunteers page</a>.</p><dialog id=uploadSuccessModal class=success-modal closedby=any aria-labelledby=successThanks><div class=success-modal-header><button type=button class=close-modal-btn id=successCloseX aria-label="Close dialog">&times;</button></div><div class=success-modal-body><p class=success-emoji id=successEmoji aria-hidden=true></p><p class=success-thanks id=successThanks></p><p class=success-detail id=successDetail></p><p class=success-timing id=successTiming></p><button type=button class=primary-btn id=successCloseBtn autofocus><i class="fas fa-paw" aria-hidden=true></i> Done </button></div></dialog></div><div class=footer><span>Last Updated: December 29, 2026 06:01 PM CST</span><div class=disclaimer> © 2026 CACC Dog Bot. This website is an independent, non-commercial project developed and maintained by a CACC volunteer residing in Chicago, IL. It is <strong>not</strong> officially affiliated with, endorsed by, or a representative of Chicago Animal Care &amp; Control (CACC) or the City of Chicago. All data is aggregated from public records and provided "as is," with <strong>no warranty</strong> of accuracy, completeness, or timeliness. Do not rely on it for adoption, rescue, or other decisions &mdash; always confirm directly with CACC. To the fullest extent permitted by law, the maintainer is not liable for any loss or damage arising from use of this site. See the <a href=terms.html>Terms of Use</a> for details. </div><nav class=footer-links aria-label=Site><a href=terms.html>Terms of Use</a><span aria-hidden=true>·</span><a href=privacy.html>Privacy Policy</a><span aria-hidden=true>·</span><a href=feedback.html>Feedback</a><span aria-hidden=true>·</span><a href=notes.html>Log a visit</a><span aria-hidden=true>·</span><a href=volunteer.html>Volunteers</a><span class=pwa-install-item><span aria-hidden=true>·</span> <button type=button class=pwa-install-link onclick="pwaOpenInstall('footer')">Install app</button></span></nav></div></div><script>
         // Optimization: Global Debounce Utility
         function debounce(func, wait) {
             let timeout;
@@ -2326,7 +2355,6 @@
         //   sheet_question_answered   "Which pavilion?" answered or dismissed   {choice, detected, range, via?, page?}
         //   sheet_notice_opened       "walk sheets need new uploads" on volunteer.html's welcome tapped {due: how many pavilions it named, page}
         //   sheet_milestone_shown     upload milestone dialog opened            {kind, via?}
-        //   upload_tip_dismissed      "no need to pick a pavilion" note closed  {via?}
         //   admin_sheet_restored      admin restored an earlier pavilion sheet  {pavilion}
         //   kennel_section_opened     a tab inside Kennels on volunteer.html    {section: review|find|sheets}
         //   kennel_review_action      an administrator's kennel change, after the Worker answered (no dog, no kennel) {action: approve|keep|set|hide|undo, from: suggestion|report|crowd|ended|find, ok, reason?, via?: button|swipe}
@@ -2475,8 +2503,7 @@
         // tapped, or dismiss. sheet_milestone_shown.kind is all_five (every
         // pavilion has a sheet from today, checked when this device's sheet
         // lands; once per Chicago day) | third_upload (third accepted upload
-        // in one browser session). upload_tip_dismissed: the regulars' note
-        // (shown until 2026-12-14 to devices that accepted the Terms before).
+        // in one browser session).
         // handling notes: method add_cue is the "＋" corner on a note-less
         // card (volunteer mode only until 2026-11-23, public since: analyses
         // filter on has_notes, and add_cue, double_tap {has_notes: false} and
@@ -3278,16 +3305,11 @@
     // The administrator panel left this page on 2026-12-26 (volunteer.html has it
     // now): drop a passcode this tab may still hold.
     try { sessionStorage.removeItem('pavilionAdminPass'); } catch (e) {}
-    // Remember Terms acceptance per-version (Pattern C): once a volunteer agrees,
-    // suppress the checkbox until the Terms' effective date changes. Keep
-    // TERMS_VERSION in sync with the "Effective date" in templates/terms.html and
-    // templates/privacy.html so a Terms change automatically re-prompts everyone.
-    const TERMS_VERSION = '2026-12-28';
-    const TERMS_KEY = 'pavilionTermsAccepted';  // localStorage: {v, ts, page?}
-    function readTermsAccepted() {
-        try { return JSON.parse(localStorage.getItem(TERMS_KEY) || 'null'); }
-        catch (e) { return null; }
-    }
+    // Set on this device's first upload. The dashboard's walk-sheet card reads
+    // it (walkSheetAnnounceEligible in index.html) to leave uploaders alone.
+    // Never rename it: the name is from the Terms checkbox this page had until
+    // 2026-12-29, and devices that ticked it hold {v, ts} under it.
+    const UPLOADED_KEY = 'pavilionTermsAccepted';   // localStorage
     // How this page view was reached: index.html's walk-sheet tutorial or
     // stale-sheet nudge sets sessionStorage uploadVia before following its
     // CTA. Read once here and removed at once, so it tags only the uploads of
@@ -3366,6 +3388,9 @@
     function say(msg, kind) {
         setStatus(uploadStatus, msg, kind || '');
         announce(msg);
+        // An error is never left below the screen; the passcode field, when it was
+        // just focused, is above the photo and must stay in view instead.
+        if (kind === 'err' && document.activeElement !== passInput) uploadStatus.scrollIntoView({ block: 'nearest' });
     }
 
     // Offline notice (the sheet board asks again by itself on reconnect).
@@ -3385,7 +3410,7 @@
     const sheetHost = {
         api: PAVILION_API_BASE,
         storageKey: 'pavilionPendingJobs',
-        sheetTimes: 'below',
+        sheetTimes: 'on this page',
         say: announce,
         // No passcode is needed. A saved one still rides along so a
         // pre-change worker keeps answering.
@@ -3407,7 +3432,17 @@
             sbLanded(letter, data);
             checkAllFive();
         },
-        boardChanged: () => {},
+        // The line under "Pavilion sheets": which ones need a photo. Until the
+        // times load it keeps the sentence it has in the HTML.
+        boardChanged: () => {
+            if (!sbTimes) return;
+            const due = sbDue();
+            const el = document.getElementById('boardSum');
+            el.classList.toggle('due', due.length > 0);
+            el.textContent = !due.length ? 'All five are up to date.'
+                : due.length === 5 ? 'All five need a new sheet.'
+                    : `${new Intl.ListFormat('en-US').format(due)} ${due.length === 1 ? 'needs' : 'need'} a new sheet.`;
+        },
     };
     // ---- "Your uploads" -------------------------------------------------------
     // Follows the walk sheets sent from this tab. Shared by the public upload page (upload.html) and
@@ -4084,61 +4119,6 @@
         if (passInput.value) localStorage.setItem(PASS_KEY, passInput.value);
     });
 
-    // --- Terms acceptance UI (version-keyed remember) ----------------------
-    // If the volunteer already accepted the current Terms version, hide the
-    // checkbox and show a passive confirmation; otherwise require an active tick.
-    const agreeRow = document.getElementById('agreeRow');
-    const agreeCheckbox = document.getElementById('agreeTerms');
-    const agreedNote = document.getElementById('agreedNote');
-    const agreedWhen = document.getElementById('agreedWhen');
-
-    function showAgreed(ts) {
-        if (agreeCheckbox) agreeCheckbox.checked = true;   // keeps the submit gate satisfied
-        if (agreeRow) agreeRow.hidden = true;
-        if (agreedWhen) agreedWhen.textContent = ts ? formatLocalTimecode(ts) : '';
-        if (agreedNote) agreedNote.hidden = false;
-    }
-    function showAgreeCheckbox() {
-        if (agreeCheckbox) agreeCheckbox.checked = false;
-        if (agreedNote) agreedNote.hidden = true;
-        if (agreeRow) agreeRow.hidden = false;
-    }
-    const acceptedRec = readTermsAccepted();
-    if (acceptedRec && acceptedRec.v === TERMS_VERSION) showAgreed(acceptedRec.ts);
-    else showAgreeCheckbox();
-
-    // Note for regulars: devices that accepted the Terms before (any version)
-    // have uploaded with the old pavilion pick. Dismissible; gone after
-    // REGULARS_TIP_UNTIL (three weeks after the change).
-    const REGULARS_TIP_UNTIL = '2026-12-14';
-    const TIP_KEY = 'pavilionAutoTipDismissed';
-    const regularsTip = document.getElementById('regularsTip');
-    let tipDismissed = false;
-    try { tipDismissed = localStorage.getItem(TIP_KEY) === '1'; } catch (e) {}
-    // "Accepted before" = a record without page: 'auto'. A date cutoff can't
-    // hold for an unknown ship date; this marker holds whenever the page ships,
-    // since only this page writes it.
-    const acceptedOnOldPage = !!acceptedRec && acceptedRec.page !== 'auto';
-    if (regularsTip && PAVILION_API_BASE && acceptedOnOldPage && !tipDismissed && siteToday() < REGULARS_TIP_UNTIL) {
-        regularsTip.hidden = false;
-        document.getElementById('regularsTipClose').addEventListener('click', () => {
-            regularsTip.hidden = true;
-            try { localStorage.setItem(TIP_KEY, '1'); } catch (e) {}
-            track('upload_tip_dismissed', withVia({}));
-            // The visible primary control: Upload while a photo is held,
-            // else Take photo (the capture buttons are hidden with a photo).
-            (submitBtn.hidden ? snapBtn : submitBtn).focus();
-        });
-    }
-
-    // "Review" lets a volunteer re-open and re-affirm (or withdraw) at any time.
-    const reviewTermsBtn = document.getElementById('reviewTerms');
-    if (reviewTermsBtn) reviewTermsBtn.addEventListener('click', () => {
-        localStorage.removeItem(TERMS_KEY);
-        showAgreeCheckbox();
-        if (agreeCheckbox) agreeCheckbox.focus();
-    });
-
     // ---- Capture, preview, upload --------------------------------------------
     // One hidden input, two triggers: Android Chromium only offers the gallery for a
     // plain image input, so we toggle `capture` per button to force the camera vs. the
@@ -4150,8 +4130,9 @@
     const captureBtns = document.getElementById('captureBtns');
     const previewBox = document.getElementById('preview');
     const previewImg = document.getElementById('previewImg');
-    const photoName = document.getElementById('photoName');
+    const uploadHero = document.getElementById('uploadHero');
     const submitLabel = document.getElementById('submitLabel');
+    const uploadTerms = document.getElementById('uploadTerms');
     const pickArea = document.getElementById('pickArea');
     const pickBtnsEl = document.getElementById('pickBtns');
     const MAX_RAW_SEND = 10 * 1024 * 1024;
@@ -4200,8 +4181,11 @@
         held = null;
         previewImg.removeAttribute('src');
         previewBox.hidden = true;
+        retakeBtn.hidden = true;
+        uploadHero.hidden = false;
         captureBtns.hidden = false;
         submitBtn.hidden = true;
+        uploadTerms.hidden = true;
         pickArea.hidden = true;
         setSubmitLabel('Upload sheet');
     }
@@ -4212,21 +4196,23 @@
         // Some Android file managers report an empty type: let those through
         // (the worker sniffs the bytes).
         if (file.type && !file.type.startsWith('image/')) {
-            say("That file isn't a photo. Please choose an image.", 'err');
+            say("That file isn't a photo. Choose a picture of the sheet.", 'err');
             return;
         }
         if (file.size > 30 * 1024 * 1024) {
-            say('That photo is too large to process. Please retake it or pick a smaller one.', 'err');
+            say('That photo is too big. Take a new one or choose a smaller one.', 'err');
             return;
         }
         dropHeld(false);
         const url = URL.createObjectURL(file);
         held = { file: file, url: url, prepared: preparePhoto(file) };
         previewImg.src = url;
-        photoName.textContent = 'Check the whole sheet is in the photo and readable.';
         previewBox.hidden = false;
+        retakeBtn.hidden = false;
+        uploadHero.hidden = true;
         captureBtns.hidden = true;
         submitBtn.hidden = false;
+        uploadTerms.hidden = false;
         setStatus(uploadStatus, '', '');
         submitBtn.focus();
     });
@@ -4271,13 +4257,13 @@
         third_upload: {
             emoji: '🐾🐾🐾',
             thanks: 'Three sheets in one visit! You\'re on a roll.',
-            detail: 'Got it! We\'re reading your sheet. You can photograph the next one.',
-            timing: 'Badges usually appear within about 5 minutes.'
+            detail: 'We\'re reading this one now.',
+            timing: 'Badges usually update within about 5 minutes.'
         }
     };
 
     const successModal = document.getElementById('uploadSuccessModal');
-    const DEFAULT_SUCCESS_TIMING = 'Badges usually appear within about 5 minutes.';
+    const DEFAULT_SUCCESS_TIMING = 'Badges usually update within about 5 minutes.';
     function closeSuccessModal() {
         if (successModal) successModal.close();
     }
@@ -4354,14 +4340,10 @@
         document.getElementById('successCloseBtn').addEventListener('click', closeSuccessModal);
     }
 
-    // Post-upload form reset. form.reset() unchecks the (possibly hidden)
-    // Terms box — re-sync from the stored acceptance record so the next upload
-    // isn't blocked with no visible checkbox to tick.
+    // Post-upload form reset; a saved passcode stays filled in.
     function resetAfterUpload() {
         form.reset();
         passInput.value = localStorage.getItem(PASS_KEY) || '';
-        const rec = readTermsAccepted();
-        if (rec && rec.v === TERMS_VERSION) showAgreed(rec.ts); else showAgreeCheckbox();
     }
 
     // One upload over XMLHttpRequest (fetch has no upload progress), so the
@@ -4460,20 +4442,7 @@
             passInput.focus();
             return;
         }
-        const agreeEl = document.getElementById('agreeTerms');
-        if (!agreeEl.checked) {
-            say('Please agree to the Terms of Use and Privacy Policy to continue.', 'err');
-            return;
-        }
-        // Record first acceptance of this Terms version so repeat volunteers
-        // aren't re-prompted unless the Terms change. Don't overwrite an existing
-        // record, so the displayed acceptance date stays accurate.
-        const priorAccept = readTermsAccepted();
-        if (!priorAccept || priorAccept.v !== TERMS_VERSION) {
-            // page: 'auto' marks an acceptance made on this pick-free page, so
-            // the note for regulars skips it (see REGULARS_TIP_UNTIL).
-            try { localStorage.setItem(TERMS_KEY, JSON.stringify({ v: TERMS_VERSION, ts: Date.now(), page: 'auto' })); } catch (e) {}
-        }
+        try { if (!localStorage.getItem(UPLOADED_KEY)) localStorage.setItem(UPLOADED_KEY, '1'); } catch (e) {}
         if (passInput.value) localStorage.setItem(PASS_KEY, passInput.value);
         if (needsLetter) { showLetterPicker(); return; }
         await sendHeld('auto');
@@ -4492,7 +4461,7 @@
         let tokenP = null, tokenAt = 0;
         if (TURNSTILE_SITE_KEY) {
             if (turnstileBlocked()) {
-                say("The security check didn't load. If you use an ad blocker or privacy shield, allow challenges.cloudflare.com, then refresh the page.", 'err');
+                say("The security check didn't load. If you use an ad blocker, allow challenges.cloudflare.com, then refresh the page.", 'err');
                 track('sheet_upload_blocked', withVia({ reason: 'blocked', code: null }));
                 return;
             }
@@ -4507,7 +4476,7 @@
         try {
             const prepared = await photo.prepared;
             if (!prepared) {
-                say("Couldn't process that photo on this device, and it's too big to send as-is. Please retake it.", 'err');
+                say("Your browser couldn't prepare that photo, and it's too big to send as it is. Tap Retake to take a new one.", 'err');
                 return;
             }
             let tsToken = '', tsWaitMs = 0;
@@ -4524,7 +4493,7 @@
                 if (!tsToken) {
                     // Nothing was sent, so the photo and the token state stay as
                     // they are and the next tap tries again.
-                    say('The security check is taking too long. Tap Upload to try again.', 'err');
+                    say(`The security check is taking too long. Your photo is kept: tap ${submitLabel.textContent} in a moment.`, 'err');
                     track('sheet_upload_blocked', withVia({
                         reason: uploadTsInteractive ? 'interactive' : 'timeout', code: uploadTsCode
                     }));
@@ -4564,16 +4533,16 @@
                 passcodeField.hidden = false;
                 passInput.focus();
                 say(wasHidden || !passInput.value
-                    ? 'Uploads temporarily need the volunteer passcode. Enter it above and upload again.'
-                    : 'Passcode rejected. Please check it and try again.', 'err');
+                    ? 'Uploads need the volunteer passcode for now. Enter it above, then upload again.'
+                    : "That passcode didn't work. Check it and try again.", 'err');
             } else if (res.status === 413) {
-                say('That photo is too large to process. Please retake it or pick a smaller one.', 'err');
+                say('That photo is too big. Tap Retake to take a new one.', 'err');
             } else if (res.status === 415) {
-                say("That file isn't a supported photo. Please take or choose a JPEG, PNG or HEIC image.", 'err');
+                say("We can't read that kind of photo. Tap Retake to take a new one.", 'err');
             } else if (res.status === 403) {
                 tryAgain("The security check didn't go through. Tap Try again to send the same photo.");
             } else if (res.status === 429) {
-                tryAgain('Lots of uploads at once right now. Wait a minute, then tap Try again.');
+                tryAgain('Lots of uploads right now. Wait a minute, then tap Try again. Your photo is kept.');
             } else if (res.status === 400 && pavilion === 'auto' && data.error === 'invalid pavilion') {
                 // An older worker that still needs the letter (or a rollback):
                 // ask once here and remember for the rest of this visit.
@@ -4584,7 +4553,7 @@
                 // Surface the worker's error detail (say uses textContent, so
                 // echoing it is safe).
                 const detail = typeof data.error === 'string' ? data.error.slice(0, 140) : '';
-                tryAgain(`Upload failed (HTTP ${res.status}${detail ? ': ' + detail : ''}). Please try again in a moment.`);
+                tryAgain(`That didn't go through (error ${res.status}${detail ? ': ' + detail : ''}). Your photo is kept: tap Try again in a moment.`);
             } else if (typeof data.job_id === 'string' && SJ_ID.test(data.job_id)) {
                 // Accepted: the sheet is staged and read in a background
                 // workflow. Track the job and free the volunteer.
@@ -4597,7 +4566,7 @@
                 // The milestone waits for any open question (maybeShowMilestone);
                 // the plain thank-you is skipped while one is waiting.
                 if (uploads === 3) queueMilestone('third_upload');
-                else if (!sjAsking.size) openSuccessModal("Got it! We're reading your sheet. You can photograph the next one.");
+                else if (!sjAsking.size) openSuccessModal("We're reading your sheet now.");
                 // ts_ms: how long the token in hand took to solve (null when
                 // Turnstile is off); ts_wait_ms: how long this tap waited on
                 // it; send_ms: from the first byte to the last one sent.
@@ -4610,11 +4579,11 @@
                 }), TRACK_NOW);
                 markVolunteer('upload');
                 // Inline echo so a record remains after the dialog is dismissed.
-                say("Uploaded! 🐾 We're reading your sheet now. You can photograph the next one.", 'ok');
+                say('Uploaded! 🐾 Follow it under Your uploads. Ready for the next sheet when you are.', 'ok');
                 resetAfterUpload();
             } else {
                 // An OK without a job id is not an accepted upload.
-                tryAgain('Upload failed. Please try again in a moment.');
+                tryAgain("That didn't go through. Your photo is kept: tap Try again in a moment.");
             }
         } catch (err) {
             if (err && err.name === 'TimeoutError') {
@@ -4622,7 +4591,7 @@
             } else if (err && err.name === 'NetworkError') {
                 say("Couldn't send the photo. Check your connection, then tap Try again. Your photo is kept.", 'err');
             } else {
-                say('Something went wrong. Please try again.', 'err');
+                say('Something went wrong. Your photo is kept: tap Try again.', 'err');
             }
             setSubmitLabel('Try again');
         } finally {
